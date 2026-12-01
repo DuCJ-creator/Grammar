@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Grammar: Compound Sentences</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #F0F4FF;
+            --card: #FFFFFF;
+            --shadow: rgba(80, 100, 180, 0.12);
+            --text: #2D3561;
+            --sub: #7B82A8;
+            --accent: #FF6B6B;
+            --green: #52B788;
+            --font-en: 'Nunito', sans-serif;
+            --font-cn: 'Noto Sans TC', sans-serif;
+
+            --c-for:  #FF6B6B;
+            --c-and:  #5BC4F5;
+            --c-nor:  #A0A8CC;
+            --c-but:  #FF9F5B;
+            --c-or:   #FFD166;
+            --c-yet:  #C9B1FF;
+            --c-so:   #6EE7B7;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        body, html {
+            width: 100%; height: 100%;
+            background: var(--bg);
+            display: flex; justify-content: center; align-items: center;
+            font-family: var(--font-cn);
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        #stage {
+            width: min(96vw, 860px);
+            height: min(96vh, 620px);
+            background: var(--card);
+            border-radius: 28px;
+            box-shadow: 0 20px 60px var(--shadow);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .deco-circle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .dc1 { width: 300px; height: 300px; background: radial-gradient(circle, #E8F4FF 0%, transparent 70%); top: -100px; right: -80px; }
+        .dc2 { width: 200px; height: 200px; background: radial-gradient(circle, #FFF0F0 0%, transparent 70%); bottom: -60px; left: -60px; }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 24px 12px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 10;
+        }
+        .step-counter {
+            font-family: var(--font-en);
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--sub);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .top-controls { display: flex; gap: 10px; }
+        .ctrl-btn {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            border: 2px solid #E8ECF8;
+            background: white;
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px var(--shadow);
+        }
+        .ctrl-btn:hover { transform: scale(1.1); border-color: #C5CCEB; }
+
+        .main-content {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            padding: 0 20px;
+            z-index: 5;
+        }
+
+        /* 开始画面 */
+        .start-screen {
+            position: absolute;
+            inset: 0;
+            background: white;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 24px;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+            border-radius: 28px;
+            overflow-y: auto;
+        }
+        .start-screen.active { opacity: 1; pointer-events: all; }
+
+        .start-emoji { font-size: 3.5rem; margin-bottom: 12px; }
+        .start-title {
+            font-family: var(--font-en);
+            font-size: clamp(2rem, 6vw, 2.8rem);
+            font-weight: 900;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+        .start-title span { color: var(--c-and); }
+        .start-sub {
+            font-size: clamp(0.85rem, 2.5vw, 1rem);
+            color: var(--sub);
+            margin-bottom: 28px;
+            line-height: 1.5;
+        }
+
+        .fanboys-overview {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px 0 28px;
+            max-width: 650px;
+        }
+        .overview-card {
+            background: #F8FAFF;
+            border-radius: 24px;
+            padding: 12px 14px;
+            width: calc(25% - 12px);
+            min-width: 85px;
+            text-align: center;
+            border: 1.5px solid #E2E9FC;
+            transition: all 0.2s;
+        }
+        .overview-card:hover { transform: translateY(-3px); border-color: var(--c-and); background: white; }
+        .overview-letter {
+            font-family: var(--font-en);
+            font-weight: 900;
+            font-size: 1.4rem;
+            background: var(--text);
+            color: white;
+            width: 42px;
+            height: 42px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            margin-bottom: 6px;
+        }
+        .overview-word {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin: 5px 0 3px;
+        }
+        .overview-meaning {
+            font-size: 0.6rem;
+            color: var(--sub);
+        }
+        .btn {
+            padding: 13px 32px;
+            font-size: 1rem;
+            font-family: var(--font-en);
+            font-weight: 800;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--c-and);
+            color: var(--text);
+            box-shadow: 0 6px 20px rgba(91,196,245,0.4);
+        }
+        .btn:hover { transform: translateY(-2px); }
+
+        /* 课程内容区 */
+        .lesson-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px 0 30px;
+        }
+
+        .title-area {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(-12px);
+            transition: all 0.5s ease;
+        }
+        .title-area.show { opacity: 1; transform: translateY(0); }
+        .main-title {
+            font-family: var(--font-en);
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 900;
+            color: var(--text);
+        }
+        .sub-badge {
+            font-size: 0.75rem;
+            color: var(--sub);
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
+
+        .fanboys-row {
+            display: flex;
+            justify-content: center;
+            gap: clamp(6px, 1.2vw, 14px);
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+        .fb-letter {
+            font-size: clamp(1.3rem, 3vw, 2.2rem);
+            font-weight: 900;
+            color: #C5CCE5;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: default;
+            padding: 0 4px;
+        }
+        .fb-letter.active {
+            transform: scale(1.2);
+        }
+        .fb-letter.f-for.active { color: var(--c-for); text-shadow: 0 0 12px var(--c-for); }
+        .fb-letter.f-and.active { color: var(--c-and); text-shadow: 0 0 12px var(--c-and); }
+        .fb-letter.f-nor.active { color: var(--c-nor); text-shadow: 0 0 12px var(--c-nor); }
+        .fb-letter.f-but.active { color: var(--c-but); text-shadow: 0 0 12px var(--c-but); }
+        .fb-letter.f-or.active  { color: var(--c-or);  text-shadow: 0 0 12px var(--c-or); }
+        .fb-letter.f-yet.active { color: var(--c-yet); text-shadow: 0 0 12px var(--c-yet); }
+        .fb-letter.f-so.active  { color: var(--c-so);  text-shadow: 0 0 12px var(--c-so); }
+
+        .sentence-stage {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 10px 0;
+        }
+        .clause {
+            background: #F7F9FF;
+            border: 2px solid #E8ECF8;
+            border-radius: 20px;
+            padding: 16px 20px;
+            font-family: var(--font-en);
+            font-weight: 700;
+            font-size: clamp(0.9rem, 2.2vw, 1.25rem);
+            color: var(--text);
+            text-align: center;
+            min-width: 150px;
+            flex: 1;
+            opacity: 0;
+            transform: scale(0.92);
+            transition: all 0.5s cubic-bezier(0.34, 1.2, 0.64, 1);
+        }
+        .clause.show { opacity: 1; transform: scale(1); }
+        .connector-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+        .comma-sign {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--sub);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .conj-bubble {
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-family: var(--font-en);
+            font-weight: 900;
+            font-size: 1rem;
+            text-transform: uppercase;
+            color: #1e293b;
+            transform: scale(0);
+            transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+            white-space: nowrap;
+        }
+        .conj-bubble.show { transform: scale(1); }
+        .conj-bubble.for  { background: var(--c-for); }
+        .conj-bubble.and  { background: var(--c-and); }
+        .conj-bubble.nor  { background: var(--c-nor); color: white; }
+        .conj-bubble.but  { background: var(--c-but); }
+        .conj-bubble.or   { background: var(--c-or); }
+        .conj-bubble.yet  { background: var(--c-yet); }
+        .conj-bubble.so   { background: var(--c-so); }
+        .conj-bubble.semi { background: #94A3B8; color: white; font-size: 1.2rem; padding: 6px 20px; }
+
+        .meaning-tag {
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--c-and);
+            background: rgba(91,196,245,0.12);
+            padding: 6px 16px;
+            border-radius: 30px;
+            display: inline-block;
+            margin: 8px auto 0;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: all 0.4s;
+        }
+        .meaning-tag.show { opacity: 1; transform: translateY(0); }
+
+        .subtitle-area {
+            background: linear-gradient(to top, rgba(240,244,255,0.95), transparent);
+            padding: 16px 20px 20px;
+            text-align: center;
+            border-top: 1px solid #E8ECF8;
+            flex-shrink: 0;
+        }
+        .sub-en {
+            font-family: var(--font-en);
+            font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+            font-weight: 700;
+            color: var(--text);
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.4s, transform 0.4s;
+        }
+        .sub-tc {
+            font-family: var(--font-cn);
+            font-size: clamp(0.75rem, 1.5vw, 0.95rem);
+            color: var(--sub);
+            margin-top: 5px;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.4s 0.05s, transform 0.4s 0.05s;
+        }
+        .sub-en.show, .sub-tc.show { opacity: 1; transform: translateY(0); }
+
+        /* 整合暂停功能的进度条 */
+        .progress-container {
+            flex-shrink: 0;
+            padding: 8px 24px 16px;
+            background: transparent;
+            position: relative;
+            z-index: 30;
+        }
+        .progress-rail {
+            height: 8px;
+            background: #E2E8F5;
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            transition: height 0.2s;
+        }
+        .progress-rail:hover { height: 10px; }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--c-and), var(--c-yet));
+            width: 0%;
+            border-radius: 10px;
+            pointer-events: none;
+            transition: width 0.2s ease;
+        }
+        .drag-handle {
+            position: absolute;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 18px;
+            height: 18px;
+            background: white;
+            border: 2px solid var(--c-and);
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            pointer-events: none;
+            transition: left 0.2s ease;
+            z-index: 6;
+        }
+        .progress-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+            font-size: 0.7rem;
+            font-family: var(--font-en);
+            font-weight: 600;
+            color: var(--sub);
+        }
+        .pause-indicator {
+            background: rgba(91,196,245,0.15);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .pause-indicator:hover { background: rgba(91,196,245,0.3); }
+
+        /* 暂停时内容变暗 */
+        #stage.paused .main-content,
+        #stage.paused .subtitle-area { filter: brightness(0.65); transition: filter 0.3s; }
+
+        /* 悬浮提示 */
+        .toast-msg {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(45,53,97,0.92);
+            backdrop-filter: blur(8px);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            z-index: 200;
+            opacity: 0;
+            transition: opacity 0.2s;
+            pointer-events: none;
+            white-space: nowrap;
+            font-family: var(--font-en);
+        }
+
+        .result-overlay {
+            position: absolute;
+            inset: 0;
+            background: white;
+            z-index: 110;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 30px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s;
+            border-radius: 28px;
+        }
+        .result-overlay.active { opacity: 1; pointer-events: all; }
+        .result-emoji { font-size: 4rem; margin-bottom: 16px; }
+        .result-title { font-family: var(--font-en); font-size: 2rem; font-weight: 900; color: var(--text); }
+        .btn-row { display: flex; gap: 12px; margin-top: 28px; flex-wrap: wrap; justify-content: center; }
+        .btn-outline { background: white; border: 2px solid var(--c-and); color: var(--c-and); padding: 10px 24px; border-radius: 50px; font-weight: 800; cursor: pointer; transition: all 0.2s; }
+        .btn-outline:hover { background: var(--c-and); color: white; transform: translateY(-2px); }
+
+        @media (max-width: 550px) {
+            .overview-card { width: calc(33% - 12px); }
+            .clause { padding: 12px 14px; min-width: 110px; }
+        }
+    </style>
+</head>
+<body>
+<div id="stage">
+    <div class="deco-circle dc1"></div>
+    <div class="deco-circle dc2"></div>
+
+    <div class="top-bar">
+        <div class="step-counter" id="stepCounter">Compound Sentences</div>
+        <div class="top-controls">
+            <div class="ctrl-btn" id="musicBtn">🔇</div>
+        </div>
+    </div>
+
+    <!-- 开始画面 -->
+    <div class="start-screen active" id="startScreen">
+        <div class="start-emoji">📚🔗</div>
+        <div class="start-title">Shirley Grammar <span>Compound Sentences</span></div>
+        <div class="start-sub">Master the 7 FANBOYS conjunctions —<br>join ideas smoothly & clearly.</div>
+        <div class="fanboys-overview" id="fanboysOverview"></div>
+        <div class="btn-row">
+            <button onclick="void 0" class="btn" id="startLessonBtn">Start Learning 🎵</button>
+        </div>
+    </div>
+
+    <!-- 课程主内容 -->
+    <div class="main-content" id="mainContent" style="display: none;">
+        <div class="lesson-area">
+            <div class="title-area" id="titleArea">
+                <div class="main-title" id="mainTitle">Compound Sentences</div>
+                <div class="sub-badge" id="subBadge">Two independent clauses joined</div>
+            </div>
+            <div class="fanboys-row" id="fanboysRow"></div>
+            <div class="sentence-stage" id="sentenceStage">
+                <div class="clause" id="clauseLeft">Clause 1</div>
+                <div class="connector-box">
+                    <div class="comma-sign" id="commaSign">,</div>
+                    <div class="conj-bubble" id="conjBubble">AND</div>
+                </div>
+                <div class="clause" id="clauseRight">Clause 2</div>
+            </div>
+            <div style="text-align: center;">
+                <div class="meaning-tag" id="meaningTag"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 双语字幕 -->
+    <div class="subtitle-area" id="subtitleArea" style="display: none;">
+        <div class="sub-en" id="subEn"></div>
+        <div class="sub-tc" id="subTc"></div>
+    </div>
+
+    <!-- 整合暂停/跳转功能的进度条 -->
+    <div class="progress-container">
+        <div class="progress-rail" id="progressRail">
+            <div class="progress-fill" id="progressFill"></div>
+            <div class="drag-handle" id="dragHandle"></div>
+        </div>
+        <div class="progress-status">
+            <span id="progressText">Lesson Progress</span>
+            <div class="pause-indicator" id="pauseIndicator">
+                <span>⏸️</span> <span>Click bar to pause</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结业画面 -->
+    <div class="result-overlay" id="resultScreen">
+        <div class="result-emoji">🎉✨</div>
+        <div class="result-title">You've Got It!</div>
+        <div class="start-sub" style="margin-top: 12px;">You've mastered compound sentences & FANBOYS.<br>Keep writing with confidence!</div>
+        <div class="btn-row">
+            <button onclick="void 0" class="btn-outline" id="restartBtn">🔄 Review Again</button>
+            <button onclick="void 0" class="btn-outline" id="backStartBtn">🏠 Back to Start</button>
+        </div>
+    </div>
+
+    <div class="toast-msg" id="toastMsg"></div>
+</div>
+
+<script>
+    // ========== 数据 ==========
+    const CONJUNCTIONS = [
+        { letter: 'F', word: 'for',  color: 'for',  meaning: 'because / reason', en1: "I drank some water", en2: "I was thirsty", tc1: "我喝了點水", tc2: "我很渴", fullEn: "I drank some water, for I was thirsty.", fullTc: "我喝了點水，因為我很渴。" },
+        { letter: 'A', word: 'and',  color: 'and',  meaning: 'addition / plus', en1: "He bought a pen", en2: "he bought a book", tc1: "他買了一支筆", tc2: "他買了一本書", fullEn: "He bought a pen, and he bought a book.", fullTc: "他買了一支筆，而且買了一本書。" },
+        { letter: 'N', word: 'nor',  color: 'nor',  meaning: 'and not (negative addition)', en1: "He doesn't like apples", en2: "does he like oranges", tc1: "他不喜歡蘋果", tc2: "他也不喜歡柳橙", fullEn: "He doesn't like apples, nor does he like oranges.", fullTc: "他不喜歡蘋果，也不喜歡柳橙。(注意倒裝)" },
+        { letter: 'B', word: 'but',  color: 'but',  meaning: 'contrast / opposite', en1: "I wanted to go", en2: "it started raining", tc1: "我想去", tc2: "開始下雨了", fullEn: "I wanted to go, but it started raining.", fullTc: "我想去，可是開始下雨了。" },
+        { letter: 'O', word: 'or',   color: 'or',   meaning: 'alternative / choice', en1: "We can go to the park", en2: "we can stay home", tc1: "我們可以去公園", tc2: "我們可以待在家", fullEn: "We can go to the park, or we can stay home.", fullTc: "我們可以去公園，或者待在家。" },
+        { letter: 'Y', word: 'yet',  color: 'yet',  meaning: 'unexpected contrast', en1: "It was cold", en2: "he wore a t-shirt", tc1: "天氣很冷", tc2: "他穿著T恤", fullEn: "It was cold, yet he wore a t-shirt.", fullTc: "天氣很冷，然而他穿著T恤。" },
+        { letter: 'S', word: 'so',   color: 'so',   meaning: 'result / consequence', en1: "I was tired", en2: "I went to bed", tc1: "我很累", tc2: "我去睡覺", fullEn: "I was tired, so I went to bed.", fullTc: "我很累，所以去睡覺了。" }
+    ];
+    const SEMICOLON = { isSemi: true, word: ';', meaning: 'strong connection — no conjunction needed', en1: "I love ice cream", en2: "it is delicious", tc1: "我愛冰淇淋", tc2: "它非常好吃", fullEn: "I love ice cream; it is delicious.", fullTc: "我愛冰淇淋；它非常好吃。" };
+
+    const STEPS = [
+        { type: 'intro', duration: 3500, title: 'Compound Sentences', subtitle: 'Two independent clauses joined by a comma + conjunction', subEn: "A compound sentence connects two complete thoughts.", subTc: "合句將兩個完整的想法連接在一起。" },
+        { type: 'formula', duration: 4000, title: 'Formula', subtitle: 'Clause 1 + , + conjunction + Clause 2', subEn: "Independent clause, conjunction independent clause.", subTc: "獨立子句 + 逗號 + 連接詞 + 獨立子句" },
+        ...CONJUNCTIONS.map((c, idx) => ({ type: 'conj', data: c, duration: 5500 })),
+        { type: 'semi', duration: 5000, data: SEMICOLON, subEn: "You can also use a semicolon (;) for strong connection.", subTc: "你也可以用分號 (;) 連接關係強烈的句子。" },
+        { type: 'outro', duration: 3800, title: 'Well Done!', subtitle: 'Mastered FANBOYS & compound sentences', subEn: "Now you can combine ideas like a pro!", subTc: "現在你可以像高手一樣合併句子了！" }
+    ];
+
+    // 全局状态
+    let isPlaying = false;
+    let isPaused = false;
+    let pauseResolve = null;
+    let pausePromise = null;
+    let currentStepIndex = 0;
+    let lessonAbort = false;
+    let totalDuration = 0;
+    let elapsedTime = 0;
+    let progressInterval = null;
+
+    // DOM 元素
+    const startScreen = document.getElementById('startScreen');
+    const mainContent = document.getElementById('mainContent');
+    const subtitleArea = document.getElementById('subtitleArea');
+    const resultScreen = document.getElementById('resultScreen');
+    const progressFill = document.getElementById('progressFill');
+    const dragHandle = document.getElementById('dragHandle');
+    const progressRail = document.getElementById('progressRail');
+    const progressText = document.getElementById('progressText');
+    const stepCounter = document.getElementById('stepCounter');
+    const titleArea = document.getElementById('titleArea');
+    const mainTitle = document.getElementById('mainTitle');
+    const subBadge = document.getElementById('subBadge');
+    const fanboysRow = document.getElementById('fanboysRow');
+    const clauseLeft = document.getElementById('clauseLeft');
+    const clauseRight = document.getElementById('clauseRight');
+    const commaSign = document.getElementById('commaSign');
+    const conjBubble = document.getElementById('conjBubble');
+    const meaningTag = document.getElementById('meaningTag');
+    const subEn = document.getElementById('subEn');
+    const subTc = document.getElementById('subTc');
+    const pauseIndicator = document.getElementById('pauseIndicator');
+    const toast = document.getElementById('toastMsg');
+
+    function showToast(msg, duration=1500) { toast.textContent = msg; toast.style.opacity = '1'; setTimeout(() => { toast.style.opacity = '0'; }, duration); }
+
+    // 音频模块
+    const AudioFX = (() => {
+        let ctx = null, muted = true, bgmTimer = null;
+        function getCtx() { if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)(); return ctx; }
+        function tone(f, type, dur, vol, delay=0) { if (muted) return; const c = getCtx(); const osc = c.createOscillator(), g = c.createGain(); const t = c.currentTime+delay; osc.type=type; osc.frequency.setValueAtTime(f,t); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(0.001,t+dur); osc.connect(g); g.connect(c.destination); osc.start(t); osc.stop(t+dur); }
+        return {
+            get muted() { return muted; },
+            toggle() { if(!ctx) ctx=new AudioContext(); muted=!muted; if(!muted){ ctx.resume(); this.bgm(); } else { ctx.suspend(); clearInterval(bgmTimer); } return muted; },
+            pop() { tone(500+Math.random()*150,'triangle',0.1,0.04); },
+            chord() { tone(392,'sine',0.8,0.035); tone(523.25,'sine',0.8,0.035,0.08); },
+            success() { tone(523.25,'sine',0.2,0.05); tone(659.25,'sine',0.4,0.05,0.15); },
+            bgm() { clearInterval(bgmTimer); const notes=[196,246.94,293.66,349.23]; let i=0; bgmTimer=setInterval(()=>{ if(!muted) tone(notes[i=(i+1)%notes.length],'sine',1.4,0.01); },720); },
+            suspend() { if(ctx) ctx.suspend(); clearInterval(bgmTimer); },
+            resume() { if(!muted && ctx) { ctx.resume(); this.bgm(); } }
+        };
+    })();
+
+    // 暂停/恢复逻辑
+    function setPaused(paused) {
+        if (!isPlaying) {
+            // 如果不在播放中，点击不应有反应
+            return;
+        }
+        if (paused === isPaused) return;
+        isPaused = paused;
+        const stage = document.getElementById('stage');
+        if (isPaused) {
+            stage.classList.add('paused');
+            pauseIndicator.innerHTML = '<span>▶️</span> <span>Click bar to resume</span>';
+            AudioFX.suspend();
+            pausePromise = new Promise(r => { pauseResolve = r; });
+            showToast('⏸ Lesson paused — click progress bar to resume', 1500);
+        } else {
+            stage.classList.remove('paused');
+            pauseIndicator.innerHTML = '<span>⏸️</span> <span>Click bar to pause</span>';
+            if (pauseResolve) { 
+                pauseResolve(); 
+                pauseResolve = null; 
+                pausePromise = null;
+            }
+            AudioFX.resume();
+            showToast('▶ Resumed', 800);
+        }
+    }
+    
+    function togglePause() {
+        if (isPlaying) {
+            setPaused(!isPaused);
+        }
+    }
+    
+    async function waitWhilePaused() { 
+        while (isPaused && pausePromise) {
+            await pausePromise;
+        }
+    }
+
+    // 可中断sleep
+    async function sleep(ms) {
+        const deadline = Date.now() + ms;
+        while (Date.now() < deadline) {
+            if (lessonAbort) throw new Error('abort');
+            await waitWhilePaused();
+            const left = deadline - Date.now();
+            if (left <= 0) break;
+            await new Promise(r => setTimeout(r, Math.min(80, left)));
+        }
+    }
+
+    // 更新进度条位置
+    function updateProgressUI() {
+        if (totalDuration === 0) return;
+        const percent = Math.min(100, (elapsedTime / totalDuration) * 100);
+        progressFill.style.width = `${percent}%`;
+        dragHandle.style.left = `${percent}%`;
+        const stepNum = Math.min(STEPS.length, Math.floor((elapsedTime / totalDuration) * STEPS.length) + 1);
+        progressText.textContent = `Step ${stepNum}/${STEPS.length}`;
+    }
+
+    // 跳转到指定步骤
+    async function seekToStep(targetStepIndex) {
+        if (!isPlaying) return;
+        const wasPaused = isPaused;
+        if (wasPaused) setPaused(false);
+        if (lessonAbort) return;
+        lessonAbort = true;
+        if (progressInterval) clearInterval(progressInterval);
+        await new Promise(r => setTimeout(r, 150));
+        await startLessonAtStep(targetStepIndex);
+    }
+
+    // 重置UI
+    function resetLessonUI() {
+        titleArea.classList.remove('show');
+        clauseLeft.classList.remove('show');
+        clauseRight.classList.remove('show');
+        commaSign.style.opacity = '0';
+        conjBubble.classList.remove('show');
+        meaningTag.classList.remove('show');
+        subEn.classList.remove('show');
+        subTc.classList.remove('show');
+    }
+
+    async function showConjunction(conj, showComma = true) {
+        resetLessonUI();
+        await sleep(300);
+        clauseLeft.textContent = conj.en1;
+        clauseRight.textContent = conj.en2;
+        conjBubble.textContent = conj.word.toUpperCase();
+        conjBubble.className = `conj-bubble ${conj.color}`;
+        meaningTag.textContent = conj.meaning;
+        subEn.textContent = conj.fullEn;
+        subTc.textContent = conj.fullTc;
+
+        clauseLeft.classList.add('show');
+        AudioFX.pop();
+        await sleep(450);
+        if (showComma) commaSign.style.opacity = '1';
+        conjBubble.classList.add('show');
+        await sleep(400);
+        clauseRight.classList.add('show');
+        AudioFX.pop();
+        await sleep(350);
+        meaningTag.classList.add('show');
+        subEn.classList.add('show');
+        subTc.classList.add('show');
+    }
+
+    async function startLessonAtStep(startStep = 0) {
+        isPlaying = true;
+        lessonAbort = false;
+        isPaused = false;
+        if (pauseResolve) { pauseResolve(); pauseResolve = null; }
+        document.getElementById('stage').classList.remove('paused');
+        pauseIndicator.innerHTML = '<span>⏸️</span> <span>Click bar to pause</span>';
+        
+        // 计算总时长
+        totalDuration = STEPS.reduce((sum, s) => sum + s.duration, 0);
+        elapsedTime = STEPS.slice(0, startStep).reduce((sum, s) => sum + s.duration, 0);
+        
+        if (progressInterval) clearInterval(progressInterval);
+        progressInterval = setInterval(() => {
+            if (!isPlaying) return;
+            if (!isPaused && !lessonAbort) {
+                elapsedTime += 80;
+                if (elapsedTime >= totalDuration) elapsedTime = totalDuration;
+                updateProgressUI();
+            }
+        }, 80);
+        
+        try {
+            for (let i = startStep; i < STEPS.length; i++) {
+                if (lessonAbort) break;
+                currentStepIndex = i;
+                const step = STEPS[i];
+                stepCounter.textContent = step.type === 'conj' ? `FANBOYS: ${step.data.word.toUpperCase()}` : (step.type === 'semi' ? 'Bonus: Semicolon' : 'Compound Sentences');
+                
+                if (step.type === 'intro') {
+                    resetLessonUI();
+                    await sleep(200);
+                    mainTitle.textContent = step.title;
+                    subBadge.textContent = step.subtitle;
+                    titleArea.classList.add('show');
+                    subEn.textContent = step.subEn;
+                    subTc.textContent = step.subTc;
+                    subEn.classList.add('show'); subTc.classList.add('show');
+                    AudioFX.chord();
+                    await sleep(step.duration);
+                }
+                else if (step.type === 'formula') {
+                    resetLessonUI();
+                    await sleep(200);
+                    mainTitle.textContent = 'S + , + CONJ + S';
+                    subBadge.textContent = step.subtitle;
+                    titleArea.classList.add('show');
+                    clauseLeft.textContent = 'Clause 1';
+                    clauseRight.textContent = 'Clause 2';
+                    conjBubble.textContent = 'CONJ';
+                    conjBubble.className = 'conj-bubble and';
+                    clauseLeft.classList.add('show');
+                    await sleep(400);
+                    commaSign.style.opacity = '1';
+                    conjBubble.classList.add('show');
+                    await sleep(500);
+                    clauseRight.classList.add('show');
+                    subEn.textContent = step.subEn;
+                    subTc.textContent = step.subTc;
+                    subEn.classList.add('show'); subTc.classList.add('show');
+                    await sleep(step.duration);
+                }
+                else if (step.type === 'conj') {
+                    const letterElem = document.querySelector(`.fb-letter.f-${step.data.word}`);
+                    if (letterElem) { document.querySelectorAll('.fb-letter').forEach(l => l.classList.remove('active')); letterElem.classList.add('active'); }
+                    await showConjunction(step.data);
+                    await sleep(step.duration - 1800);
+                }
+                else if (step.type === 'semi') {
+                    document.querySelectorAll('.fb-letter').forEach(l => l.classList.remove('active'));
+                    resetLessonUI();
+                    await sleep(300);
+                    clauseLeft.textContent = step.data.en1;
+                    clauseRight.textContent = step.data.en2;
+                    conjBubble.textContent = ';';
+                    conjBubble.className = 'conj-bubble semi';
+                    meaningTag.textContent = step.data.meaning;
+                    subEn.textContent = step.data.fullEn;
+                    subTc.textContent = step.data.fullTc;
+                    clauseLeft.classList.add('show');
+                    await sleep(450);
+                    conjBubble.classList.add('show');
+                    commaSign.style.opacity = '0';
+                    await sleep(450);
+                    clauseRight.classList.add('show');
+                    await sleep(400);
+                    meaningTag.classList.add('show');
+                    subEn.classList.add('show'); subTc.classList.add('show');
+                    await sleep(step.duration - 1200);
+                }
+                else if (step.type === 'outro') {
+                    resetLessonUI();
+                    await sleep(200);
+                    mainTitle.textContent = step.title;
+                    subBadge.textContent = step.subtitle;
+                    titleArea.classList.add('show');
+                    subEn.textContent = step.subEn;
+                    subTc.textContent = step.subTc;
+                    subEn.classList.add('show'); subTc.classList.add('show');
+                    AudioFX.success();
+                    await sleep(step.duration);
+                }
+            }
+            if (!lessonAbort) {
+                if (progressInterval) clearInterval(progressInterval);
+                isPlaying = false;
+                mainContent.style.display = 'none';
+                subtitleArea.style.display = 'none';
+                resultScreen.classList.add('active');
+            }
+        } catch (e) {
+            if (e.message !== 'abort') console.warn(e);
+        } finally {
+            if (progressInterval && lessonAbort) clearInterval(progressInterval);
+        }
+    }
+
+    // 进度条交互：单击暂停/恢复，拖拽跳转
+    function setupProgressBar() {
+        let isDragging = false;
+        let dragTargetStep = null;
+        let dragStartTime = 0;
+        
+        const getPercentFromEvent = (e) => {
+            const rect = progressRail.getBoundingClientRect();
+            let clientX = e.clientX;
+            if (e.touches) clientX = e.touches[0].clientX;
+            let percent = (clientX - rect.left) / rect.width;
+            return Math.min(1, Math.max(0, percent)) * 100;
+        };
+        
+        const onMove = (e) => {
+            if (!isDragging || !isPlaying) return;
+            e.preventDefault();
+            const percent = getPercentFromEvent(e);
+            progressFill.style.width = `${percent}%`;
+            dragHandle.style.left = `${percent}%`;
+            const targetIdx = Math.floor((percent / 100) * STEPS.length);
+            dragTargetStep = Math.min(STEPS.length - 1, Math.max(0, targetIdx));
+            progressText.textContent = `Seeking to step ${dragTargetStep + 1}/${STEPS.length}`;
+        };
+        
+        const onEnd = () => {
+            if (isDragging && isPlaying && dragTargetStep !== null && dragTargetStep !== currentStepIndex) {
+                seekToStep(dragTargetStep);
+            }
+            isDragging = false;
+            dragTargetStep = null;
+        };
+        
+        // 鼠标/触摸拖拽
+        progressRail.addEventListener('mousedown', (e) => {
+            if (!isPlaying) return;
+            isDragging = true;
+            dragStartTime = Date.now();
+            onMove(e);
+            document.addEventListener('mousemove', onMove);
+            document.addEventListener('mouseup', onEnd);
+            e.preventDefault();
+        });
+        progressRail.addEventListener('touchstart', (e) => {
+            if (!isPlaying) return;
+            isDragging = true;
+            dragStartTime = Date.now();
+            onMove(e);
+            document.addEventListener('touchmove', onMove);
+            document.addEventListener('touchend', onEnd);
+            e.preventDefault();
+        });
+        
+        // 单击暂停/恢复 (非拖拽时)
+        progressRail.addEventListener('click', (e) => {
+            // 如果刚刚发生了拖拽，不触发暂停
+            if (Date.now() - dragStartTime < 200 && dragStartTime > 0) {
+                dragStartTime = 0;
+                return;
+            }
+            if (!isPlaying) return;
+            if (isDragging) return;
+            // 重要：直接调用togglePause
+            togglePause();
+        });
+        
+        // 点击指示器也可以暂停
+        pauseIndicator.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!isPlaying) return;
+            togglePause();
+        });
+    }
+    
+    // 构建界面
+    function buildOverview() {
+        const container = document.getElementById('fanboysOverview');
+        container.innerHTML = '';
+        CONJUNCTIONS.forEach(c => {
+            const card = document.createElement('div');
+            card.className = 'overview-card';
+            card.innerHTML = `<div class="overview-letter" style="background: var(--c-${c.color});">${c.letter}</div><div class="overview-word">${c.word}</div><div class="overview-meaning">${c.meaning}</div>`;
+            container.appendChild(card);
+        });
+        const semiCard = document.createElement('div');
+        semiCard.className = 'overview-card';
+        semiCard.innerHTML = `<div class="overview-letter" style="background: #94A3B8;">;</div><div class="overview-word">Semicolon</div><div class="overview-meaning">strong connection</div>`;
+        container.appendChild(semiCard);
+    }
+    buildOverview();
+    
+    function buildFanboysRow() {
+        fanboysRow.innerHTML = '';
+        const letters = ['for','and','nor','but','or','yet','so'];
+        letters.forEach(l => {
+            const span = document.createElement('span');
+            span.className = `fb-letter f-${l}`;
+            span.textContent = l.toUpperCase()[0];
+            fanboysRow.appendChild(span);
+        });
+    }
+    buildFanboysRow();
+    
+    async function startLesson() {
+        startScreen.classList.remove('active');
+        mainContent.style.display = 'flex';
+        subtitleArea.style.display = 'block';
+        resultScreen.classList.remove('active');
+        document.getElementById('stage').classList.remove('paused');
+        // 重置状态
+        if (pauseResolve) { pauseResolve(); pauseResolve = null; }
+        isPaused = false;
+        isPlaying = true;
+        lessonAbort = false;
+        await startLessonAtStep(0);
+    }
+    
+    function resetToStart() {
+        if (isPlaying) { lessonAbort = true; isPlaying = false; }
+        if (pauseResolve) { pauseResolve(); pauseResolve = null; }
+        isPaused = false;
+        if (progressInterval) clearInterval(progressInterval);
+        document.getElementById('stage').classList.remove('paused');
+        mainContent.style.display = 'none';
+        subtitleArea.style.display = 'none';
+        resultScreen.classList.remove('active');
+        startScreen.classList.add('active');
+        progressFill.style.width = '0%';
+        dragHandle.style.left = '0%';
+        progressText.textContent = 'Lesson Progress';
+        stepCounter.textContent = 'Compound Sentences';
+        pauseIndicator.innerHTML = '<span>⏸️</span> <span>Click bar to pause</span>';
+        AudioFX.suspend();
+        if (!AudioFX.muted) AudioFX.resume();
+    }
+    
+    // 事件绑定
+    document.getElementById('musicBtn').onclick = () => {
+        const m = AudioFX.toggle();
+        document.getElementById('musicBtn').innerHTML = m ? '🔇' : '🔊';
+    };
+    document.getElementById('startLessonBtn').onclick = startLesson;
+    document.getElementById('restartBtn').onclick = () => { resetToStart(); startLesson(); };
+    document.getElementById('backStartBtn').onclick = resetToStart;
+    setupProgressBar();
+    
+    window.onload = () => {
+        if (AudioFX.muted) document.getElementById('musicBtn').innerHTML = '🔇';
+        else document.getElementById('musicBtn').innerHTML = '🔊';
+    };
+</script>
+</body>
+</html>

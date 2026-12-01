@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shirley’s Irregular Verbs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1F3FC;--surface:#FFFFFF;--ink:#1B1B4B;--muted:#5E6290;--line:#D5D9F0;
+  --c1:#2B4BFF;--c2:#E5308C;--c3:#C77700;--c3chip:#F5A300;--ok:#0E7A52;--bad:#C4262E;
+  --disp:'Bricolage Grotesque','Noto Sans TC',sans-serif;--body:'Bricolage Grotesque','Noto Sans TC',sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0F1030;--surface:#191A47;--ink:#ECEEFF;--muted:#A3A8D8;--line:#2C2E66;--c1:#8CA0FF;--c2:#FF7DB8;--c3:#FFC247;--ok:#4FD6A0;--bad:#FF8087}}
+:root[data-theme="dark"]{--paper:#0F1030;--surface:#191A47;--ink:#ECEEFF;--muted:#A3A8D8;--line:#2C2E66;--c1:#8CA0FF;--c2:#FF7DB8;--c3:#FFC247;--ok:#4FD6A0;--bad:#FF8087}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%}
+body{min-height:100%;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--c1);outline-offset:2px;border-radius:6px}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px 64px}
+.hidden{display:none!important}
+
+/* ---- hero: the verb that changes shape ---- */
+.hero{padding:28px 0 22px}
+.hero h1{font-size:1rem;font-weight:700;letter-spacing:.01em;color:var(--muted)}
+.hero h1 span{font-weight:500;margin-left:8px}
+.hero .slot{margin-top:6px;font-size:clamp(64px,19vw,116px)}
+.steps{display:flex;gap:18px;margin-top:10px;font-size:.82rem;color:var(--muted)}
+.steps span{padding-bottom:3px;border-bottom:3px solid transparent;transition:color .25s,border-color .25s}
+.steps span.on{color:var(--ink);font-weight:700}
+.steps span.on:nth-child(1){border-color:var(--c1)}.steps span.on:nth-child(2){border-color:var(--c2)}.steps span.on:nth-child(3){border-color:var(--c3chip)}
+
+.slot{font-family:var(--disp);font-weight:700;line-height:1.02;letter-spacing:-.03em;min-height:1.05em;display:flex;flex-wrap:wrap;align-items:baseline}
+.slot .chg{font-weight:800}
+.slot i{font-style:normal;display:inline-block}
+.slot i.out{animation:out .24s ease-in forwards;animation-delay:calc(var(--i)*25ms)}
+.slot i.in{animation:inn .6s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i)*60ms)}
+@keyframes out{to{opacity:0;transform:translateY(-.45em) scaleY(.5);filter:blur(4px)}}
+@keyframes inn{from{opacity:0;transform:translateY(.7em) scaleX(.55);font-variation-settings:'wdth' 75,'wght' 300}}
+
+/* ---- controls ---- */
+.tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px}
+.tabs .ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);background:var(--ink);border-radius:10px;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.tabs[data-i="1"] .ind{transform:translateX(100%)}.tabs[data-i="2"] .ind{transform:translateX(200%)}
+.tabs button{position:relative;z-index:1;padding:11px 6px;font-weight:700;font-size:.92rem;color:var(--muted);transition:color .25s}
+.tabs button.active{color:var(--paper)}
+.tools{margin-top:18px}
+.search{width:100%;padding:13px 2px;border:0;border-bottom:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:1.05rem;outline:none;transition:border-color .2s}
+.search::placeholder{color:var(--muted)}.search:focus{border-color:var(--c1)}
+.views{display:flex;gap:22px;margin-top:14px}
+.views button{padding:4px 0;font-weight:700;color:var(--muted);border-bottom:3px solid transparent}
+.views button.active{color:var(--ink);border-color:var(--ink)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:.86rem;color:var(--muted);display:inline-flex;align-items:center;gap:7px;transition:background .2s,color .2s,border-color .2s}
+.pill.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.pill .pat{gap:2px}
+.notice{margin-top:14px;font-size:.8rem;color:var(--muted)}
+.empty{padding:40px 0;color:var(--muted)}
+
+/* pattern chips: colour = which form the word shares */
+.pat{display:inline-flex;gap:3px}
+.pat b{width:18px;height:18px;border-radius:5px;display:grid;place-items:center;font-size:.64rem;font-weight:800;color:#fff}
+.pat .A{background:var(--c1)}.pat .B{background:var(--c2)}.pat .C{background:var(--c3chip);color:#1B1B4B}
+:root:not([data-theme="light"]) .pat .A{color:#0F1030}
+
+/* ---- list: a timetable, not a card stack ---- */
+.board{margin-top:18px;border-top:2px solid var(--ink)}
+.row{border-bottom:1px solid var(--line);position:relative}
+.row-main{display:block;width:100%;text-align:left;padding:16px 88px 14px 0}
+.forms{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;font-family:var(--disp);font-weight:600;font-size:clamp(1.15rem,5vw,1.55rem);letter-spacing:-.02em;line-height:1.15;overflow-wrap:anywhere}
+.forms .f1{color:var(--c1);font-weight:800}
+.forms .chg{font-weight:800}.forms .f2 .chg{color:var(--c2)}.forms .f3 .chg{color:var(--c3)}
+.sub{display:flex;align-items:center;gap:12px;margin-top:6px;font-size:.88rem;color:var(--muted)}
+.sub .note{font-size:.8rem}
+.star{position:absolute;top:12px;right:0;width:36px;height:36px;display:grid;place-items:center;font-size:1.3rem;color:var(--line);transition:color .2s,transform .3s cubic-bezier(.3,1.8,.5,1)}
+.star[aria-pressed="true"]{color:var(--c3chip);transform:rotate(72deg) scale(1.15)}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.row.open .more{grid-template-rows:1fr}
+.more>div{overflow:hidden}
+.more .slot{font-size:clamp(44px,12vw,64px);padding-top:4px}
+.more .steps{margin-bottom:8px}
+.ex{margin:10px 0 0;padding-left:12px;border-left:4px solid var(--c1);font-size:.92rem}
+.ex.e2{border-color:var(--c2)}.ex.e3{border-color:var(--c3chip)}
+.replay{margin:12px 0 18px;font-weight:700;font-size:.86rem;color:var(--c1)}
+
+/* ---- flash card ---- */
+.stage{margin-top:22px}
+.scene{perspective:1200px}
+.card{position:relative;width:100%;height:410px;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.4,0,.2,1);cursor:pointer}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;padding:28px 26px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto}
+.front{background:var(--surface);border:1px solid var(--line)}
+.back{background:#1B1B4B;color:#ECEEFF;transform:rotateY(180deg)}
+:root[data-theme="dark"] .back,:root:not([data-theme="light"]) .back{background:#262880}
+.card .top{display:flex;align-items:center;justify-content:space-between}
+.card .slot{font-size:clamp(54px,16vw,84px);color:var(--c1)}
+.mean{font-size:1.35rem;color:var(--muted);font-weight:500}
+.ex1{font-size:.95rem;color:var(--muted);font-style:italic}
+.flipnote{font-size:.78rem;color:var(--muted)}
+.back .big{font-family:var(--disp);font-weight:800;font-size:clamp(40px,12vw,58px);line-height:1.05;letter-spacing:-.03em}
+.back .big small{display:block;font-family:var(--body);font-size:.78rem;font-weight:500;letter-spacing:0;opacity:.7}
+.back .b2{color:#ECEEFF}.back .b2 .chg{color:#FF7DB8}.back .b3{color:#ECEEFF}.back .b3 .chg{color:#FFC247}
+.back i{font-style:normal;display:inline-block}
+.back i.in{animation:inn .6s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i)*60ms)}
+.back .exs{font-size:.85rem;opacity:.9}
+.back .note{margin-top:4px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.12);font-size:.84rem}
+.back .star{color:rgba(255,255,255,.35)}
+.card .star{position:static}
+.pager{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.circle{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);font-size:1.3rem;display:grid;place-items:center;transition:background .2s,color .2s}
+.circle:hover{background:var(--ink);color:var(--paper)}
+.count{font-weight:700;color:var(--muted)}
+
+/* ---- quiz ---- */
+.track{display:flex;gap:6px;margin-bottom:22px}
+.track span{flex:1;height:6px;border-radius:3px;background:var(--line);transition:background .3s}
+.track span.done{background:var(--ok)}.track span.miss{background:var(--bad)}.track span.now{background:var(--ink)}
+.q-prompt{font-family:var(--disp);font-weight:800;letter-spacing:-.03em;font-size:clamp(2.2rem,9vw,3.2rem);line-height:1.05;color:var(--c1)}
+.q-prompt small{display:block;font-family:var(--body);font-size:1.05rem;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:6px}
+.q-sentence{margin-top:16px;padding-left:14px;border-left:4px solid var(--c2);font-size:1.15rem}
+.field{display:block;width:100%;margin-top:16px;padding:12px 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:1.3rem;outline:none}
+.field:focus{border-color:var(--c1)}.field:disabled{opacity:.7}
+.field.v2:focus{border-color:var(--c2)}.field.v3:focus{border-color:var(--c3chip)}
+.fb{margin-top:16px;font-weight:700;font-size:1.05rem}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.fb .chg{font-weight:800}
+.cta{width:100%;margin-top:22px;padding:15px;border-radius:14px;background:var(--ink);color:var(--paper);font-weight:700;font-size:1rem;transition:transform .15s}
+.cta:active{transform:scale(.98)}
+.summary h2{font-family:var(--disp);font-weight:800;font-size:clamp(2.4rem,10vw,3.6rem);letter-spacing:-.03em;line-height:1}
+.summary p{margin-top:8px;color:var(--muted)}
+
+.say{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.86rem;color:var(--muted);padding:4px;border-radius:8px;transition:color .2s}
+.say svg,.sayall svg{width:20px;height:20px}
+.say:hover,.sayall:hover{color:var(--c1)}
+.sayall{position:absolute;top:12px;right:40px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:var(--muted);transition:color .2s}
+.say.on svg,.sayall.on svg{animation:wave .9s ease-out}
+@keyframes wave{30%{transform:scale(1.4)}100%{transform:scale(1)}}
+.grp{display:flex;align-items:center;gap:4px}
+.acts{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:12px 0 18px}
+.acts .replay{margin:0}
+.back .say{color:#ECEEFF}
+.back .big .say{margin-left:10px;vertical-align:middle}
+.back .say-row{margin-top:6px}
+.fb .say{margin-left:10px;color:var(--muted);vertical-align:middle}
+.q-prompt .say{vertical-align:middle;margin-left:12px}
+.no-tts [data-say]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>Shirley’s Irregular Verbs <span lang="zh-TW">不規則動詞</span></h1>
+    <div class="slot" id="hero-slot" aria-live="off">go</div>
+    <div class="steps" id="hero-steps"><span>原形</span><span>過去式</span><span>過去分詞</span></div>
+  </header>
+
+  <nav class="tabs" id="tabs" data-i="0" aria-label="Mode">
+    <span class="ind"></span>
+    <button onclick="void 0" class="active" data-mode="learn">Study</button>
+    <button onclick="void 0" data-mode="review">Review</button>
+    <button onclick="void 0" data-mode="quiz">Quiz</button>
+  </nav>
+
+  <section class="tools" id="tools">
+    <input type="search" id="search" class="search" placeholder="Search a verb or its meaning" aria-label="Search verbs">
+    <div class="views" id="views">
+      <button onclick="void 0" class="active" data-view="list">Overview</button>
+      <button onclick="void 0" data-view="card">Flash cards</button>
+    </div>
+    <div class="pills" id="pills">
+      <button onclick="void 0" class="pill active" data-filter="all">All</button>
+      <button onclick="void 0" class="pill" data-filter="AAA"><span class="pat"><b class="A">A</b><b class="A">A</b><b class="A">A</b></span>same</button>
+      <button onclick="void 0" class="pill" data-filter="ABA"><span class="pat"><b class="A">A</b><b class="B">B</b><b class="A">A</b></span>back home</button>
+      <button onclick="void 0" class="pill" data-filter="ABB"><span class="pat"><b class="A">A</b><b class="B">B</b><b class="B">B</b></span>past = done</button>
+      <button onclick="void 0" class="pill" data-filter="ABC"><span class="pat"><b class="A">A</b><b class="B">B</b><b class="C">C</b></span>all change</button>
+      <button onclick="void 0" class="pill" data-filter="fav">★ Saved</button>
+    </div>
+    <p class="notice hidden" id="notice"></p>
+  </section>
+
+  <div id="list" class="board"></div>
+
+  <div id="cards" class="stage hidden">
+    <div class="scene">
+      <div class="card" id="card" tabindex="0" role="button" aria-label="Flip card">
+        <div class="face front">
+          <div class="top"><span class="pat" id="c-pat"></span><span class="grp"><button onclick="void 0" class="say" id="c-say" aria-label="Hear this verb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><button onclick="void 0" class="star" id="c-star" aria-label="Save verb" aria-pressed="false">★</button></span></div>
+          <div class="slot" id="c-slot"></div>
+          <div class="mean" id="c-mean"></div>
+          <div class="ex1" id="c-ex1"></div>
+          <div class="flipnote">Tap to see the past forms</div>
+        </div>
+        <div class="face back">
+          <div class="big b2"><small>過去式</small><span id="b-v2"></span><button onclick="void 0" class="say" id="b-s2" aria-label="Hear the past form"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button></div>
+          <div class="big b3"><small>過去分詞</small><span id="b-v3"></span><button onclick="void 0" class="say" id="b-s3" aria-label="Hear the past participle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button></div>
+          <div class="exs" id="b-ex"></div>
+          <div class="say-row"><button onclick="void 0" class="say" id="b-all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Hear all three</button></div>
+          <div class="note" id="b-note"></div>
+        </div>
+      </div>
+    </div>
+    <div class="pager">
+      <button onclick="void 0" class="circle" id="prev" aria-label="Previous verb">←</button>
+      <span class="count" id="c-count">0 / 0</span>
+      <button onclick="void 0" class="circle" id="next" aria-label="Next verb">→</button>
+    </div>
+  </div>
+
+  <div id="quiz" class="stage hidden">
+    <div class="track" id="q-track"></div>
+    <div id="q-body"></div>
+    <button onclick="void 0" class="cta" id="q-act">Check answer</button>
+  </div>
+</div>
+
+<script>
+const VERB_URL="../../irregular/verbs.csv";
+const QUIZ_URL="../../irregular/verbs%20quiz.csv";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+if(!('speechSynthesis' in window))document.documentElement.classList.add('no-tts');
+function speak(words){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();words.forEach(w=>{const u=new SpeechSynthesisUtterance(w.replace(/\//g,', '));u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;speak(b.dataset.say.split('|'));b.classList.add('on');setTimeout(()=>b.classList.remove('on'),900)});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* sample data, used only when the CSV files cannot be reached */
+const mk=a=>({type:a[0],v1:a[1],mean:a[2],ex1:a[3],v2:a[4],ex2:a[5],v3:a[6],ex3:a[7],note:a[8]||''});
+const SAMPLE=[
+['AAA','cut','切','I cut the paper.','cut','She cut her hair last week.','cut','He has cut the cake.'],
+['AAA','put','放','Put the book here.','put','I put my keys on the desk.','put','She has put on a coat.'],
+['ABA','come','來','Come with me.','came','He came late.','come','They have come home.'],
+['ABA','run','跑','I run every day.','ran','She ran to school.','run','He has run ten miles.'],
+['ABB','buy','買','I buy milk.','bought','She bought a hat.','bought','We have bought tickets.'],
+['ABB','teach','教','He teaches English.','taught','She taught me yesterday.','taught','He has taught for ten years.'],
+['ABB','make','做','I make breakfast.','made','He made a cake.','made','She has made a plan.'],
+['ABB','catch','抓住','Catch the ball!','caught','He caught a cold.','caught','We have caught the bus.'],
+['ABC','go','去','I go to school.','went','She went home.','gone','He has gone to Tokyo.','have gone to 表示人還沒回來'],
+['ABC','take','拿；搭乘','Take a seat.','took','He took a taxi.','taken','She has taken a photo.'],
+['ABC','sing','唱歌','I sing in the shower.','sang','She sang a song.','sung','They have sung it twice.'],
+['ABC','write','寫','I write a diary.','wrote','He wrote a letter.','written','She has written a book.']
+].map(mk);
+const SAMPLEQ=[
+{q:'She _____ (go) to school yesterday.',a:'went'},{q:'I have _____ (write) three emails today.',a:'written'},
+{q:'He _____ (buy) a new bike last month.',a:'bought'},{q:'They have _____ (sing) this song before.',a:'sung'}];
+
+let data={verbs:[],quizzes:[],favs:[]};
+try{data.favs=JSON.parse(localStorage.getItem('sf_favs')||'[]')}catch(e){}
+const S={mode:'learn',view:'list',filter:'all',search:'',idx:0,qs:[],qi:0,step:'input',score:0,marks:[]};
+
+/* ---------- verb morphing ---------- */
+function diff(a,b){
+  let p=0;while(p<a.length&&p<b.length&&a[p].toLowerCase()===b[p].toLowerCase())p++;
+  let s=0;while(s<a.length-p&&s<b.length-p&&a[a.length-1-s]===b[b.length-1-s])s++;
+  return{pre:b.slice(0,p),mid:b.slice(p,b.length-s),suf:b.slice(b.length-s),oldMid:a.slice(p,a.length-s)};
+}
+const letters=(t,c)=>[...t].map((ch,i)=>`<i class="${c}" style="--i:${i}">${esc(ch)}</i>`).join('');
+const form=(base,w)=>{const d=diff(base,w);return esc(d.pre)+(d.mid?`<span class="chg">${esc(d.mid)}</span>`:'')+esc(d.suf)};
+function setStep(el,k){if(el)[...el.children].forEach((s,i)=>s.classList.toggle('on',i===k))}
+async function morph(slot,prev,next,ci,tok){
+  const d=diff(prev,next);
+  if(d.oldMid&&!RM.matches){
+    slot.innerHTML=esc(d.pre)+`<span class="chg" style="color:var(--c${ci-1})">${letters(d.oldMid,'out')}</span>`+esc(d.suf);
+    await wait(280+d.oldMid.length*25);
+  }
+  if(slot._tok!==tok)return;
+  slot.innerHTML=esc(d.pre)+`<span class="chg" style="color:var(--c${ci})">${letters(d.mid,RM.matches?'':'in')}</span>`+esc(d.suf);
+}
+async function playSeq(slot,stepsEl,seq){
+  const tok=slot._tok=(slot._tok||0)+1;
+  setStep(stepsEl,0);
+  slot.innerHTML=`<span class="chg" style="color:var(--c1)">${esc(seq[0])}</span>`;
+  for(let k=1;k<3;k++){
+    await wait(RM.matches?400:800);
+    if(slot._tok!==tok)return;
+    setStep(stepsEl,k);
+    await morph(slot,seq[k-1],seq[k],k+1,tok);
+  }
+}
+const patHTML=t=>`<span class="pat">${[...t].map(c=>`<b class="${c}">${c}</b>`).join('')}</span>`;
+
+/* hero: the one moment of orchestrated motion */
+const HERO=[['go','went','gone'],['take','took','taken'],['sing','sang','sung'],['buy','bought','bought'],['write','wrote','written'],['come','came','come']];
+async function heroLoop(){
+  const slot=$('#hero-slot'),steps=$('#hero-steps');let i=0;
+  setStep(steps,0);slot.innerHTML=`<span class="chg" style="color:var(--c1)">go</span>`;
+  if(RM.matches)return;
+  for(;;){
+    await playSeq(slot,steps,HERO[i%HERO.length]);
+    await wait(2200);i++;
+  }
+}
+
+/* ---------- data ---------- */
+function parseCSV(text,isVerb){
+  return text.trim().split(/\r?\n/).slice(1).map(r=>{
+    const c=r.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(v=>v.trim().replace(/^"|"$/g,''));
+    if(isVerb)return{type:c[0].split('(')[0].trim().toUpperCase(),v1:c[1],mean:c[2],ex1:c[3],v2:c[4],ex2:c[5],v3:c[6],ex3:c[7],note:c[8]||''};
+    return{q:c[0],a:c[1]};
+  }).filter(v=>isVerb?v.v1:v.q);
+}
+async function load(){
+  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),5000);
+  try{
+    const [v,q]=await Promise.all([
+      fetch(VERB_URL+'?t='+Date.now(),{signal:ctl.signal}).then(r=>{if(!r.ok)throw 0;return r.text()}),
+      fetch(QUIZ_URL+'?t='+Date.now(),{signal:ctl.signal}).then(r=>{if(!r.ok)throw 0;return r.text()})]);
+    data.verbs=parseCSV(v,true);data.quizzes=parseCSV(q,false);
+    if(!data.verbs.length)throw 0;
+  }catch(e){
+    data.verbs=SAMPLE;data.quizzes=SAMPLEQ;
+    const n=$('#notice');n.textContent='Showing '+SAMPLE.length+' sample verbs. The full list loads when this page sits next to the CSV files.';n.classList.remove('hidden');
+  }
+  clearTimeout(to);
+  render();
+}
+
+/* ---------- views ---------- */
+const list=()=>data.verbs.filter(v=>{
+  const f=S.filter==='fav'?data.favs.includes(v.v1):(S.filter==='all'||v.type===S.filter);
+  return f&&(v.v1.toLowerCase().includes(S.search)||v.mean.toLowerCase().includes(S.search));
+});
+function saveFavs(){try{localStorage.setItem('sf_favs',JSON.stringify(data.favs))}catch(e){}}
+function toggleFav(w){const i=data.favs.indexOf(w);i>-1?data.favs.splice(i,1):data.favs.push(w);saveFavs()}
+
+function render(){
+  const quiz=S.mode==='quiz';
+  $('#tools').classList.toggle('hidden',quiz);
+  $('#quiz').classList.toggle('hidden',!quiz);
+  $('#list').classList.toggle('hidden',quiz||S.view!=='list');
+  $('#cards').classList.toggle('hidden',quiz||S.view!=='card');
+  if(quiz){if(!S.qs.length)newQuiz();drawQuiz();return}
+  const L=list();
+  if(S.view==='list')drawList(L);else drawCard(L);
+}
+function drawList(L){
+  $('#list').innerHTML=L.length?L.map((v,i)=>`
+  <article class="row" data-v="${esc(v.v1)}" data-i="${i}">
+    <button onclick="void 0" class="row-main" aria-expanded="false">
+      <div class="forms"><span class="f1">${esc(v.v1)}</span><span class="f2">${form(v.v1,v.v2)}</span><span class="f3">${form(v.v1,v.v3)}</span></div>
+      <div class="sub">${patHTML(v.type)}<span>${esc(v.mean)}</span>${v.note?`<span class="note">${esc(v.note)}</span>`:''}</div>
+    </button>
+    <button onclick="void 0" class="star" aria-label="Save ${esc(v.v1)}" aria-pressed="${data.favs.includes(v.v1)}">★</button>
+    <button onclick="void 0" class="sayall" data-say="${esc(v.v1)}|${esc(v.v2)}|${esc(v.v3)}" aria-label="Hear ${esc(v.v1)}, ${esc(v.v2)}, ${esc(v.v3)}">${ICON}</button>
+    <div class="more"><div>
+      <div class="slot"></div>
+      <div class="steps"><span>原形</span><span>過去式</span><span>過去分詞</span></div>
+      <p class="ex">${esc(v.ex1)}</p><p class="ex e2">${esc(v.ex2)}</p><p class="ex e3">${esc(v.ex3)}</p>
+      <div class="acts"><button onclick="void 0" class="replay">Replay the change</button>
+        <button onclick="void 0" class="say" data-say="${esc(v.v1)}">${ICON}${esc(v.v1)}</button>
+        <button onclick="void 0" class="say" data-say="${esc(v.v2)}">${ICON}${esc(v.v2)}</button>
+        <button onclick="void 0" class="say" data-say="${esc(v.v3)}">${ICON}${esc(v.v3)}</button></div>
+    </div></div>
+  </article>`).join(''):'<p class="empty">No verbs match. Clear the search or pick another group.</p>';
+}
+function drawCard(L){
+  const has=L.length>0;
+  if(!has){$('#c-count').textContent='0 / 0';$('#c-slot').innerHTML='';$('#c-mean').textContent='No verbs match. Try another group.';$('#c-ex1').textContent='';$('#c-pat').innerHTML='';return}
+  if(S.idx>=L.length)S.idx=0;
+  const v=L[S.idx];
+  $('#card').classList.remove('flipped');
+  $('#c-pat').innerHTML=patHTML(v.type);
+  $('#c-slot').innerHTML=`<span class="chg" style="color:var(--c1)">${esc(v.v1)}</span>`;
+  $('#c-mean').textContent=v.mean;$('#c-ex1').textContent=v.ex1;
+  $('#c-count').textContent=`${S.idx+1} / ${L.length}`;
+  $('#c-star').setAttribute('aria-pressed',data.favs.includes(v.v1));
+  const dv=(base,w)=>{const d=diff(base,w);return esc(d.pre)+(d.mid?`<span class="chg">${letters(d.mid,'in')}</span>`:'')+esc(d.suf)};
+  $('#b-v2').innerHTML=dv(v.v1,v.v2);$('#b-v3').innerHTML=dv(v.v1,v.v3);
+  $('#b-ex').innerHTML=`<p>${esc(v.ex2)}</p><p>${esc(v.ex3)}</p>`;
+  const n=$('#b-note');n.textContent=v.note;n.style.display=v.note?'block':'none';
+  $('#c-say').dataset.say=v.v1;$('#b-s2').dataset.say=v.v2;$('#b-s3').dataset.say=v.v3;$('#b-all').dataset.say=v.v1+'|'+v.v2+'|'+v.v3;
+}
+function replayBack(){ // re-trigger the letter animation each time the card is flipped to the back
+  const L=list(),v=L[S.idx];if(!v)return;
+  const dv=(base,w)=>{const d=diff(base,w);return esc(d.pre)+(d.mid?`<span class="chg">${letters(d.mid,'in')}</span>`:'')+esc(d.suf)};
+  $('#b-v2').innerHTML=dv(v.v1,v.v2);$('#b-v3').innerHTML=dv(v.v1,v.v3);
+}
+function move(d){const L=list();if(!L.length)return;S.idx=(S.idx+d+L.length)%L.length;drawCard(L)}
+function flip(){const c=$('#card');c.classList.toggle('flipped');if(c.classList.contains('flipped'))setTimeout(replayBack,250)}
+
+/* ---------- quiz ---------- */
+function newQuiz(){
+  const useVerbs=data.quizzes.length===0||Math.random()>.5;
+  const pool=useVerbs?data.verbs.map(v=>({...v,isVerb:true})):data.quizzes.map(q=>({...q,isVerb:false}));
+  S.qs=pool.sort(()=>.5-Math.random()).slice(0,Math.min(10,pool.length));
+  S.qi=0;S.step='input';S.score=0;S.marks=[];
+}
+function drawTrack(){
+  $('#q-track').innerHTML=S.qs.map((_,i)=>`<span class="${S.marks[i]===1?'done':S.marks[i]===0?'miss':i===S.qi?'now':''}"></span>`).join('');
+}
+function drawQuiz(){
+  const body=$('#q-body'),act=$('#q-act');
+  if(S.qi>=S.qs.length){
+    $('#q-track').innerHTML='';
+    body.innerHTML=`<div class="summary"><h2>${S.score} of ${S.qs.length}</h2><p>${S.score===S.qs.length?'Every form in the right place.':'Review the verbs you missed, then try again.'}</p></div>`;
+    act.textContent='Practice again';S.step='done';return;
+  }
+  drawTrack();
+  const q=S.qs[S.qi];
+  body.innerHTML=q.isVerb
+   ?`<div class="q-prompt">${esc(q.v1)}<button onclick="void 0" class="say" data-say="${esc(q.v1)}" aria-label="Hear ${esc(q.v1)}">${ICON}</button><small>${esc(q.mean)}</small></div>
+     <input class="field v2" id="qv2" placeholder="Past form (V2)" autocomplete="off" autocapitalize="off" spellcheck="false">
+     <input class="field v3" id="qv3" placeholder="Past participle (V3)" autocomplete="off" autocapitalize="off" spellcheck="false">
+     <div class="fb hidden" id="fb"></div>`
+   :`<div class="q-prompt">Complete the sentence</div>
+     <p class="q-sentence">${esc(q.q.replace('_____','_______'))}</p>
+     <input class="field" id="qans" placeholder="Your answer" autocomplete="off" autocapitalize="off" spellcheck="false">
+     <div class="fb hidden" id="fb"></div>`;
+  act.textContent='Check answer';S.step='input';
+  const first=body.querySelector('.field');if(first)first.focus({preventScroll:true});
+}
+function quizAct(){
+  const act=$('#q-act');
+  if(S.step==='done'){newQuiz();drawQuiz();return}
+  const q=S.qs[S.qi];
+  if(S.step==='input'){
+    let ok,ans;
+    if(q.isVerb){
+      const a=$('#qv2').value.trim().toLowerCase(),b=$('#qv3').value.trim().toLowerCase();
+      ok=a===q.v2.toLowerCase()&&b===q.v3.toLowerCase();
+      ans=`${form(q.v1,q.v2)} / ${form(q.v1,q.v3)}`;
+      $('#qv2').disabled=$('#qv3').disabled=true;
+    }else{
+      ok=$('#qans').value.trim().toLowerCase()===q.a.toLowerCase();ans=esc(q.a);$('#qans').disabled=true;
+    }
+    const fb=$('#fb');fb.classList.remove('hidden');fb.className='fb '+(ok?'ok':'no');
+    fb.innerHTML=(ok?'Correct':'Answer: '+ans)+(q.isVerb?`<button onclick="void 0" class="say" data-say="${esc(q.v1)}|${esc(q.v2)}|${esc(q.v3)}" aria-label="Hear all three forms">${ICON}</button>`:'');
+    S.marks[S.qi]=ok?1:0;if(ok)S.score++;drawTrack();
+    act.textContent=S.qi===S.qs.length-1?'See result':'Next question';S.step='next';
+  }else{S.qi++;drawQuiz()}
+}
+
+/* ---------- wiring ---------- */
+$('#tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  $$('#tabs button').forEach(x=>x.classList.toggle('active',x===b));
+  $('#tabs').dataset.i=['learn','review','quiz'].indexOf(b.dataset.mode);
+  S.mode=b.dataset.mode;if(S.mode==='quiz')S.qs=[];render();
+});
+$('#views').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  $$('#views button').forEach(x=>x.classList.toggle('active',x===b));S.view=b.dataset.view;render();
+});
+$('#pills').addEventListener('click',e=>{
+  const b=e.target.closest('.pill');if(!b)return;
+  $$('#pills .pill').forEach(x=>x.classList.toggle('active',x===b));S.filter=b.dataset.filter;S.idx=0;render();
+});
+$('#search').addEventListener('input',e=>{S.search=e.target.value.trim().toLowerCase();S.idx=0;render()});
+$('#list').addEventListener('click',e=>{
+  const row=e.target.closest('.row');if(!row)return;
+  const v=data.verbs.find(x=>x.v1===row.dataset.v);
+  if(e.target.closest('.star')){toggleFav(row.dataset.v);e.target.closest('.star').setAttribute('aria-pressed',data.favs.includes(row.dataset.v));return}
+  const play=()=>playSeq(row.querySelector('.slot'),row.querySelector('.steps'),[v.v1,v.v2,v.v3]);
+  if(e.target.closest('.replay')){play();return}
+  if(e.target.closest('.row-main')){
+    const open=!row.classList.contains('open');
+    $$('.row.open').forEach(r=>{r.classList.remove('open');r.querySelector('.row-main').setAttribute('aria-expanded','false')});
+    if(open){row.classList.add('open');row.querySelector('.row-main').setAttribute('aria-expanded','true');play()}
+  }
+});
+$('#card').addEventListener('click',e=>{if(!e.target.closest('.star')&&!e.target.closest('[data-say]'))flip()});
+$('#card').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+$('#c-star').addEventListener('click',e=>{
+  e.stopPropagation();const v=list()[S.idx];if(!v)return;toggleFav(v.v1);e.currentTarget.setAttribute('aria-pressed',data.favs.includes(v.v1));
+});
+$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);
+document.addEventListener('keydown',e=>{
+  if(S.mode==='quiz'){if(e.key==='Enter'&&!e.isComposing){e.preventDefault();quizAct()}return}
+  if(S.view==='card'&&document.activeElement!==$('#search')){if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}
+});
+let sx=0;const card=$('#card');
+card.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+card.addEventListener('touchend',e=>{const d=sx-e.changedTouches[0].clientX;if(Math.abs(d)>50)move(d>0?1:-1)},{passive:true});
+$('#q-act').addEventListener('click',quizAct);
+
+load();heroLoop();
+</script>
+</body>
+</html>

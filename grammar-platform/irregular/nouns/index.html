@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shirley’s Irregular Nouns</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E9F2EF;--surface:#FFFFFF;--ink:#0E2F2E;--muted:#587672;--line:#CCDFD9;
+  --c1:#E8590C;--c2:#0A7C86;--ok:#0E7A52;--bad:#C4262E;
+  --disp:'Bricolage Grotesque','Noto Sans TC',sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0B1E1E;--surface:#112B2B;--ink:#E4F3F0;--muted:#93B5B0;--line:#1F4442;--c1:#FF9A5C;--c2:#4FD1C5;--ok:#4FD6A0;--bad:#FF8087}}
+:root[data-theme="dark"]{--paper:#0B1E1E;--surface:#112B2B;--ink:#E4F3F0;--muted:#93B5B0;--line:#1F4442;--c1:#FF9A5C;--c2:#4FD1C5;--ok:#4FD6A0;--bad:#FF8087}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%}
+body{min-height:100%;background:var(--paper);color:var(--ink);font-family:var(--disp);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
+:focus-visible{outline:3px solid var(--c2);outline-offset:2px;border-radius:6px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px 64px}
+.hidden{display:none!important}
+
+/* one becomes many */
+.dots{position:relative;display:inline-block;width:40px;height:14px;flex:none}
+.dots i{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--c1);transition:transform .55s cubic-bezier(.3,1.6,.5,1),background .3s}
+.dots.many i{background:var(--c2)}
+.dots.many i:nth-child(2){transform:translateX(13px)}.dots.many i:nth-child(3){transform:translateX(26px)}
+.dots.big{width:72px;height:24px}.dots.big i{width:24px;height:24px}
+.dots.big.many i:nth-child(2){transform:translateX(23px)}.dots.big.many i:nth-child(3){transform:translateX(46px)}
+
+.hero{padding:28px 0 22px}
+.hero h1{font-size:1rem;font-weight:700;color:var(--muted)}
+.hero h1 span{font-weight:500;margin-left:8px}
+.hero .slot{margin-top:6px;font-size:clamp(64px,19vw,120px)}
+.hero .dots{margin-top:10px}
+.steps{display:flex;gap:18px;margin-top:12px;font-size:.82rem;color:var(--muted)}
+.steps span{padding-bottom:3px;border-bottom:3px solid transparent;transition:color .25s,border-color .25s}
+.steps span.on{color:var(--ink);font-weight:700}
+.steps span.on:nth-child(1){border-color:var(--c1)}.steps span.on:nth-child(2){border-color:var(--c2)}
+
+.slot{font-weight:700;line-height:1.02;letter-spacing:-.03em;min-height:1.05em;display:flex;flex-wrap:wrap;align-items:baseline}
+.slot .chg{font-weight:800}
+.slot i{font-style:normal;display:inline-block}
+.slot i.out{animation:out .24s ease-in forwards;animation-delay:calc(var(--i)*25ms)}
+.slot i.in,.back i.in{font-style:normal;display:inline-block;animation:inn .6s cubic-bezier(.2,1.5,.4,1) both;animation-delay:calc(var(--i)*60ms)}
+.echo{animation:echo .9s ease-out both}
+@keyframes out{to{opacity:0;transform:translateY(-.45em) scaleY(.5);filter:blur(4px)}}
+@keyframes inn{from{opacity:0;transform:translateY(.7em) scaleX(.55);font-variation-settings:'wdth' 75,'wght' 300}}
+@keyframes echo{0%{text-shadow:0 0 0 transparent}40%{text-shadow:.07em .07em 0 var(--c2),.14em .14em 0 color-mix(in srgb,var(--c2) 45%,transparent)}100%{text-shadow:.04em .04em 0 var(--c2),.08em .08em 0 color-mix(in srgb,var(--c2) 40%,transparent)}}
+
+.tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px}
+.tabs .ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);background:var(--ink);border-radius:10px;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+.tabs[data-i="1"] .ind{transform:translateX(100%)}.tabs[data-i="2"] .ind{transform:translateX(200%)}
+.tabs button{position:relative;z-index:1;padding:11px 6px;font-weight:700;font-size:.92rem;color:var(--muted);transition:color .25s}
+.tabs button.active{color:var(--paper)}
+.tools{margin-top:18px}
+.search{width:100%;padding:13px 2px;border:0;border-bottom:2px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:1.05rem;outline:none;transition:border-color .2s}
+.search::placeholder{color:var(--muted)}.search:focus{border-color:var(--c2)}
+.views{display:flex;gap:22px;margin-top:14px}
+.views button{padding:4px 0;font-weight:700;color:var(--muted);border-bottom:3px solid transparent}
+.views button.active{color:var(--ink);border-color:var(--ink)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pill{padding:7px 14px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:.86rem;color:var(--muted);transition:background .2s,color .2s,border-color .2s}
+.pill.active{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.notice{margin-top:14px;font-size:.8rem;color:var(--muted)}
+.empty{padding:40px 0;color:var(--muted)}
+
+/* ledger: one | many */
+.ledger{margin-top:18px;border-top:2px solid var(--ink)}
+.row{position:relative;border-bottom:1px solid var(--line)}
+.row-main{display:grid;grid-template-columns:1fr 1fr;width:100%;text-align:left;padding:16px 88px 14px 0;gap:14px}
+.half{display:flex;flex-direction:column;gap:6px;min-width:0}
+.half+.half{padding-left:14px;border-left:2px solid var(--line)}
+.w{font-weight:800;font-size:clamp(1.3rem,5.6vw,1.9rem);letter-spacing:-.02em;line-height:1.1;overflow-wrap:anywhere}
+.one .w{color:var(--c1)}.many .w .chg{color:var(--c2)}
+.zh{font-size:.88rem;color:var(--muted);font-weight:500}
+.tag{font-size:.78rem;color:var(--muted)}
+.star{position:absolute;top:12px;right:0;width:36px;height:36px;display:grid;place-items:center;font-size:1.3rem;color:var(--line);transition:color .2s,transform .3s cubic-bezier(.3,1.8,.5,1)}
+.star[aria-pressed="true"]{color:#F5A300;transform:rotate(72deg) scale(1.15)}
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.row.open .more{grid-template-rows:1fr}
+.more>div{overflow:hidden}
+.more .slot{font-size:clamp(46px,13vw,68px);padding-top:4px}
+.more .dots{margin:8px 0 2px}
+.ex{margin:10px 0 0;padding-left:12px;border-left:4px solid var(--c1);font-size:.92rem}
+.ex.e2{border-color:var(--c2)}
+.acts{display:flex;gap:18px;align-items:center;margin:12px 0 18px}
+.replay{font-weight:700;font-size:.86rem;color:var(--c2)}
+.say{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.86rem;color:var(--muted)}
+.say svg{width:18px;height:18px}
+
+.sayall{position:absolute;top:12px;right:40px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:var(--muted);transition:color .2s}
+.sayall svg{width:20px;height:20px}
+.say{padding:4px;border-radius:8px;transition:color .2s}
+.say:hover,.sayall:hover{color:var(--c2)}
+.say.on svg,.sayall.on svg{animation:wave .9s ease-out}
+@keyframes wave{30%{transform:scale(1.4)}100%{transform:scale(1)}}
+.grp{display:flex;align-items:center;gap:4px}
+.qrow .say,.rv .say{margin-top:2px}
+.no-tts [data-say]{display:none!important}
+/* flash card */
+.stage{margin-top:22px}
+.scene{perspective:1200px}
+.card{position:relative;width:100%;height:400px;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.4,0,.2,1);cursor:pointer}
+.card.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;padding:26px;display:flex;flex-direction:column;justify-content:center;gap:12px;overflow:auto}
+.front{background:var(--surface);border:1px solid var(--line)}
+.back{background:#0E2F2E;color:#E4F3F0;transform:rotateY(180deg)}
+:root[data-theme="dark"] .back,:root:not([data-theme="light"]) .back{background:#14403F}
+.card .top{display:flex;align-items:center;justify-content:space-between}
+.card .star{position:static}
+.card .slot{font-size:clamp(54px,16vw,84px);color:var(--c1)}
+.card .mean{font-size:1.3rem;color:var(--muted);font-weight:500}
+.card .sent{font-size:.95rem;color:var(--muted);font-style:italic}
+.flipnote{font-size:.78rem;color:var(--muted)}
+.back .big{font-weight:800;font-size:clamp(46px,14vw,70px);line-height:1.05;letter-spacing:-.03em}
+.back .big .chg{color:#5EEAD4}
+.back .dots i{background:#5EEAD4}
+.back .sent{font-size:.95rem;opacity:.9}
+.back .say{color:#E4F3F0}
+.pager{display:flex;align-items:center;justify-content:space-between;margin-top:18px}
+.circle{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);font-size:1.3rem;display:grid;place-items:center;transition:background .2s,color .2s}
+.circle:hover{background:var(--ink);color:var(--paper)}
+.count{font-weight:700;color:var(--muted)}
+
+/* review + quiz */
+.rv{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:26px}
+.rv.enter{animation:slide .4s cubic-bezier(.2,1,.3,1)}
+@keyframes slide{from{opacity:0;transform:translateX(24px)}}
+.rv .top{display:flex;justify-content:space-between;align-items:center}
+.rv .slot{font-size:clamp(54px,16vw,84px);color:var(--c1);margin-top:10px}
+.rv .dots{margin:10px 0}
+.field{display:block;width:100%;margin-top:12px;padding:12px 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:1.3rem;outline:none}
+.field:focus{border-color:var(--c2)}.field:disabled{opacity:.7}
+.field.ok{border-color:var(--ok)}.field.no{border-color:var(--bad)}
+.fb{margin-top:12px;min-height:1.5em;font-weight:700}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.btns{display:flex;gap:12px;margin-top:14px}
+.cta{flex:1;padding:14px;border-radius:14px;font-weight:700;background:var(--ink);color:var(--paper);transition:transform .15s}
+.cta.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.cta:active{transform:scale(.98)}
+.qrow{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:end;padding:14px 0;border-bottom:1px solid var(--line)}
+.qrow .w{color:var(--c1)}
+.qrow .field{margin-top:0;font-size:1.1rem}
+.qrow .field.no,.qrow .field.ok{opacity:1}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.res .w{color:var(--c1)}.res .mine{font-size:.82rem;color:var(--muted)}
+.res .good{color:var(--ok)}.res .bad{color:var(--bad)}
+.start{padding:40px 0}
+.start h2,.score{font-weight:800;letter-spacing:-.03em;line-height:1;font-size:clamp(2.4rem,10vw,3.6rem)}
+.start p{margin:10px 0 22px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <h1>Shirley’s Irregular Nouns <span lang="zh-TW">不規則名詞</span></h1>
+    <div class="slot" id="hero-slot" aria-live="off">child</div>
+    <span class="dots big" id="hero-dots"><i></i><i></i><i></i></span>
+    <div class="steps" id="hero-steps"><span>單數</span><span>複數</span></div>
+  </header>
+
+  <nav class="tabs" id="tabs" data-i="0" aria-label="Mode">
+    <span class="ind"></span>
+    <button onclick="void 0" class="active" data-mode="learn">Learn</button>
+    <button onclick="void 0" data-mode="review">Review</button>
+    <button onclick="void 0" data-mode="quiz">Quiz</button>
+  </nav>
+
+  <section class="tools" id="tools">
+    <input type="search" id="search" class="search" placeholder="Search a noun or its meaning" aria-label="Search nouns">
+    <div class="views" id="views">
+      <button onclick="void 0" class="active" data-view="list">Overview</button>
+      <button onclick="void 0" data-view="card">Flash cards</button>
+    </div>
+    <div class="pills" id="pills"></div>
+    <p class="notice hidden" id="notice"></p>
+  </section>
+
+  <div id="list" class="ledger"></div>
+
+  <div id="cards" class="stage hidden">
+    <div class="scene">
+      <div class="card" id="card" tabindex="0" role="button" aria-label="Flip card">
+        <div class="face front">
+          <div class="top"><span class="tag" id="c-tag"></span><span class="grp"><button onclick="void 0" class="say" id="c-say" aria-label="Hear the singular"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:20px;height:20px"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><button onclick="void 0" class="star" id="c-star" aria-label="Save noun" aria-pressed="false">★</button></span></div>
+          <div class="slot" id="c-slot"></div>
+          <span class="dots big" id="c-dots"><i></i><i></i><i></i></span>
+          <div class="mean" id="c-mean"></div>
+          <div class="sent" id="c-sent"></div>
+          <div class="flipnote">Tap to see the plural</div>
+        </div>
+        <div class="face back">
+          <div class="big" id="b-word"></div>
+          <span class="dots big many"><i></i><i></i><i></i></span>
+          <div class="sent" id="b-sent"></div>
+          <button onclick="void 0" class="say" id="b-say" aria-label="Hear the plural"></button>
+        </div>
+      </div>
+    </div>
+    <div class="pager">
+      <button onclick="void 0" class="circle" id="prev" aria-label="Previous noun">←</button>
+      <span class="count" id="c-count">0 / 0</span>
+      <button onclick="void 0" class="circle" id="next" aria-label="Next noun">→</button>
+    </div>
+  </div>
+
+  <div id="review" class="stage hidden">
+    <div id="rv-card" class="rv"></div>
+    <div class="pager">
+      <button onclick="void 0" class="circle" id="rprev" aria-label="Previous noun">←</button>
+      <span class="count" id="r-count">0 / 0</span>
+      <button onclick="void 0" class="circle" id="rnext" aria-label="Next noun">→</button>
+    </div>
+  </div>
+
+  <div id="quiz" class="stage hidden"></div>
+</div>
+
+<script>
+const CSV_URL="../../irregular/nouns.csv";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+let all=[],cats=new Map(),favs=[];
+try{favs=JSON.parse(localStorage.getItem('shirley_fav_nouns')||'[]')}catch(e){}
+const S={mode:'learn',view:'list',cat:'all',q:'',idx:0,ri:0,quiz:null};
+
+/* sample data, used only when the CSV cannot be reached */
+const SAMPLE=[
+['1 Vowel change','man','men','男人','The man is tall.','The men are tall.'],
+['1 Vowel change','foot','feet','腳','My foot hurts.','My feet hurt.'],
+['1 Vowel change','tooth','teeth','牙齒','I lost a tooth.','I brush my teeth.'],
+['1 Vowel change','goose','geese','鵝','A goose crossed the road.','Geese fly south.'],
+['1 Vowel change','mouse','mice','老鼠','A mouse ran away.','Mice hide in the wall.'],
+['2 Add -en','child','children','小孩','The child is laughing.','The children are laughing.'],
+['2 Add -en','ox','oxen','公牛','An ox pulls the cart.','Two oxen pull the cart.'],
+['3 f becomes ves','leaf','leaves','葉子','A leaf fell down.','Leaves cover the ground.'],
+['3 f becomes ves','wolf','wolves','狼','A wolf howled.','Wolves live in packs.'],
+['3 f becomes ves','knife','knives','刀子','Use a sharp knife.','Put the knives away.'],
+['4 Same form','sheep','sheep','綿羊','One sheep is white.','Ten sheep are white.'],
+['4 Same form','fish','fish','魚','I caught a fish.','We caught five fish.']
+];
+function addNoun(catRaw,s,p,zh,ss,ps){
+  const key=(catRaw.match(/\d+/)||[catRaw])[0];
+  if(!cats.has(key))cats.set(key,catRaw);
+  all.push({id:'noun-'+all.length,category:key,catLabel:catRaw,singular:s,plural:p,chinese:zh,s_sent:ss,p_sent:ps});
+}
+
+/* ---------- morphing ---------- */
+function diff(a,b){
+  let p=0;while(p<a.length&&p<b.length&&a[p].toLowerCase()===b[p].toLowerCase())p++;
+  let s=0;while(s<a.length-p&&s<b.length-p&&a[a.length-1-s]===b[b.length-1-s])s++;
+  return{pre:b.slice(0,p),mid:b.slice(p,b.length-s),suf:b.slice(b.length-s),oldMid:a.slice(p,a.length-s)};
+}
+const letters=(t,c)=>[...t].map((ch,i)=>`<i class="${c}" style="--i:${i}">${esc(ch)}</i>`).join('');
+const form=(a,b)=>{const d=diff(a,b);return esc(d.pre)+(d.mid?`<span class="chg">${esc(d.mid)}</span>`:'')+esc(d.suf)};
+const formIn=(a,b)=>{if(a===b)return`<span class="chg echo">${esc(b)}</span>`;const d=diff(a,b);return esc(d.pre)+`<span class="chg">${letters(d.mid,'in')}</span>`+esc(d.suf)};
+function setStep(el,k){if(el)[...el.children].forEach((s,i)=>s.classList.toggle('on',i===k))}
+async function morph(slot,a,b,tok){
+  if(a===b){slot.innerHTML=`<span class="chg echo" style="color:var(--c2)">${esc(b)}</span>`;return}
+  const d=diff(a,b);
+  if(d.oldMid&&!RM.matches){
+    slot.innerHTML=esc(d.pre)+`<span class="chg" style="color:var(--c1)">${letters(d.oldMid,'out')}</span>`+esc(d.suf);
+    await wait(280+d.oldMid.length*25);
+  }
+  if(slot._tok!==tok)return;
+  slot.innerHTML=esc(d.pre)+`<span class="chg" style="color:var(--c2)">${letters(d.mid,RM.matches?'':'in')}</span>`+esc(d.suf);
+}
+async function playPair(slot,dots,steps,a,b){
+  const tok=slot._tok=(slot._tok||0)+1;
+  setStep(steps,0);dots.classList.remove('many');
+  slot.innerHTML=`<span class="chg" style="color:var(--c1)">${esc(a)}</span>`;
+  await wait(RM.matches?400:850);
+  if(slot._tok!==tok)return;
+  setStep(steps,1);dots.classList.add('many');
+  await morph(slot,a,b,tok);
+}
+const HERO=[['child','children'],['mouse','mice'],['tooth','teeth'],['leaf','leaves'],['man','men'],['sheep','sheep'],['foot','feet']];
+async function heroLoop(){
+  const slot=$('#hero-slot'),dots=$('#hero-dots'),steps=$('#hero-steps');
+  setStep(steps,0);slot.innerHTML=`<span class="chg" style="color:var(--c1)">child</span>`;
+  if(RM.matches)return;
+  for(let i=0;;i++){await playPair(slot,dots,steps,...HERO[i%HERO.length]);await wait(2200)}
+}
+
+/* ---------- data ---------- */
+function splitCSV(str){
+  const res=[];let cur='',q=false;
+  for(const c of str){if(c==='"')q=!q;else if(c===','&&!q){res.push(cur);cur=''}else cur+=c}
+  res.push(cur);return res;
+}
+function parseCSV(text){
+  const rows=text.trim().split(/\r?\n/).filter(Boolean);
+  const h=rows[0].split(',').map(x=>x.trim().toLowerCase().replace(/^\uFEFF/,''));
+  const ix={
+    cat:h.findIndex(x=>x.includes('category')),
+    s:h.findIndex(x=>x.includes('singular')&&!x.includes('sent')),
+    p:h.findIndex(x=>x.includes('plural')&&!x.includes('sent')),
+    zh:h.findIndex(x=>x.includes('chinese')),
+    ss:h.findIndex(x=>x.includes('singular')&&x.includes('sent')),
+    ps:h.findIndex(x=>x.includes('plural')&&x.includes('sent'))};
+  rows.slice(1).forEach(r=>{
+    const c=splitCSV(r),g=i=>(c[i]||'').trim();
+    const s=g(ix.s),p=g(ix.p);
+    if(s&&p)addNoun(g(ix.cat)||'Other',s,p,g(ix.zh),g(ix.ss),g(ix.ps));
+  });
+}
+async function load(){
+  const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),5000);
+  try{
+    const r=await fetch(CSV_URL,{cache:'no-store',signal:ctl.signal});
+    if(!r.ok)throw 0;
+    parseCSV(await r.text());
+    if(!all.length)throw 0;
+  }catch(e){
+    all=[];cats=new Map();SAMPLE.forEach(a=>addNoun(...a));
+    const n=$('#notice');n.textContent='Showing '+SAMPLE.length+' sample nouns. The full list loads when this page sits next to the CSV file.';n.classList.remove('hidden');
+  }
+  clearTimeout(to);
+  drawPills();render();
+}
+function drawPills(){
+  const keys=[...cats.keys()].sort((a,b)=>isNaN(a)||isNaN(b)?String(a).localeCompare(b):a-b);
+  $('#pills').innerHTML=`<button onclick="void 0" class="pill active" data-cat="all">All</button><button onclick="void 0" class="pill" data-cat="fav">★ Saved</button>`+
+    keys.map(k=>`<button onclick="void 0" class="pill" data-cat="${esc(k)}">${esc(cats.get(k))}</button>`).join('');
+}
+const list=()=>all.filter(n=>{
+  const c=S.cat==='fav'?favs.includes(n.id):(S.cat==='all'||n.category===S.cat);
+  return c&&(!S.q||n.singular.toLowerCase().includes(S.q)||n.plural.toLowerCase().includes(S.q)||n.chinese.includes(S.q));
+});
+function toggleFav(id){const i=favs.indexOf(id);i>-1?favs.splice(i,1):favs.push(id);try{localStorage.setItem('shirley_fav_nouns',JSON.stringify(favs))}catch(e){}}
+if(!('speechSynthesis' in window))document.documentElement.classList.add('no-tts');
+function speak(t){
+  if(!('speechSynthesis' in window))return;
+  speechSynthesis.cancel();
+  String(t).split('|').forEach(w=>{const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)});
+}
+
+/* ---------- views ---------- */
+function render(){
+  const m=S.mode;
+  $('#tools').classList.toggle('hidden',m==='quiz');
+  $('#views').classList.toggle('hidden',m!=='learn');
+  $('#list').classList.toggle('hidden',!(m==='learn'&&S.view==='list'));
+  $('#cards').classList.toggle('hidden',!(m==='learn'&&S.view==='card'));
+  $('#review').classList.toggle('hidden',m!=='review');
+  $('#quiz').classList.toggle('hidden',m!=='quiz');
+  const L=list();
+  if(m==='learn')S.view==='list'?drawList(L):drawCard(L);
+  else if(m==='review')drawReview(L,false);
+  else if(!S.quiz)drawQuizStart();
+}
+function drawList(L){
+  $('#list').innerHTML=L.length?L.map(n=>`
+  <article class="row" data-id="${n.id}">
+    <button onclick="void 0" class="row-main" aria-expanded="false">
+      <span class="half one"><span class="w">${esc(n.singular)}</span><span class="zh">${esc(n.chinese)}</span><span class="dots"><i></i><i></i><i></i></span></span>
+      <span class="half many"><span class="w">${form(n.singular,n.plural)}</span><span class="tag">${esc(n.catLabel)}</span><span class="dots many"><i></i><i></i><i></i></span></span>
+    </button>
+    <button onclick="void 0" class="star" aria-label="Save ${esc(n.singular)}" aria-pressed="${favs.includes(n.id)}">★</button>
+    <button onclick="void 0" class="sayall" data-say="${esc(n.singular)}|${esc(n.plural)}" aria-label="Hear ${esc(n.singular)} and ${esc(n.plural)}">${ICON}</button>
+    <div class="more"><div>
+      <div class="slot"></div>
+      <span class="dots"><i></i><i></i><i></i></span>
+      <div class="steps"><span>單數</span><span>複數</span></div>
+      ${n.s_sent?`<p class="ex">${esc(n.s_sent)}</p>`:''}${n.p_sent?`<p class="ex e2">${esc(n.p_sent)}</p>`:''}
+      <div class="acts"><button onclick="void 0" class="replay">Replay the change</button>
+        <button onclick="void 0" class="say" data-say="${esc(n.singular)}">${ICON}${esc(n.singular)}</button>
+        <button onclick="void 0" class="say" data-say="${esc(n.plural)}">${ICON}${esc(n.plural)}</button></div>
+    </div></div>
+  </article>`).join(''):'<p class="empty">No nouns match. Clear the search or pick another group.</p>';
+}
+function drawCard(L){
+  if(!L.length){$('#c-count').textContent='0 / 0';$('#c-slot').innerHTML='';$('#c-mean').textContent='No nouns match. Try another group.';$('#c-sent').textContent='';$('#c-tag').textContent='';return}
+  if(S.idx>=L.length)S.idx=0;
+  const n=L[S.idx];
+  $('#card').classList.remove('flipped');
+  $('#c-tag').textContent=n.catLabel;$('#c-say').dataset.say=n.singular;
+  $('#c-slot').innerHTML=`<span class="chg" style="color:var(--c1)">${esc(n.singular)}</span>`;
+  $('#c-mean').textContent=n.chinese;$('#c-sent').textContent=n.s_sent;
+  $('#c-count').textContent=`${S.idx+1} / ${L.length}`;
+  $('#c-star').setAttribute('aria-pressed',favs.includes(n.id));
+  $('#b-word').innerHTML=formIn(n.singular,n.plural);
+  $('#b-sent').textContent=n.p_sent;
+  const b=$('#b-say');b.dataset.say=n.singular+'|'+n.plural;b.innerHTML=ICON+'Hear '+esc(n.singular)+' and '+esc(n.plural);
+}
+function flip(){
+  const c=$('#card');c.classList.toggle('flipped');
+  if(c.classList.contains('flipped')){const n=list()[S.idx];if(n)setTimeout(()=>{$('#b-word').innerHTML=formIn(n.singular,n.plural)},250)}
+}
+function move(d){const L=list();if(!L.length)return;S.idx=(S.idx+d+L.length)%L.length;drawCard(L)}
+
+/* review */
+function drawReview(L,anim){
+  const el=$('#rv-card');
+  if(!L.length){el.innerHTML='<p class="empty">No nouns to review. Pick another group.</p>';$('#r-count').textContent='0 / 0';return}
+  if(S.ri>=L.length)S.ri=0;
+  const n=L[S.ri];
+  el.className='rv'+(anim?' enter':'');
+  el.innerHTML=`<div class="top"><span class="tag">${esc(n.catLabel)}</span><button onclick="void 0" class="star" id="r-star" aria-label="Save noun" aria-pressed="${favs.includes(n.id)}" style="position:static">★</button></div>
+    <div class="slot" id="r-slot"><span class="chg" style="color:var(--c1)">${esc(n.singular)}</span></div>
+    <span class="dots big" id="r-dots"><i></i><i></i><i></i></span>
+    <button onclick="void 0" class="say" data-say="${esc(n.singular)}">${ICON}Hear the singular</button>
+    <div class="zh">${esc(n.chinese)}</div>
+    <input class="field" id="r-in" placeholder="Type the plural" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Plural of ${esc(n.singular)}">
+    <div class="fb" id="r-fb" aria-live="polite"></div>
+    <div class="btns"><button onclick="void 0" class="cta" id="r-check">Check</button><button onclick="void 0" class="cta alt" id="r-show">Show answer</button></div>`;
+  $('#r-count').textContent=`${S.ri+1} / ${L.length}`;
+}
+function reveal(n,ok){
+  const slot=$('#r-slot');slot._tok=(slot._tok||0)+1;
+  $('#r-dots').classList.add('many');morph(slot,n.singular,n.plural,slot._tok);
+  const fb=$('#r-fb');
+  if(ok===true){fb.className='fb ok';fb.textContent='Correct'}
+  else{fb.className='fb';fb.innerHTML='Answer: <b>'+esc(n.plural)+'</b>'}
+  speak(n.plural);
+}
+function checkReview(){
+  const n=list()[S.ri];if(!n)return;const inp=$('#r-in');
+  if(inp.value.trim().toLowerCase()===n.plural.toLowerCase()){inp.classList.add('ok');inp.classList.remove('no');reveal(n,true)}
+  else{inp.classList.add('no');$('#r-fb').className='fb no';$('#r-fb').textContent='Not yet. Look at the singular again, or show the answer.'}
+}
+function moveReview(d){const L=list();if(!L.length)return;S.ri=(S.ri+d+L.length)%L.length;drawReview(L,true)}
+
+/* quiz */
+function drawQuizStart(){
+  $('#quiz').innerHTML=`<div class="start"><h2>Ten nouns, one at a time.</h2><p>Type the plural of each word, then check them all together.</p><button onclick="void 0" class="cta" id="q-start" style="max-width:260px">Start quiz</button></div>`;
+}
+function startQuiz(){
+  S.quiz=[...all].sort(()=>.5-Math.random()).slice(0,Math.min(10,all.length));
+  $('#quiz').innerHTML=S.quiz.map((n,i)=>`<div class="qrow"><div><div class="w">${esc(n.singular)}</div><div class="zh">${esc(n.chinese)}</div><button onclick="void 0" class="say" data-say="${esc(n.singular)}" aria-label="Hear ${esc(n.singular)}">${ICON}</button></div>
+    <input class="field q-in" data-i="${i}" placeholder="Plural" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Plural of ${esc(n.singular)}"></div>`).join('')+
+    `<div class="btns" style="margin-top:22px"><button onclick="void 0" class="cta" id="q-submit">Check all answers</button></div>`;
+  const f=$('.q-in');if(f)f.focus({preventScroll:true});
+}
+function submitQuiz(){
+  let score=0;const ins=$$('.q-in');
+  const rows=S.quiz.map((n,i)=>{
+    const v=ins[i].value.trim(),ok=v.toLowerCase()===n.plural.toLowerCase();if(ok)score++;
+    return`<div class="res"><div><div class="w">${esc(n.singular)}</div><div class="zh">${esc(n.chinese)}</div></div>
+      <div><div class="w ${ok?'good':'bad'}">${ok?esc(n.plural):form(n.singular,n.plural)}</div><div class="mine">${ok?'Correct':'You wrote: '+(v?esc(v):'nothing')}<button onclick="void 0" class="say" data-say="${esc(n.singular)}|${esc(n.plural)}" aria-label="Hear ${esc(n.singular)} and ${esc(n.plural)}" style="margin-left:8px;vertical-align:middle">${ICON}</button></div></div></div>`}).join('');
+  $('#quiz').innerHTML=`<div class="score">${score} of ${S.quiz.length}</div><p style="margin:8px 0 14px;color:var(--muted)">${score===S.quiz.length?'Every plural in place.':'Study the ones you missed, then try again.'}</p>${rows}<div class="btns" style="margin-top:22px"><button onclick="void 0" class="cta" id="q-again">Practice again</button></div>`;
+}
+
+/* ---------- wiring ---------- */
+$('#tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  $$('#tabs button').forEach(x=>x.classList.toggle('active',x===b));
+  S.mode=b.dataset.mode;$('#tabs').dataset.i=['learn','review','quiz'].indexOf(S.mode);
+  S.idx=0;S.ri=0;if(S.mode==='quiz')S.quiz=null;render();
+});
+$('#views').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  $$('#views button').forEach(x=>x.classList.toggle('active',x===b));S.view=b.dataset.view;render();
+});
+$('#pills').addEventListener('click',e=>{
+  const b=e.target.closest('.pill');if(!b)return;
+  $$('#pills .pill').forEach(x=>x.classList.toggle('active',x===b));S.cat=b.dataset.cat;S.idx=0;S.ri=0;render();
+});
+$('#search').addEventListener('input',e=>{S.q=e.target.value.trim().toLowerCase();S.idx=0;S.ri=0;render()});
+$('#list').addEventListener('click',e=>{
+  const row=e.target.closest('.row');if(!row)return;
+  const n=all.find(x=>x.id===row.dataset.id);
+  const st=e.target.closest('.star');
+  if(st){toggleFav(n.id);st.setAttribute('aria-pressed',favs.includes(n.id));return}
+  const play=()=>playPair(row.querySelector('.slot'),row.querySelector('.more .dots'),row.querySelector('.steps'),n.singular,n.plural);
+  if(e.target.closest('.replay')){play();return}
+  if(e.target.closest('.row-main')){
+    const open=!row.classList.contains('open');
+    $$('.row.open').forEach(r=>{r.classList.remove('open');r.querySelector('.row-main').setAttribute('aria-expanded','false')});
+    if(open){row.classList.add('open');row.querySelector('.row-main').setAttribute('aria-expanded','true');play()}
+  }
+});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();speak(b.dataset.say);b.classList.add('on');setTimeout(()=>b.classList.remove('on'),900)}});
+$('#card').addEventListener('click',e=>{if(!e.target.closest('.star')&&!e.target.closest('[data-say]'))flip()});
+$('#card').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+$('#c-star').addEventListener('click',e=>{e.stopPropagation();const n=list()[S.idx];if(!n)return;toggleFav(n.id);e.currentTarget.setAttribute('aria-pressed',favs.includes(n.id))});
+$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);
+$('#rprev').onclick=()=>moveReview(-1);$('#rnext').onclick=()=>moveReview(1);
+$('#review').addEventListener('click',e=>{
+  const n=list()[S.ri];if(!n)return;
+  if(e.target.closest('#r-check'))checkReview();
+  else if(e.target.closest('#r-show'))reveal(n,null);
+  else if(e.target.closest('#r-star')){toggleFav(n.id);e.target.closest('#r-star').setAttribute('aria-pressed',favs.includes(n.id))}
+});
+$('#review').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='r-in'&&!e.isComposing){e.preventDefault();checkReview()}});
+$('#quiz').addEventListener('click',e=>{
+  if(e.target.closest('#q-start')||e.target.closest('#q-again'))startQuiz();
+  else if(e.target.closest('#q-submit'))submitQuiz();
+});
+$('#quiz').addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.classList.contains('q-in')&&!e.isComposing){
+    e.preventDefault();const ins=$$('.q-in'),i=ins.indexOf(e.target);
+    if(i<ins.length-1)ins[i+1].focus();else submitQuiz();
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(['INPUT','TEXTAREA'].includes(document.activeElement.tagName))return;
+  if(S.mode==='learn'&&S.view==='card'){if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}
+  if(S.mode==='review'){if(e.key==='ArrowRight')moveReview(1);if(e.key==='ArrowLeft')moveReview(-1)}
+});
+let sx=0;const card=$('#card');
+card.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+card.addEventListener('touchend',e=>{const d=sx-e.changedTouches[0].clientX;if(Math.abs(d)>50)move(d>0?1:-1)},{passive:true});
+const rv=$('#review');
+rv.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+rv.addEventListener('touchend',e=>{if(e.target.closest('input'))return;const d=sx-e.changedTouches[0].clientX;if(Math.abs(d)>60)moveReview(d>0?1:-1)},{passive:true});
+
+load();heroLoop();
+</script>
+</body>
+</html>

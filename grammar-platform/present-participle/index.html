@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Shirley's Grammar | Present Participles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      /* --- 現在分詞專屬配色 (Orange & Blue) --- */
+      --primary-tone: #e67e22; /* 活力橙 */
+      --secondary-tone: #2c3e50; /* 深夜藍 */
+      --text-main: #34495e;
+      --bg-cool: #fff5e6; /* 極淡橙背景 */
+      --highlight-bg: #ffeaa7;
+      
+      /* --- 尺寸變數 --- */
+      --node-size: 115px; 
+      --center-size: 200px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; outline: none; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      background-color: var(--bg-cool);
+      color: var(--text-main);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* === 1. 背景漂浮單字 (Floating Participles) === */
+    .floating-objects {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .float-item {
+      position: absolute; opacity: 0.08;
+      font-family: 'Playfair Display', serif; font-weight: 700;
+      color: var(--secondary-tone); /* 使用深藍色漂浮字 */
+      animation: floatUp 28s infinite linear;
+      white-space: nowrap;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(110vh) rotate(0deg); }
+      100% { transform: translateY(-20vh) rotate(360deg); }
+    }
+
+    /* === 2. Mind Map 舞台 === */
+    .mindmap-stage {
+      position: relative; width: 100%; height: 100%;
+      display: flex; justify-content: center; align-items: center;
+      z-index: 10;
+    }
+    .connections {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 1;
+    }
+    .connection-line {
+      stroke: var(--primary-tone); stroke-width: 2;
+      stroke-dasharray: 6, 6; opacity: 0.4;
+    }
+
+    /* 核心 Core */
+    .core-node {
+      width: var(--center-size); height: var(--center-size);
+      background: var(--primary-tone); color: white;
+      border-radius: 50%;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; z-index: 5;
+      box-shadow: 0 0 0 12px rgba(230, 126, 34, 0.1), 0 25px 50px rgba(0,0,0,0.2);
+      animation: corePulse 5s infinite ease-in-out; cursor: default;
+    }
+    .core-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; line-height: 1.1; }
+    .core-sub { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; margin-top: 8px; color: #fff; opacity: 0.9; }
+
+    @keyframes corePulse {
+      0% { transform: scale(1); } 50% { transform: scale(1.02); } 100% { transform: scale(1); }
+    }
+
+    /* 子節點 Satellite */
+    .satellite {
+      position: absolute; width: var(--node-size); height: var(--node-size);
+      border-radius: 50%; background: white;
+      border: 2px solid var(--primary-tone);
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; cursor: pointer; z-index: 5;
+      box-shadow: 0 10px 25px rgba(230, 126, 34, 0.15);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      font-family: 'Playfair Display', serif; font-weight: 600;
+      font-size: 0.85rem; color: var(--secondary-tone); padding: 5px;
+    }
+    .satellite:hover {
+      transform: scale(1.15); background: var(--primary-tone);
+      color: white; border-color: var(--primary-tone);
+      box-shadow: 0 15px 35px rgba(230, 126, 34, 0.3); z-index: 10;
+    }
+
+    .step-badge {
+      position: absolute; top: -5px; left: 50%; transform: translateX(-50%);
+      background: var(--secondary-tone); color: white;
+      font-family: 'Inter', sans-serif; font-size: 0.8rem; font-weight: 700;
+      width: 24px; height: 24px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px solid #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .satellite.quiz-node { border-color: var(--secondary-tone); background: #fdf2e9; }
+    .satellite.quiz-node .step-badge { background: #d32f2f; }
+
+    /* === 3. Modal 內容區 === */
+    .modal-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(255, 248, 240, 0.95); backdrop-filter: blur(5px);
+      z-index: 100; opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+      display: flex; justify-content: center; align-items: center;
+    }
+    .modal-overlay.active { opacity: 1; pointer-events: auto; }
+
+    .modal-content {
+      width: 90%; max-width: 950px; max-height: 85vh;
+      background: white; border-radius: 16px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.2);
+      border-top: 6px solid var(--primary-tone);
+      overflow-y: auto; padding: 40px;
+      display: none; animation: slideUp 0.4s ease-out;
+    }
+    @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .close-btn {
+      position: absolute; top: 20px; right: 20px;
+      width: 40px; height: 40px; border-radius: 50%; border: none;
+      background: #f4f4f4; color: var(--text-main); font-size: 1.5rem;
+      cursor: pointer; transition: all 0.2s; z-index: 20;
+    }
+    .close-btn:hover { background: var(--primary-tone); color: white; }
+
+    /* 內容排版 */
+    h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--secondary-tone); margin-bottom: 20px; border-bottom: 2px solid var(--primary-tone); padding-bottom: 10px; }
+    h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--primary-tone); margin: 30px 0 15px; border-left: 4px solid var(--secondary-tone); padding-left: 12px; }
+    
+    .bilingual-box { display: flex; gap: 20px; background: #fffbf5; padding: 25px; border-radius: 8px; border: 1px solid #eee; margin-bottom: 20px; }
+    .highlight { background: var(--highlight-bg); padding: 2px 6px; border-radius: 4px; color: var(--secondary-tone); font-weight: 600; }
+    
+    /* Table */
+    .table-responsive { overflow-x: auto; margin: 20px 0; border: 1px solid #eee; border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; min-width: 600px; }
+    th { background: #fdf2e9; color: var(--secondary-tone); padding: 15px; text-align: left; font-family: 'Playfair Display', serif; border-bottom: 2px solid #e67e22; white-space: nowrap; }
+    td { padding: 14px; border-bottom: 1px solid #eee; }
+    tr:nth-child(even) { background-color: #fffaf5; }
+
+    /* Comparison Box */
+    .comparison-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+    .comp-card { padding: 20px; border-radius: 8px; border: 1px solid #eee; }
+    .comp-card.active { background: #fff3e0; border-color: #ffcc80; }
+    .comp-card.noun { background: #e8eaf6; border-color: #c5cae9; }
+
+    /* Audio Button */
+    .audio-btn { background: var(--primary-tone); color: white; border: none; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; margin-left: 10px; transition: 0.2s; font-size: 0.8rem; }
+    .audio-btn:hover { background: var(--secondary-tone); transform: scale(1.1); }
+
+    /* Note Box */
+    .note-box { padding: 20px; margin: 20px 0; border-radius: 0 8px 8px 0; line-height: 1.6; }
+    .note-tip { background: #fff8e1; border-left: 4px solid #ffa000; color: #5d4037; }
+
+    /* Quiz Styling */
+    .quiz-progress { text-align: right; color: var(--secondary-tone); font-weight: 700; margin-bottom: 15px; }
+    .quiz-question-box { background: #fff; padding: 25px; border-radius: 12px; border: 1px solid #eee; box-shadow: 0 4px 15px rgba(0,0,0,0.03); margin-bottom: 20px; }
+    .quiz-q-text { font-size: 1.2rem; font-weight: 600; color: var(--secondary-tone); margin-bottom: 20px; }
+    .quiz-opt { display: block; width: 100%; padding: 15px 20px; margin-bottom: 10px; border: 2px solid #f0f0f0; border-radius: 8px; background: white; text-align: left; cursor: pointer; transition: all 0.2s; font-size: 1rem; }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--primary-tone); background: #fff5e6; }
+    .quiz-opt.correct { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+    .quiz-opt.incorrect { background: #ffebee; border-color: #ef5350; color: #c62828; }
+    
+    .explanation { margin-top: 20px; padding: 15px; background: #fffbf5; border-left: 4px solid var(--primary-tone); display: none; }
+    .explanation.show { display: block; animation: fadeIn 0.3s; }
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    
+    .result-card { text-align: center; padding: 40px; display: none; }
+    .result-score { font-size: 4rem; font-family: 'Playfair Display', serif; color: var(--primary-tone); font-weight: 700; }
+    
+    .btn-cta { background: var(--secondary-tone); color: white; padding: 12px 30px; border-radius: 50px; border: none; font-size: 1rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; transition: 0.3s; font-weight: 600; margin-top: 15px; }
+    .btn-cta:hover { background: var(--primary-tone); transform: translateY(-2px); }
+
+    /* RWD */
+    @media (max-width: 768px) {
+      body { overflow-y: auto; height: auto; }
+      .floating-objects { height: 100vh; position: fixed; }
+      .mindmap-stage { flex-direction: column; height: auto; padding: 50px 20px; }
+      .connections { display: none; }
+      .core-node { margin-bottom: 40px; width: 160px; height: 160px; }
+      .satellite { 
+        position: relative; top: auto !important; left: auto !important; transform: none !important;
+        width: 100%; min-height: 70px; margin-bottom: 12px; flex-direction: row; 
+        justify-content: flex-start; text-align: left; gap: 20px; padding: 15px 25px;
+      }
+      .satellite:hover { transform: translateY(-3px) !important; }
+      .step-badge { position: static; transform: none; margin-right: 0; min-width: 24px; }
+      .modal-content { padding: 25px; width: 95%; max-height: 90vh; }
+      .bilingual-box { flex-direction: column; }
+      .comparison-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="floating-objects" id="floatingBg"></div>
+
+  <div class="mindmap-stage" id="stage">
+    <svg class="connections" id="svgLines"></svg>
+
+    <div class="core-node">
+      <div class="core-title">Present<br>Participle</div>
+      <div class="core-sub">Non-finite Series 3</div>
+    </div>
+
+    <div class="satellite" data-target="def-modal">
+      <div class="step-badge">1</div>
+      <div>Definition<br>定義與形式</div>
+    </div>
+    
+    <div class="satellite" data-target="tense-modal">
+      <div class="step-badge">2</div>
+      <div>Continuous<br>進行時態</div>
+    </div>
+    
+    <div class="satellite" data-target="adj-modal">
+      <div class="step-badge">3</div>
+      <div>Adjective<br>情緒形容詞</div>
+    </div>
+    
+    <div class="satellite" data-target="sensory-modal">
+      <div class="step-badge">4</div>
+      <div>Sensory<br>感官動詞</div>
+    </div>
+
+    <div class="satellite" data-target="clause-modal">
+      <div class="step-badge">5</div>
+      <div>Participle Clause<br>分詞構句</div>
+    </div>
+
+    <div class="satellite" data-target="compare-modal">
+      <div class="step-badge">6</div>
+      <div>Vs Gerund<br>動名詞比較</div>
+    </div>
+
+    <div class="satellite" data-target="active-modal">
+      <div class="step-badge">7</div>
+      <div>Active Sense<br>主動語態</div>
+    </div>
+    
+    <div class="satellite quiz-node" data-target="quiz-modal">
+      <div class="step-badge">8</div>
+      <div>Quiz<br>20題挑戰</div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <button class="close-btn" onclick="closeModal()">✕</button>
+
+    <div id="def-modal" class="modal-content">
+      <h2>1. Definition 定義與形式</h2>
+      <div class="bilingual-box">
+        <div style="flex:1">
+          <p>現在分詞 (Present Participle) 形式為 <strong>V-ing</strong>。</p>
+          <h3 style="text-align:center; color:var(--primary-tone); margin:20px 0;">Verb + ing = Adjective / Verb</h3>
+          <p>它與動名詞 (Noun) 長得一樣，但功能是<strong>「形容詞」</strong>或<strong>「動詞的一部分」</strong>。</p>
+          <p>核心概念：<strong>主動 (Active)</strong> 與 <strong>進行 (Continuous)</strong>。</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="tense-modal" class="modal-content">
+      <h2>2. Continuous Tense 進行時態</h2>
+      <p>與 Be 動詞連用，構成進行式。</p>
+      
+      <div class="table-responsive">
+        <table>
+          <tr><th>Tense</th><th>Structure</th><th>Example</th></tr>
+          <tr><td>Present Cont.</td><td>am/is/are + V-ing</td><td>He is <span class="highlight">sleeping</span>.<button class="audio-btn" onclick="speak('He is sleeping.')">🔊</button></td></tr>
+          <tr><td>Past Cont.</td><td>was/were + V-ing</td><td>We were <span class="highlight">eating</span> dinner.<button class="audio-btn" onclick="speak('We were eating dinner.')">🔊</button></td></tr>
+          <tr><td>Future Cont.</td><td>will be + V-ing</td><td>I will be <span class="highlight">working</span> tomorrow.<button class="audio-btn" onclick="speak('I will be working tomorrow.')">🔊</button></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div id="adj-modal" class="modal-content">
+      <h2>3. As Adjective (Active/Emotion)</h2>
+      <p>現在分詞可作形容詞，修飾名詞，表示「令人...的」。</p>
+      
+      <div class="comparison-grid">
+        <div class="comp-card active">
+          <h3 style="margin-top:0;">V-ing (Present Participle)</h3>
+          <p><strong>主動 / 令人...</strong></p>
+          <p>The movie is <span class="highlight">boring</span>.</p>
+          <p>(電影令人感到無聊)</p>
+        </div>
+        <div class="comp-card">
+          <h3 style="margin-top:0; color:#666;">V-ed (Past Participle)</h3>
+          <p><strong>被動 / 感到...</strong></p>
+          <p>I am <span class="highlight">bored</span>.</p>
+          <p>(我感到無聊 - 被電影影響)</p>
+        </div>
+      </div>
+
+      <p><strong>常見例子：</strong> interesting (有趣的), exciting (令人興奮的), tiring (令人疲累的), surprising (令人驚訝的).</p>
+    </div>
+
+    <div id="sensory-modal" class="modal-content">
+      <h2>4. With Sensory Verbs 感官動詞</h2>
+      <p>See, hear, watch, feel + O + V-ing。</p>
+      
+      <div class="bilingual-box">
+        <div style="flex:1">
+          <p><strong>V-ing (強調進行中):</strong></p>
+          <p>I saw him <span class="highlight">crossing</span> the street.</p>
+          <p>(我看見他<strong>正在</strong>過馬路 - 動作中)</p>
+        </div>
+        <div style="flex:1">
+          <p><strong>VR (原形 - 強調事實):</strong></p>
+          <p>I saw him <span class="highlight">cross</span> the street.</p>
+          <p>(我看見他過馬路 - 整個過程)</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="clause-modal" class="modal-content">
+      <h2>5. Participle Clauses 分詞構句</h2>
+      <p>用來簡化句子。當兩個句子的主詞相同時，可以省略連接詞和主詞，將動詞改為 V-ing。</p>
+      
+      <div class="note-box note-tip">
+        <strong>Original:</strong> <em>Because she felt tired, she went to bed early.</em><br>
+        <strong>Simplified:</strong> <em><span class="highlight">Feeling</span> tired, she went to bed early.</em>
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <tr><th>Type</th><th>Example</th></tr>
+          <tr><td>Time (時間)</td><td><span class="highlight">Walking</span> down the street, I met a friend. (= When I was walking...)</td></tr>
+          <tr><td>Reason (原因)</td><td><span class="highlight">Being</span> sick, he stayed home. (= Because he was sick...)</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div id="compare-modal" class="modal-content">
+      <h2>6. Present Participle vs Gerund</h2>
+      <p>長得一樣 (V-ing)，如何區分？</p>
+      
+      <div class="comparison-grid">
+        <div class="comp-card active">
+          <h3 style="margin-top:0;">Present Participle</h3>
+          <p><strong>功能：形容詞 / 動詞</strong></p>
+          <p>a <span class="highlight">sleeping</span> baby</p>
+          <p>(一個<strong>正在睡覺</strong>的嬰兒 - 動作/狀態)</p>
+        </div>
+        <div class="comp-card noun">
+          <h3 style="margin-top:0; color:#4a148c;">Gerund (動名詞)</h3>
+          <p><strong>功能：名詞 (用途)</strong></p>
+          <p>a <span class="highlight">sleeping</span> bag</p>
+          <p>(一個<strong>睡袋</strong> - 為了睡覺用的袋子)</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="active-modal" class="modal-content">
+      <h2>7. Active Sense 主動語態</h2>
+      <p>現在分詞的核心精神是「主動」。</p>
+      <ul>
+        <li>The <span class="highlight">falling</span> leaves. (葉子自己掉落 - 正在掉)</li>
+        <li>The <span class="highlight">fallen</span> leaves. (過去分詞 - 已經掉落的)</li>
+      </ul>
+      <ul>
+        <li>The <span class="highlight">boiling</span> water. (正在沸騰的水)</li>
+        <li>The <span class="highlight">boiled</span> water. (開水 - 已煮沸)</li>
+      </ul>
+    </div>
+
+    <div id="quiz-modal" class="modal-content">
+      <h2>8. Participle Challenge (20 Qs) 🏆</h2>
+      <p style="margin-bottom:20px; color:#666;">Test your knowledge! Choose the correct answer.</p>
+      <div id="quiz-container"></div>
+      <div id="result-area" class="result-card">
+        <div class="result-score" id="score-display">0 / 20</div>
+        <h3>Quiz Completed!</h3>
+        <p id="result-msg"></p>
+        <button onclick="startQuiz()" class="btn-cta">↺ Restart Quiz</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // === 1. Floating Background ===
+    const floatWords = ['Running', 'Sleeping', 'Eating', 'Exciting', 'Boring', 'Interesting', 'Flying', 'Crying', 'Singing', 'Waiting'];
+    const floatContainer = document.getElementById('floatingBg');
+
+    function createFloatingIcons() {
+      for(let i=0; i<15; i++) {
+        const el = document.createElement('div');
+        el.classList.add('float-item');
+        el.innerText = floatWords[Math.floor(Math.random() * floatWords.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.animationDuration = (22 + Math.random() * 10) + 's';
+        el.style.animationDelay = (Math.random() * 5) + 's';
+        el.style.fontSize = (1.5 + Math.random() * 2) + 'rem';
+        floatContainer.appendChild(el);
+      }
+    }
+    createFloatingIcons();
+
+    // === 2. Mind Map Layout ===
+    function updateLayout() {
+      const satellites = document.querySelectorAll('.satellite');
+      const stage = document.getElementById('stage');
+      const svg = document.getElementById('svgLines');
+      const isMobile = window.innerWidth <= 768;
+
+      while(svg.firstChild) svg.removeChild(svg.firstChild);
+
+      if(isMobile) return; 
+
+      const centerX = stage.offsetWidth / 2;
+      const centerY = stage.offsetHeight / 2;
+      const radius = 280;
+      const total = satellites.length;
+
+      satellites.forEach((node, index) => {
+        const angle = (index / total) * 2 * Math.PI - (Math.PI / 2);
+        const x = centerX + radius * Math.cos(angle);
+        const y = centerY + radius * Math.sin(angle);
+
+        node.style.left = x + 'px';
+        node.style.top = y + 'px';
+        node.style.transform = 'translate(-50%, -50%)';
+
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+        line.setAttribute('x1', centerX);
+        line.setAttribute('y1', centerY);
+        line.setAttribute('x2', x);
+        line.setAttribute('y2', y);
+        line.classList.add('connection-line');
+        svg.appendChild(line);
+      });
+    }
+    window.addEventListener('resize', updateLayout);
+    window.addEventListener('load', updateLayout);
+
+    // === 3. Modal Logic ===
+    const overlay = document.getElementById('modalOverlay');
+    document.querySelectorAll('.satellite').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-target');
+        if(!targetId) return;
+
+        document.querySelectorAll('.modal-content').forEach(c => c.style.display = 'none');
+        document.getElementById(targetId).style.display = 'block';
+        overlay.classList.add('active');
+        if(targetId === 'quiz-modal') startQuiz();
+      });
+    });
+    function closeModal() { overlay.classList.remove('active'); }
+    overlay.addEventListener('click', (e) => { if(e.target === overlay) closeModal(); });
+
+    function speak(text) {
+      if ('speechSynthesis' in window) {
+        speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        speechSynthesis.speak(utterance);
+      }
+    }
+
+    // === 4. Quiz Logic (20 Qs) ===
+    const quizQuestions = [
+      { q: "The book was very _____.", options: ["bored", "boring", "bores", "bore"], correct: 1, expl: "The book causes the feeling -> boring (Active)." },
+      { q: "I am _____ in the news.", options: ["interesting", "interested", "interest", "interests"], correct: 1, expl: "I feel the feeling -> interested (Passive/Emotion)." },
+      { q: "Look at the _____ dog.", options: ["sleep", "slept", "sleeping", "sleeps"], correct: 2, expl: "The dog is doing the action -> sleeping." },
+      { q: "He is _____ TV now.", options: ["watch", "watched", "watching", "watches"], correct: 2, expl: "Present Continuous: be + V-ing." },
+      { q: "The _____ water is hot.", options: ["boil", "boiled", "boiling", "boils"], correct: 2, expl: "Water currently boiling -> boiling." },
+      { q: "_____ down the street, I saw a cat.", options: ["Walk", "Walked", "Walking", "Walks"], correct: 2, expl: "Participle clause: Active action by Subject (I)." },
+      { q: "The movie was _____.", options: ["excited", "exciting", "excite", "excites"], correct: 1, expl: "The movie causes excitement -> exciting." },
+      { q: "I saw her _____ under the tree.", options: ["sitting", "sat", "sits", "is sitting"], correct: 0, expl: "Sensory verb (see) + Object + V-ing (action in progress)." },
+      { q: "This is a _____ room.", options: ["wait", "waiting", "waited", "waits"], correct: 1, expl: "Gerund as noun adjunct: waiting room (room FOR waiting)." },
+      { q: "The _____ sun looks beautiful.", options: ["rise", "rose", "rising", "risen"], correct: 2, expl: "Sun currently rising -> rising." },
+      { q: "We heard someone _____.", options: ["scream", "screaming", "screamed", "screams"], correct: 1, expl: "Sensory verb (hear) + V-ing." },
+      { q: "The news is _____.", options: ["surprised", "surprising", "surprise", "surprises"], correct: 1, expl: "News causes surprise -> surprising." },
+      { q: "I am _____ with my job.", options: ["tiring", "tired", "tire", "tires"], correct: 1, expl: "I feel the feeling -> tired." },
+      { q: "_____ hungry, he ate a sandwich.", options: ["Feel", "Felt", "Feeling", "Feels"], correct: 2, expl: "Participle clause (Reason) -> Feeling." },
+      { q: "The _____ leaves are green.", options: ["fall", "falling", "fallen", "fell"], correct: 1, expl: "Leaves currently falling -> falling." },
+      { q: "Who is that girl _____ over there?", options: ["stand", "stood", "standing", "stands"], correct: 2, expl: "Reduced relative clause: who is standing -> standing." },
+      { q: "It was a _____ day.", options: ["tired", "tiring", "tire", "tires"], correct: 1, expl: "The day caused tiredness -> tiring." },
+      { q: "I caught him _____ my bag.", options: ["steal", "stole", "stealing", "stolen"], correct: 2, expl: "Catch + Object + V-ing." },
+      { q: "There is a _____ pool.", options: ["swim", "swimming", "swam", "swims"], correct: 1, expl: "Gerund: swimming pool (pool FOR swimming)." },
+      { q: "Don't wake the _____ baby.", options: ["sleep", "sleeping", "slept", "sleeps"], correct: 1, expl: "Baby is doing the action -> sleeping." }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+
+    function startQuiz() {
+      currentQ = 0;
+      score = 0;
+      document.getElementById('quiz-container').style.display = 'block';
+      document.getElementById('result-area').style.display = 'none';
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      if(currentQ >= quizQuestions.length) {
+        showResult();
+        return;
+      }
+      const q = quizQuestions[currentQ];
+      const container = document.getElementById('quiz-container');
+      
+      let html = `
+        <div class="quiz-progress">Question ${currentQ + 1} / ${quizQuestions.length}</div>
+        <div class="quiz-question-box">
+          <div class="quiz-q-text">${q.q.replace('_____', '<span style="border-bottom:2px solid var(--secondary-tone); color:var(--primary-tone);">?</span>')}</div>
+          <div style="display:grid; gap:10px;">
+            ${q.options.map((opt, idx) => `
+              <button class="quiz-opt" onclick="checkAns(this, ${idx})">${opt}</button>
+            `).join('')}
+          </div>
+          <div class="explanation" id="expl-${currentQ}">${q.expl}</div>
+          <div style="text-align:right; margin-top:15px; display:none;" id="nav-${currentQ}">
+            <button class="btn-cta" onclick="nextQ()">Next →</button>
+          </div>
+        </div>
+      `;
+      container.innerHTML = html;
+    }
+
+    function checkAns(btn, idx) {
+      const q = quizQuestions[currentQ];
+      const parent = btn.parentElement;
+      const allBtns = parent.querySelectorAll('.quiz-opt');
+      allBtns.forEach(b => b.disabled = true);
+      
+      if(idx === q.correct) {
+        btn.classList.add('correct');
+        score++;
+      } else {
+        btn.classList.add('incorrect');
+        allBtns[q.correct].classList.add('correct');
+      }
+      document.getElementById(`expl-${currentQ}`).classList.add('show');
+      document.getElementById(`nav-${currentQ}`).style.display = 'block';
+    }
+
+    function nextQ() {
+      currentQ++;
+      renderQuestion();
+    }
+
+    function showResult() {
+      document.getElementById('quiz-container').style.display = 'none';
+      document.getElementById('result-area').style.display = 'block';
+      document.getElementById('score-display').innerText = `${score} / 20`;
+      
+      let msg = score >= 18 ? "Participle Pro! 🏆" : (score >= 12 ? "Great job! Keep practicing! 💪" : "Review the rules and try again! 📚");
+      document.getElementById('result-msg').innerText = msg;
+    }
+  </script>
+</body>
+</html>

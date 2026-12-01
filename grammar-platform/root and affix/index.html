@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Shirley's Roots & Affixes Academy | 詞根詞綴學園</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #f5f0e8;
+    --bg2:       #ede7d8;
+    --bg3:       #e0d8c4;
+    --ink:       #2a1f0e;
+    --ink2:      #5a4a30;
+    --ink3:      #8a7558;
+    --gold:      #b8953a;
+    --gold2:     #d4af5a;
+    --border:    #c8b88a;
+    --shadow:    rgba(90,74,48,.18);
+    --root-col:  #3d5a80;
+    --pre-col:   #6b3fa0;
+    --suf-col:   #3a6b45;
+    --radius:    10px;
+    --font-h:    'Cinzel', serif;
+    --font-b:    'EB Garamond', serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-b);
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 8% 18%,  rgba(184,149,58,.08) 0%, transparent 55%),
+      radial-gradient(ellipse at 92% 82%, rgba(58,107,69,.08)  0%, transparent 55%);
+  }
+
+  /* HEADER */
+  header {
+    background: var(--ink);
+    color: var(--bg);
+    text-align: center;
+    padding: 22px 16px 16px;
+    border-bottom: 3px solid var(--gold);
+  }
+  header h1 {
+    font-family: var(--font-h);
+    font-size: clamp(1.25rem, 5vw, 2.1rem);
+    letter-spacing: .08em;
+    color: var(--gold2);
+    font-weight: 600;
+  }
+  header p { font-style: italic; color: #c8b88a; font-size: .9rem; margin-top: 4px; letter-spacing: 0.5px; }
+  .header-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold2), transparent);
+    margin-top: 14px;
+  }
+
+  /* TOOLBAR */
+  .toolbar {
+    display: flex; justify-content: center; gap: 7px; flex-wrap: wrap;
+    padding: 14px 12px 0;
+  }
+  .toolbar button {
+    font-family: var(--font-h); font-size: .7rem; letter-spacing: .08em;
+    padding: 7px 16px; border: 1.5px solid var(--border); border-radius: 22px;
+    background: var(--bg2); color: var(--ink2); cursor: pointer; transition: all .2s;
+  }
+  .toolbar button:hover { background: var(--bg3); }
+  .toolbar button.active { background: var(--ink); color: var(--gold2); border-color: var(--gold); }
+
+  /* TYPE TABS */
+  .type-tabs {
+    display: flex; justify-content: center; margin: 14px auto 0;
+    border: 1.5px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; max-width: 380px;
+  }
+  .type-tabs button {
+    flex: 1; font-family: var(--font-h); font-size: .7rem; letter-spacing: .12em;
+    padding: 9px 4px; border: none; border-right: 1px solid var(--border);
+    background: var(--bg2); color: var(--ink2); cursor: pointer; transition: all .2s;
+  }
+  .type-tabs button:last-child { border-right: none; }
+  .type-tabs button.active[data-type="root"]   { background: var(--root-col); color: #fff; }
+  .type-tabs button.active[data-type="prefix"] { background: var(--pre-col);  color: #fff; }
+  .type-tabs button.active[data-type="suffix"] { background: var(--suf-col);  color: #fff; }
+
+  /* SEARCH BAR */
+  .search-bar {
+    display: none; align-items: center; max-width: 560px;
+    margin: 14px auto 0; padding: 0 16px; gap: 8px;
+  }
+  .search-bar.visible { display: flex; }
+  .search-bar input {
+    flex: 1; font-family: var(--font-b); font-size: 1rem;
+    padding: 10px 18px; border: 1.5px solid var(--border); border-radius: 40px;
+    background: #fff; color: var(--ink); outline: none; transition: 0.2s;
+  }
+  .search-bar input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(184,149,58,0.2); }
+  .global-search-hint {
+    font-size: 0.7rem; text-align: center; color: var(--ink3); margin-top: 6px;
+    font-style: italic; letter-spacing: 0.3px;
+  }
+
+  /* ORNAMENT */
+  .ornament {
+    text-align: center; color: var(--gold); font-size: 1rem; letter-spacing: .5em;
+    margin: 12px 0 16px; opacity: .55;
+  }
+
+  /* MAIN */
+  main { padding: 0 14px 48px; max-width: 1000px; margin: 0 auto; }
+
+  /* SECTION BADGE */
+  .section-badge {
+    font-family: var(--font-h); font-size: .65rem; letter-spacing: .22em;
+    color: #fff; display: inline-block; padding: 3px 12px; border-radius: 11px; margin-bottom: 10px;
+  }
+  .section-badge.root   { background: var(--root-col); }
+  .section-badge.prefix { background: var(--pre-col); }
+  .section-badge.suffix { background: var(--suf-col); }
+
+  /* OVERVIEW TABLE */
+  .ov-table {
+    width: 100%; border-collapse: collapse;
+    background: #fff; border-radius: var(--radius); overflow: hidden;
+    box-shadow: 0 2px 14px var(--shadow);
+  }
+  .ov-table thead tr { font-family: var(--font-h); font-size: .72rem; letter-spacing: .1em; color: #fff; }
+  .ov-table.root   thead tr { background: var(--root-col); }
+  .ov-table.prefix thead tr { background: var(--pre-col); }
+  .ov-table.suffix thead tr { background: var(--suf-col); }
+  .ov-table thead th { padding: 11px 15px; text-align: left; }
+  .ov-table tbody tr { border-bottom: 1px solid var(--bg3); }
+  .ov-table tbody tr:last-child { border-bottom: none; }
+  .ov-table tbody tr:hover { background: var(--bg); }
+  .ov-table td { padding: 10px 15px; vertical-align: middle; }
+  .ov-table .td-item {
+    font-family: var(--font-h); font-size: 1.05rem; font-weight: 600; color: var(--ink); min-width: 80px;
+  }
+  .ov-table .td-meaning { font-size: 1rem; font-style: italic; color: var(--ink2); }
+  .ov-table .td-star { text-align: center; cursor: pointer; font-size: 1.1rem; width: 42px; }
+
+  .sample-toggle {
+    font-size: .78rem; padding: 3px 10px; border: 1px solid var(--border); border-radius: 12px;
+    background: var(--bg2); color: var(--ink3); cursor: pointer; font-family: var(--font-b);
+    transition: all .18s;
+  }
+  .sample-toggle:hover { background: var(--bg3); }
+  .sample-words { display: none; margin-top: 6px; font-size: .9rem; color: #3a6b45; line-height: 1.75; }
+  .sample-words.vis { display: block; }
+  
+  /* sample word item with speaker */
+  .sample-word-item {
+    display: inline-flex; align-items: center; gap: 6px; margin-right: 12px; margin-bottom: 4px;
+    background: #fef7e0; padding: 2px 8px 2px 10px; border-radius: 20px; border: 1px solid #e2d5b6;
+  }
+  .sample-word-text { font-style: normal; font-weight: 500; color: #2d5a2c; }
+  .speaker-btn {
+    background: none; border: none; cursor: pointer; font-size: 1rem; padding: 2px 4px;
+    border-radius: 20px; transition: all 0.15s; color: var(--gold); display: inline-flex;
+    align-items: center; justify-content: center;
+  }
+  .speaker-btn:hover { transform: scale(1.08); color: #c97e0a; background: #fff0d0; }
+  .speaker-btn:active { transform: scale(0.96); }
+  
+  /* ===== FLASHCARD with RADIAL BACK (with speaker on each sample) ===== */
+  .fc-wrap { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 6px 0; }
+  .fc-counter { font-family: var(--font-h); font-size: .78rem; letter-spacing: .1em; color: var(--ink3); }
+  .fc-scene { width: 100%; max-width: 540px; height: 380px; perspective: 2000px; cursor: pointer; }
+  .fc-card {
+    width: 100%; height: 100%; position: relative;
+    transform-style: preserve-3d; transition: transform .6s cubic-bezier(.4,0,.2,1);
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute; inset: 0; border-radius: 30px; backface-visibility: hidden;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px 24px; box-shadow: 0 15px 40px var(--shadow); text-align: center;
+    border: 3px solid var(--border);
+  }
+  .fc-front { background: #fff; }
+  .fc-back  { background: #111; transform: rotateY(180deg); overflow: hidden; }
+
+  .fc-type-pill {
+    font-family: var(--font-h); font-size: .62rem; letter-spacing: .2em;
+    padding: 3px 12px; border-radius: 11px; margin-bottom: 12px; color: #fff;
+  }
+  .fc-item { font-family: var(--font-h); font-size: clamp(1.5rem,5vw,2.2rem); font-weight: 700; margin-bottom: 8px; }
+  .fc-front .fc-item { color: var(--ink); }
+  .fc-back .fc-item { color: var(--gold2); }
+  .fc-meaning { font-style: italic; font-size: 1.05rem; line-height: 1.5; }
+  .fc-front .fc-meaning { color: var(--ink2); }
+  
+  /* RADIAL (放射狀) layout for back side */
+  .rad-container { position: relative; width: 100%; height: 100%; min-height: 280px; }
+  .rad-center {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 110px; height: 110px; border-radius: 50%; border: 2px solid var(--gold);
+    background: rgba(255,255,255,0.05); color: #fff; z-index: 10;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    backdrop-filter: blur(2px);
+  }
+  .rad-center span:first-child { font-family: var(--font-h); font-size: 0.7rem; color: var(--gold); text-transform: uppercase; letter-spacing: 2px; }
+  .rad-center span:last-child { font-family: var(--font-h); font-size: 1.5rem; font-weight: 700; color: var(--gold2); text-transform: lowercase; line-height: 1.2; }
+  .rad-node {
+    position: absolute; width: 170px; text-align: center; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-145px) rotate(calc(-1 * var(--angle)));
+    display: flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .rad-word { 
+    font-family: var(--font-b); font-size: 1.05rem; font-weight: 600; text-transform: none; 
+    text-shadow: 0 2px 5px rgba(0,0,0,0.8); background: rgba(0,0,0,0.4); 
+    padding: 3px 8px; border-radius: 20px; display: inline-block;
+    color: #e8dbaa;
+  }
+  .rad-speaker {
+    background: rgba(0,0,0,0.5); border: none; cursor: pointer; font-size: 0.85rem;
+    padding: 2px 5px; border-radius: 20px; transition: all 0.15s; color: var(--gold2);
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .rad-speaker:hover { transform: scale(1.08); color: #ffdd88; background: rgba(0,0,0,0.7); }
+  .rad-line {
+    position: absolute; top: 50%; left: 50%; width: 1px; height: 105px;
+    background: linear-gradient(to top, var(--gold), transparent);
+    transform-origin: bottom center; transform: translate(-50%, -100%) rotate(var(--angle)) translateY(-40px);
+    opacity: 0.5;
+  }
+  .fc-nav { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-top: 8px; }
+  .fc-nav button {
+    font-family: var(--font-h); font-size: .7rem; letter-spacing: .08em;
+    padding: 8px 20px; border: 1.5px solid var(--border); border-radius: 22px;
+    background: var(--bg2); color: var(--ink2); cursor: pointer; transition: all .2s;
+  }
+  .fc-nav button:hover:not(:disabled) { background: var(--ink); color: var(--gold2); border-color: var(--gold); }
+  .fc-nav button:disabled { opacity: .38; cursor: default; }
+
+  /* QUIZ & REVIEW */
+  .quiz-wrap { max-width: 580px; margin: 0 auto; }
+  .quiz-prog { font-family: var(--font-h); font-size: .72rem; letter-spacing: .1em; color: var(--ink3); margin-bottom: 18px; text-align: center; }
+  .quiz-qbox {
+    background: #fff; border-radius: 14px; padding: 26px 26px 20px;
+    box-shadow: 0 3px 18px var(--shadow); margin-bottom: 18px; border-top: 4px solid var(--gold);
+  }
+  .quiz-prompt { font-family: var(--font-h); font-size: .68rem; letter-spacing: .12em; color: var(--ink3); margin-bottom: 8px; }
+  .quiz-badge {
+    display: inline-block; font-family: var(--font-h); font-size: .6rem; letter-spacing: .18em;
+    padding: 2px 10px; border-radius: 10px; color: #fff; margin-bottom: 6px;
+  }
+  .quiz-item { font-family: var(--font-h); font-size: clamp(1.5rem,5vw,2.3rem); font-weight: 700; color: var(--ink); }
+  .opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .opt-btn {
+    font-family: var(--font-b); font-size: .97rem; font-style: italic; text-align: left;
+    padding: 12px 14px; border: 1.5px solid var(--border); border-radius: var(--radius);
+    background: var(--bg2); color: var(--ink); cursor: pointer; transition: all .18s; line-height: 1.4;
+  }
+  .opt-btn:hover:not(:disabled) { background: var(--bg3); border-color: var(--gold); }
+  .opt-btn.correct { background: #d4edda; border-color: #3a6b45; color: #1a4a28; }
+  .opt-btn.wrong   { background: #f8d7da; border-color: #c0392b; color: #7a1520; }
+  .opt-btn:disabled { cursor: default; }
+  .opt-lbl { font-family: var(--font-h); font-size: .66rem; letter-spacing: .1em; margin-right: 7px; color: var(--ink3); }
+  .quiz-fb { text-align: center; font-size: .97rem; margin-top: 12px; min-height: 22px; color: var(--ink2); font-style: italic; }
+  .quiz-next {
+    display: block; margin: 16px auto 0;
+    font-family: var(--font-h); font-size: .74rem; letter-spacing: .1em;
+    padding: 10px 30px; border: 2px solid var(--gold); border-radius: 22px;
+    background: var(--ink); color: var(--gold2); cursor: pointer; transition: all .2s;
+  }
+  .quiz-next:hover { background: var(--gold); color: var(--ink); }
+  .quiz-result {
+    text-align: center; background: #fff; border-radius: 14px;
+    padding: 48px 28px; box-shadow: 0 3px 18px var(--shadow);
+  }
+  .quiz-result h2 { font-family: var(--font-h); font-size: 1.5rem; color: var(--gold); margin-bottom: 10px; }
+  .quiz-score { font-size: 2.8rem; font-family: var(--font-h); color: var(--ink); margin: 10px 0; }
+  .quiz-score span { color: var(--gold); }
+  .quiz-restart {
+    margin-top: 22px; font-family: var(--font-h); font-size: .74rem; letter-spacing: .1em;
+    padding: 10px 30px; border: 2px solid var(--gold); border-radius: 22px;
+    background: var(--ink); color: var(--gold2); cursor: pointer;
+  }
+  .quiz-restart:hover { background: var(--gold); color: var(--ink); }
+
+  .rev-wrap { max-width: 580px; margin: 0 auto; }
+  .rev-card {
+    background: #fff; border-radius: 14px; padding: 28px;
+    box-shadow: 0 3px 18px var(--shadow); margin-bottom: 18px; border-top: 4px solid var(--gold);
+  }
+  .rev-label { font-family: var(--font-h); font-size: .68rem; letter-spacing: .12em; color: var(--ink3); display: block; margin-bottom: 8px; }
+  .rev-prompt { font-size: 1.08rem; font-style: italic; color: var(--ink2); margin-bottom: 14px; line-height: 1.6; }
+  .rev-inp {
+    font-family: var(--font-b); font-size: 1.1rem; padding: 9px 14px;
+    border: 1.5px solid var(--border); border-radius: var(--radius); width: 100%;
+    outline: none; color: var(--ink); background: var(--bg);
+  }
+  .rev-inp:focus { border-color: var(--gold); }
+  .rev-inp.correct { border-color: #3a6b45; background: #d4edda; }
+  .rev-inp.wrong   { border-color: #c0392b; background: #f8d7da; }
+  .rev-check {
+    margin-top: 12px; font-family: var(--font-h); font-size: .7rem; letter-spacing: .1em;
+    padding: 8px 20px; border: 1.5px solid var(--gold); border-radius: 20px;
+    background: var(--ink); color: var(--gold2); cursor: pointer;
+  }
+  .rev-reveal { font-size: .92rem; color: var(--suf-col); margin-top: 8px; font-style: italic; }
+  .rev-nav { display: flex; gap: 12px; justify-content: center; margin-top: 8px; }
+  .rev-nav button {
+    font-family: var(--font-h); font-size: .7rem; letter-spacing: .08em;
+    padding: 8px 20px; border: 1.5px solid var(--border); border-radius: 20px;
+    background: var(--bg2); color: var(--ink2); cursor: pointer; transition: all .18s;
+  }
+  .rev-nav button:hover:not(:disabled) { background: var(--bg3); }
+  .rev-nav button:disabled { opacity: .38; cursor: default; }
+
+  .star-empty { text-align: center; padding: 60px 20px; font-style: italic; color: var(--ink3); font-size: 1.05rem; }
+  mark { background: #fde68a; border-radius: 3px; padding: 0 2px; color: #2a1f0e; }
+  .study-extra-actions { margin-top: 20px; text-align: center; }
+  .switch-flash-btn {
+    font-family: var(--font-h); font-size: .7rem; letter-spacing: .08em;
+    padding: 8px 24px; border: 2px solid var(--gold); border-radius: 28px;
+    background: #fff; color: var(--ink); cursor: pointer; transition: all .2s;
+    display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 1px 3px var(--shadow);
+  }
+  .switch-flash-btn:hover { background: var(--gold2); border-color: var(--ink); color: var(--ink); }
+  @media (max-width: 600px) {
+    .fc-scene { max-width: 95vw; height: 340px; }
+    .rad-node { width: 140px; transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-120px) rotate(calc(-1 * var(--angle))); }
+    .rad-word { font-size: 0.85rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⊕ Shirley's Roots & Affixes Academy</h1>
+  <p>Shirley 老師的詞根詞綴學園 · A Classical English Morphology Treasury</p>
+  <div class="header-line"></div>
+</header>
+
+<div class="toolbar" id="toolbar">
+  <button onclick="void 0" data-mode="study"     class="active">📚 Study</button>
+  <button onclick="void 0" data-mode="review"              >✏️ Review</button>
+  <button onclick="void 0" data-mode="quiz"                >🏆 Quiz</button>
+  <button onclick="void 0" data-mode="search"              >🔍 Search</button>
+  <button onclick="void 0" data-mode="flashcard"           >🃏 Flashcard</button>
+  <button onclick="void 0" data-mode="stars"               >⭐ Star Words</button>
+</div>
+
+<div class="type-tabs" id="typeTabs">
+  <button onclick="void 0" data-type="root"   class="active">Root</button>
+  <button onclick="void 0" data-type="prefix"             >Prefix</button>
+  <button onclick="void 0" data-type="suffix"             >Suffix</button>
+</div>
+
+<div class="search-bar" id="searchBar">
+  <input type="text" id="searchInput" placeholder="🔍 Global search: root, prefix, suffix, meaning, or sample words...">
+</div>
+<div class="global-search-hint" id="searchHint" style="display: none;">✨ Global search — matches roots, affixes, meanings & sample words across ALL categories</div>
+
+<div class="ornament">· · ·</div>
+
+<main id="app"><div class="msg">Loading data…</div></main>
+
+<script>
+/* ---------- FULL DATABASE + RADIAL FLASHCARD WITH SPEAKER ON BACK ---------- */
+const CSV = {
+  root:   '../root%20and%20affix/root.csv',
+  prefix: '../root%20and%20affix/prefix.csv',
+  suffix: '../root%20and%20affix/suffix.csv',
+};
+const TL = { root:'ROOT', prefix:'PREFIX', suffix:'SUFFIX' };
+let DB  = { root:[], prefix:[], suffix:[] };
+let stars = {};
+try { stars = JSON.parse(localStorage.getItem('ra_stars') || '{}'); } catch(e){}
+
+let mode = 'study', type = 'root';
+let quizQ=[], quizIdx=0, quizScore=0, quizDone=false;
+let fcIdx=0;
+let revPool=[], revIdx=0;
+
+// ---- 动态闪卡数据源: 正常情况使用当前type的完整列表；但在“搜索”或“星星”视图中可以通过临时闪卡池覆盖 ----
+let dynamicFlashPool = null;      // 如果非空，闪卡模式使用此数组（元素格式与原DB entry相同）
+let dynamicFlashOriginMode = null; // 用于显示提示文字 "Search Results" / "Starred Words"
+
+function parseCSV(txt) {
+  const rows = [];
+  const lines = txt.split(/\r?\n/);
+  for (let i = 1; i < lines.length; i++) {
+    const ln = lines[i].trim();
+    if (!ln) continue;
+    const cols=[], len=ln.length;
+    let cur='', inQ=false;
+    for (let c=0;c<len;c++) {
+      const ch=ln[c];
+      if (ch==='"') inQ=!inQ;
+      else if (ch===','&&!inQ) { cols.push(cur.trim()); cur=''; }
+      else cur+=ch;
+    }
+    cols.push(cur.trim());
+    if (cols[0]) rows.push(cols);
+  }
+  return rows;
+}
+
+function makeEntry(cols, t) {
+  const samples = cols.slice(2).map(s=>s.trim()).filter(s=>s && s!=='-' && !/_+/.test(s));
+  return { type:t, item:cols[0]||'', meaning:cols[1]||'', samples, key:t+'|'+(cols[0]||'') };
+}
+
+async function load() {
+  try {
+    const types = ['root','prefix','suffix'];
+    const texts = await Promise.all(types.map(t=>fetch(CSV[t]).then(r=>r.text())));
+    types.forEach((t,i) => DB[t] = parseCSV(texts[i]).map(r=>makeEntry(r,t)));
+    render();
+  } catch(e) {
+    document.getElementById('app').innerHTML = `<div class="msg" style="color:#b00">Could not load data.<br><small>${e.message}</small></div>`;
+  }
+}
+
+function speakWord(word) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(word);
+  utterance.lang = 'en-US';
+  utterance.rate = 0.85;
+  window.speechSynthesis.speak(utterance);
+}
+
+function renderSampleWordsWithAudio(samples) {
+  if (!samples.length) return '<span style="color:#ccc">—</span>';
+  return samples.map(w => `<span class="sample-word-item"><span class="sample-word-text">${esc(w)}</span><button class="speaker-btn" onclick="event.stopPropagation(); speakWord('${esc(w).replace(/'/g, "\\'")}');">🔊</button></span>`).join('');
+}
+
+const esc = s => s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/'/g, '&#39;');
+const escR = s => s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function isStar(k) { return !!stars[k]; }
+function setStar(k) {
+  if (stars[k]) delete stars[k]; else stars[k]=true;
+  localStorage.setItem('ra_stars', JSON.stringify(stars));
+}
+function cur() { return DB[type]; }
+
+function globalSearch(query) {
+  if (!query) return [];
+  const ql = query.toLowerCase();
+  let results = [];
+  for (let t of ['root','prefix','suffix']) {
+    for (let entry of DB[t]) {
+      if (entry.item.toLowerCase().includes(ql) || entry.meaning.toLowerCase().includes(ql) ||
+          entry.samples.some(s => s.toLowerCase().includes(ql))) {
+        results.push({ ...entry, originalType: t });
+      }
+    }
+  }
+  return results;
+}
+
+function toggleSW(i) {
+  const el=document.getElementById('sw'+i);
+  const btn=el.previousElementSibling;
+  el.classList.toggle('vis');
+  btn.textContent = el.classList.contains('vis') ? 'Hide sample words' : 'Show sample words';
+}
+function starCell(key, cell) { setStar(key); cell.textContent = isStar(key) ? '⭐' : '☆'; render(); }
+
+// ----- 闪卡核心: 支持动态池 -----
+function getFlashcardData() {
+  if (dynamicFlashPool && dynamicFlashPool.length > 0) return dynamicFlashPool;
+  return cur();
+}
+
+function flashView(app) {
+  const data = getFlashcardData();
+  if (!data.length) { app.innerHTML='<div class="msg">No entries available for flashcards.</div>'; return; }
+  if (fcIdx>=data.length) fcIdx=0;
+  const d=data[fcIdx];
+  const starred=isStar(d.key);
+  const samplesLimited = d.samples.slice(0, 8);
+  const count = samplesLimited.length;
+  const nodes = samplesLimited.map((s, i) => {
+    const angle = (360 / count) * i;
+    const safeWord = esc(s).replace(/'/g, "\\'");
+    return `<div class="rad-line" style="--angle:${angle}deg"></div>
+            <div class="rad-node" style="--angle:${angle}deg">
+              <span class="rad-word">${esc(s)}</span>
+              <button class="rad-speaker" onclick="event.stopPropagation(); speakWord('${safeWord}');">🔊</button>
+            </div>`;
+  }).join('');
+  let sourceLabel = '';
+  if (dynamicFlashPool && dynamicFlashOriginMode === 'search') sourceLabel = ' (Search Results)';
+  else if (dynamicFlashPool && dynamicFlashOriginMode === 'stars') sourceLabel = ' (⭐ Starred)';
+  app.innerHTML = `
+    <div class="fc-wrap">
+      <div class="fc-counter">${fcIdx+1} / ${data.length}${sourceLabel}</div>
+      <div class="fc-scene" id="fcScene" onclick="document.getElementById('fcCard').classList.toggle('flipped')">
+        <div class="fc-card" id="fcCard">
+          <div class="fc-face fc-front">
+            <span class="fc-type-pill" style="background:${d.type==='root'?'#3d5a80':d.type==='prefix'?'#6b3fa0':'#3a6b45'}">${TL[d.type]}</span>
+            <div class="fc-item">${esc(d.item)}</div>
+            <div class="fc-meaning">${esc(d.meaning)}</div>
+            <div class="fc-hint" style="font-size:.7rem;margin-top:10px;">Click to flip ↺</div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="rad-container">
+              <div class="rad-center"><span>${TL[d.type]}</span><span>${esc(d.item)}</span></div>
+              ${nodes}
+            </div>
+            <div style="position:absolute; bottom:12px; left:0; right:0; text-align:center; font-size:0.65rem; color:#b8953a;">Click to flip back | 🔊 tap to hear words</div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-nav">
+        <button onclick="fcGo(-1)" ${fcIdx===0?'disabled':''}>← Prev</button>
+        <button id="fcStarBtn" onclick="fcToggleStar('${esc(d.key)}')">${starred?'⭐ Starred':'☆ Star'}</button>
+        <button onclick="fcGo(1)" ${fcIdx===data.length-1?'disabled':''}>Next →</button>
+        ${(dynamicFlashPool && dynamicFlashPool.length>0) ? `<button onclick="exitDynamicFlash()" style="background:#e0c87c;">↺ Exit to Main</button>` : ''}
+      </div>
+    </div>`;
+}
+function fcGo(dir) { const data=getFlashcardData(); fcIdx=Math.max(0,Math.min(data.length-1,fcIdx+dir)); render(); }
+function fcToggleStar(key) { setStar(key); render(); }
+function exitDynamicFlash() { dynamicFlashPool = null; dynamicFlashOriginMode = null; fcIdx=0; mode='flashcard'; render(); }
+
+// ---- 支持从搜索/星星视图跳转到闪卡 ----
+function startFlashWithPool(pool, originLabel) {
+  if (!pool || pool.length===0) { showNotice('No items to show in flashcards.'); return; }
+  dynamicFlashPool = pool.slice();
+  dynamicFlashOriginMode = originLabel;
+  fcIdx = 0;
+  mode = 'flashcard';
+  // 激活toolbar上的flashcard按钮样式
+  document.querySelectorAll('#toolbar button').forEach(b=>b.classList.toggle('active',b.dataset.mode==='flashcard'));
+  render();
+}
+
+function globalSearchView(app, q) {
+  if (!q) { app.innerHTML='<div class="msg">✨ Enter a word, root, or meaning in the search bar above — global search across Roots, Prefixes & Suffixes.</div>'; return; }
+  const results = globalSearch(q);
+  if (!results.length) { app.innerHTML='<div class="msg">🔍 No matches found across Roots, Prefixes or Suffixes.</div>'; return; }
+  const hi = (s) => s.replace(new RegExp('('+escR(q)+')','gi'), '<mark>$1</mark>');
+  const grouped = { root:[], prefix:[], suffix:[] };
+  results.forEach(r => grouped[r.originalType].push(r));
+  let html = `<div style="margin-bottom:16px;"><span class="section-badge" style="background:var(--gold2); color:var(--ink);">🌍 GLOBAL RESULTS</span> <span style="margin-left:8px;">${results.length} match(es)</span>
+  <div style="margin-top:10px;"><button onclick="void 0" class="switch-flash-btn" id="searchToFlashBtn">🃏 Study these ${results.length} items with Flashcards →</button></div></div>`;
+  for (const t of ['root','prefix','suffix']) {
+    if (!grouped[t].length) continue;
+    html += `<div style="margin-top:28px;"><span class="section-badge ${t}">${TL[t]}S (${grouped[t].length})</span>
+             <table class="ov-table ${t}"><thead><tr><th>${TL[t]}</th><th>MEANING</th><th>SAMPLE WORDS (🔊)</th><th>★</th></tr></thead><tbody>`;
+    grouped[t].forEach(d => {
+      html += `<tr><td class="td-item">${hi(esc(d.item))}</td><td class="td-meaning">${hi(esc(d.meaning))}</td>
+                <td><div class="sample-words vis" style="display:block">${renderSampleWordsWithAudio(d.samples)}</div></td>
+               <td class="td-star" onclick="starCell('${esc(d.key)}',this)">${isStar(d.key)?'⭐':'☆'}</td></tr>`;
+    });
+    html += `</tbody></table></div>`;
+  }
+  app.innerHTML = html;
+  const flashBtn = document.getElementById('searchToFlashBtn');
+  if(flashBtn) flashBtn.onclick = () => startFlashWithPool(results, 'search');
+}
+
+function starsView(app) {
+  const data = DB[type].filter(d=>isStar(d.key));
+  if (!data.length) { app.innerHTML='<div class="star-empty">⭐ No starred words yet for this category.<br>Click ☆ in Study, Flashcard, or Search to save words here.</div>'; return; }
+  app.innerHTML = `<div><span class="section-badge ${type}">⭐ STARRED ${TL[type]}S</span>
+  <div style="margin: 12px 0 6px;"><button onclick="void 0" class="switch-flash-btn" id="starsToFlashBtn">🃏 Study ${data.length} starred items with Flashcards →</button></div>
+  </div>
+    <table class="ov-table ${type}"><thead><tr><th>${TL[type]}</th><th>MEANING</th><th>SAMPLE WORDS (🔊)</th><th>★</th></tr></thead><tbody>${data.map((d,i)=>`<tr><td class="td-item">${esc(d.item)}</td><td class="td-meaning">${esc(d.meaning)}</td>
+       <td><button class="sample-toggle" onclick="toggleSW(${i})">Show sample words</button><div class="sample-words" id="sw${i}">${renderSampleWordsWithAudio(d.samples)}</div></td>
+      <td class="td-star" onclick="unStar('${esc(d.key)}')">⭐</td></tr>`).join('')}</tbody></table>`;
+  const flashBtn = document.getElementById('starsToFlashBtn');
+  if(flashBtn) flashBtn.onclick = () => startFlashWithPool(data, 'stars');
+}
+function unStar(key) { setStar(key); render(); }
+
+function studyView(app) {
+  const data = cur();
+  if (!data.length) { app.innerHTML='<div class="msg">No entries.</div>'; return; }
+  app.innerHTML = `<span class="section-badge ${type}">${TL[type]}S</span>
+    <div style="margin: 12px 0 8px;"><button onclick="void 0" class="switch-flash-btn" id="studyToFlashBtn">🃏 Study all ${data.length} ${TL[type]}s with Flashcards →</button></div>
+    <table class="ov-table ${type}"><thead><tr><th>${TL[type]}</th><th>MEANING</th><th>SAMPLE WORDS (click 🔊)</th><th>★</th></tr></thead>
+    <tbody>${data.map((d,i)=>`<tr><td class="td-item">${esc(d.item)}</td><td class="td-meaning">${esc(d.meaning)}</td>
+       <td><button class="sample-toggle" onclick="toggleSW(${i})">Show sample words</button><div class="sample-words" id="sw${i}">${renderSampleWordsWithAudio(d.samples)}</div></td>
+      <td class="td-star" onclick="starCell('${esc(d.key)}',this)">${isStar(d.key)?'⭐':'☆'}</td></tr>`).join('')}</tbody></table>`;
+  const btn = document.getElementById('studyToFlashBtn');
+  if(btn) btn.onclick = () => startFlashWithPool(data, 'study');
+}
+
+function reviewView(app){
+  if(!revPool.length){ revPool=[...cur()].sort(()=>Math.random()-.5); revIdx=0;}
+  if(!revPool.length){ app.innerHTML='<div class="msg">No entries.</div>'; return;}
+  const d=revPool[revIdx]; const lbl=TL[type];
+  app.innerHTML=`<div class="rev-wrap"><div class="rev-card"><span class="rev-label">${lbl} — ${revIdx+1}/${revPool.length}: What is the ${type} for this meaning?</span><div class="rev-prompt">${esc(d.meaning)}</div><input class="rev-inp" id="revInp" placeholder="Type the ${type}…" autocomplete="off"><button class="rev-check" onclick="checkRev()">Check</button><div class="rev-reveal" id="revReveal"></div></div><div class="rev-nav"><button onclick="revGo(-1)" ${revIdx===0?'disabled':''}>← Prev</button><button onclick="revGo(1)" ${revIdx===revPool.length-1?'disabled':''}>Next →</button></div></div>`;
+  const inp=document.getElementById('revInp'); if(inp){inp.focus(); inp.onkeydown=e=>{if(e.key==='Enter')checkRev();};}
+}
+function checkRev(){ const d=revPool[revIdx]; const inp=document.getElementById('revInp'); if(!inp||inp.disabled)return; const val=inp.value.trim().toLowerCase(); const correct=d.item.toLowerCase(); inp.disabled=true; const rev=document.getElementById('revReveal'); if(val===correct){ inp.classList.add('correct'); rev.textContent='✓ Correct!'; } else { inp.classList.add('wrong'); rev.textContent=`Answer: ${d.item}`; } }
+function revGo(dir){ revIdx=Math.max(0,Math.min(revPool.length-1,revIdx+dir)); render(); }
+
+function quizView(app) {
+  if (quizDone) { app.innerHTML=`<div class="quiz-wrap"><div class="quiz-result"><h2>Quest Complete</h2><div class="quiz-score"><span>${quizScore}</span> / ${quizQ.length}</div><p style="font-style:italic">${quizScore===quizQ.length?'Perfect!':quizScore>=quizQ.length*.7?'Well done!':'Keep studying.'}</p><button class="quiz-restart" onclick="resetQuiz()">Try Again</button></div></div>`; return; }
+  if (!quizQ.length) { quizQ=buildQuiz(); quizIdx=0; quizScore=0; if(!quizQ.length){app.innerHTML='<div class="msg">Need at least 4 entries.</div>';return;} }
+  const q=quizQ[quizIdx]; const col=type==='root'?'#3d5a80':type==='prefix'?'#6b3fa0':'#3a6b45'; const lbl=TL[type];
+  app.innerHTML=`<div class="quiz-wrap"><div class="quiz-prog">Question ${quizIdx+1} of ${quizQ.length}</div><div class="quiz-qbox"><div class="quiz-prompt">WHAT DOES THIS ${lbl} MEAN?</div><span class="quiz-badge" style="background:${col}">${lbl}</span><br><div class="quiz-item">${esc(q.d.item)}</div></div><div class="opts-grid">${q.opts.map((o,i)=>`<button class="opt-btn" id="o${i}" onclick="answer(${i})"><span class="opt-lbl">${'ABCD'[i]}</span>${esc(o.meaning)}</button>`).join('')}</div><div class="quiz-fb" id="qfb"></div></div>`;}
+function answer(chosen){const q=quizQ[quizIdx];[0,1,2,3].forEach(i=>document.getElementById('o'+i).disabled=true);document.getElementById('o'+q.ci).classList.add('correct');const fb=document.getElementById('qfb');if(chosen===q.ci){quizScore++;fb.textContent='✓ Correct!';}else{document.getElementById('o'+chosen).classList.add('wrong');fb.textContent=`✗ Answer: ${q.opts[q.ci].meaning}`;}const nxt=document.createElement('button');nxt.className='quiz-next';nxt.textContent=quizIdx+1<quizQ.length?'Next Question →':'See Results';nxt.onclick=()=>{quizIdx++;if(quizIdx>=quizQ.length)quizDone=true;render();};document.querySelector('.quiz-wrap').appendChild(nxt);}
+function resetQuiz(){quizQ=[];quizDone=false;render();}
+function buildQuiz() { const pool=cur(); if(pool.length<4)return[]; const sh=[...pool].sort(()=>Math.random()-.5); return sh.slice(0,Math.min(10,pool.length)).map(d=>{ const wrongs=[...pool].filter(x=>x.key!==d.key).sort(()=>Math.random()-.5).slice(0,3); const opts=[...wrongs,d].sort(()=>Math.random()-.5); return {d, opts, ci:opts.indexOf(d)};});}
+
+function render() {
+  const sb = document.getElementById('searchBar');
+  const hint = document.getElementById('searchHint');
+  sb.classList.toggle('visible', mode==='search');
+  hint.style.display = mode==='search' ? 'block' : 'none';
+  const app = document.getElementById('app');
+  if      (mode==='study')     studyView(app);
+  else if (mode==='review')    reviewView(app);
+  else if (mode==='quiz')      quizView(app);
+  else if (mode==='search')    globalSearchView(app, document.getElementById('searchInput').value.trim());
+  else if (mode==='flashcard') flashView(app);
+  else if (mode==='stars')     starsView(app);
+}
+
+document.getElementById('toolbar').addEventListener('click', e=>{
+  const btn=e.target.closest('[data-mode]'); if(!btn) return;
+  mode=btn.dataset.mode;
+  document.querySelectorAll('#toolbar button').forEach(b=>b.classList.toggle('active',b===btn));
+  if (mode==='quiz') { quizQ=[]; quizDone=false; }
+  if (mode==='review') { revPool=[]; }
+  if (mode==='flashcard') { fcIdx=0; }
+  // 切换mode时 如果离开闪卡且当前是动态池，建议保留池？不清空动态池，但只有重新点击flashcard才使用动态池；不过进入其他模式最好清除动态池避免混淆。
+  if(mode !== 'flashcard') { dynamicFlashPool = null; dynamicFlashOriginMode = null; }
+  render();
+});
+document.getElementById('typeTabs').addEventListener('click', e=>{
+  const btn=e.target.closest('[data-type]'); if(!btn) return;
+  type=btn.dataset.type;
+  document.querySelectorAll('#typeTabs button').forEach(b=>b.classList.toggle('active',b===btn));
+  quizQ=[]; quizDone=false; revPool=[]; fcIdx=0;
+  if(mode !== 'flashcard') dynamicFlashPool = null;
+  render();
+});
+document.getElementById('searchInput').addEventListener('input', e=>{ if(mode==='search') render(); });
+load();
+</script>
+<script src="../../shared/legacy-ui.js"></script>
+</body>
+</html>

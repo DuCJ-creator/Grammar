@@ -1,0 +1,35 @@
+{
+  "portal": "E Grammar (Mercury)",
+  "tools": [
+    {
+      "id": "grammar-platform",
+      "page": "grammar-platform/index.html",
+      "contentRoot": "grammar-platform/"
+    },
+    {
+      "id": "grammar-music",
+      "page": "music-garden/learning/index.html",
+      "lessons": "music-garden/learning/track 1.html … track 11.html",
+      "audioRoot": "music-garden/assets/audio/",
+      "imageRoot": "music-garden/assets/images/"
+    },
+    {
+      "id": "cap-grammar",
+      "page": "cap-grammar/index.html",
+      "data": ["cap-grammar/cap-grammar.csv"]
+    },
+    {
+      "id": "irregular-nouns",
+      "page": "grammar-platform/irregular/nouns/index.html",
+      "data": ["grammar-platform/irregular/nouns.csv"]
+    },
+    {
+      "id": "irregular-verbs",
+      "page": "grammar-platform/irregular/verbs/index.html",
+      "data": [
+        "grammar-platform/irregular/verbs.csv",
+        "grammar-platform/irregular/verbs quiz.csv"
+      ]
+    }
+  ]
+}

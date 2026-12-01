@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mercury Grammar：在同一頁開啟文法平台、音樂文法、會考文法與不規則名詞動詞。">
+  <meta name="theme-color" content="#070b25">
+  <title>E Grammar｜核心文法</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#practiceStage">跳至文法內容</a>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="E Grammar 首頁">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>E GRAMMAR <b>LAB</b></span>
+    </a>
+    <span class="site-meta">MERCURY · 5 GRAMMAR SPACES</span>
+  </header>
+
+  <main>
+    <section class="mission-strip reveal" aria-labelledby="hero-title">
+      <div class="mercury-mark" aria-hidden="true"><span></span></div>
+      <div class="mission-copy">
+        <p>MERCURY · CORE GRAMMAR</p>
+        <h1 id="hero-title">E Grammar <span>核心文法</span></h1>
+        <p class="mission-note">從完整文法架構、音樂課程與會考練習，到不規則名詞與動詞，都在同一個入口。</p>
+      </div>
+    </section>
+
+    <section class="practice-portal reveal" aria-labelledby="directory-title">
+      <div class="portal-heading">
+        <div>
+          <p>GRAMMAR DIRECTORY</p>
+          <h2 id="directory-title">選擇文法工具</h2>
+        </div>
+        <p>依學習目的分成核心系統、音樂課程與不規則變化。</p>
+      </div>
+
+      <nav class="tool-directory" id="toolDirectory" aria-label="文法學習工具">
+        <section class="tool-group" aria-labelledby="core-tools-title">
+          <div class="group-heading">
+            <span>A</span>
+            <div><h3 id="core-tools-title">Core systems</h3><p>完整架構與會考文法練習</p></div>
+          </div>
+          <div class="tool-links" id="coreTools"></div>
+        </section>
+        <section class="tool-group" aria-labelledby="music-tools-title">
+          <div class="group-heading">
+            <span>B</span>
+            <div><h3 id="music-tools-title">Music learning</h3><p>用歌曲學習文法結構</p></div>
+          </div>
+          <div class="tool-links" id="musicTools"></div>
+        </section>
+        <section class="tool-group" aria-labelledby="form-tools-title">
+          <div class="group-heading">
+            <span>C</span>
+            <div><h3 id="form-tools-title">Irregular forms</h3><p>名詞複數與動詞變化</p></div>
+          </div>
+          <div class="tool-links" id="formTools"></div>
+        </section>
+      </nav>
+
+      <section class="practice-stage" id="practiceStage" aria-live="polite">
+        <div class="stage-bar">
+          <div>
+            <span id="activeCode">CORE · 01</span>
+            <strong id="activeName">Grammar Platform · 文法學習平台</strong>
+          </div>
+          <p id="activeCollection">Core systems</p>
+        </div>
+
+        <div class="stage-state" id="loadingState" role="status">
+          <span class="loader" aria-hidden="true"></span>
+          <div><strong>正在開啟文法工作區</strong><p>Loading the original grammar workspace…</p></div>
+        </div>
+
+        <div class="stage-state error-state" id="errorState" role="alert" hidden>
+          <span aria-hidden="true">!</span>
+          <div><strong>這個文法工具暫時無法開啟</strong><p>檔案仍保留在 repository 中，請重新載入。</p></div>
+          <button onclick="void 0" id="retryButton" type="button">重新載入</button>
+        </div>
+
+        <iframe id="practiceFrame" title="Grammar Platform 文法學習平台" loading="eager" hidden></iframe>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <p><span>E GRAMMAR</span> — One Mercury portal, five complete grammar workspaces.</p>
+    <p>PLATFORM · MUSIC · CAP · NOUNS · VERBS</p>
+  </footer>
+</body>
+</html>
