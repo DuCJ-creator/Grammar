@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AI 學習樂園 · Grammar with Songs</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --petal-white: #faf8fd;
+  --petal-cream: #f2eef8;
+  --petal-blush: #e8e0f4;
+  --stamen:      #8b5cf6;
+  --stamen-deep: #5b21b6;
+  --stamen-pale: #ddd6fe;
+  --leaf:        #6d4fa0;
+  --leaf-light:  #a78bda;
+  --leaf-pale:   #ede9fa;
+  --stem:        #4c1d95;
+  --ink:         #1e1428;
+  --ink-mid:     #5b4675;
+  --ink-soft:    #9b82bb;
+  --ink-faint:   #c4b5db;
+  --line:        rgba(109,79,160,0.15);
+  --line-warm:   rgba(139,92,246,0.2);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  min-height: 100vh;
+  background: var(--petal-white);
+  color: var(--ink);
+  font-family: 'Jost', sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Parchment texture — very subtle */
+body::before {
+  content: "";
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  opacity: 0.022;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* Soft light from top — like sun through a glasshouse */
+body::after {
+  content: "";
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(196,181,240,0.35) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 40% at 90% 85%, rgba(167,139,218,0.15) 0%, transparent 55%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Page ── */
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 5vw 5vw 6vw;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Header ── */
+.header {
+  padding-bottom: 3rem;
+  margin-bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0 3rem;
+  border-bottom: 1px solid var(--line);
+  opacity: 0;
+  transform: translateY(14px);
+  animation: riseIn 1s cubic-bezier(0.22,1,0.36,1) 0.05s both;
+}
+
+.header-left {}
+
+.eyebrow {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: 0.64rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--leaf);
+  margin-bottom: 1.2rem;
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(2.8rem, 7.5vw, 5.8rem);
+  line-height: 0.94;
+  color: var(--ink);
+}
+
+h1 .accent {
+  font-style: italic;
+  color: var(--stamen);
+}
+
+.subtitle {
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+  margin-top: 1rem;
+}
+
+/* Botanical SVG ornament — top right */
+.botanical {
+  width: clamp(80px, 12vw, 140px);
+  flex-shrink: 0;
+  opacity: 0.5;
+  align-self: center;
+}
+
+/* ── Track list ── */
+.track-list {
+  list-style: none;
+  margin-top: 0;
+}
+
+.track-item {
+  border-bottom: 1px solid var(--line);
+  opacity: 1;
+  transform: translateY(0);
+  animation: riseIn 0.65s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+.track-item:nth-child(1)  { animation-delay: 0.20s; }
+.track-item:nth-child(2)  { animation-delay: 0.26s; }
+.track-item:nth-child(3)  { animation-delay: 0.32s; }
+.track-item:nth-child(4)  { animation-delay: 0.38s; }
+.track-item:nth-child(5)  { animation-delay: 0.44s; }
+.track-item:nth-child(6)  { animation-delay: 0.50s; }
+.track-item:nth-child(7)  { animation-delay: 0.56s; }
+.track-item:nth-child(8)  { animation-delay: 0.62s; }
+.track-item:nth-child(9)  { animation-delay: 0.68s; }
+.track-item:nth-child(10) { animation-delay: 0.74s; }
+.track-item:nth-child(11) { animation-delay: 0.80s; }
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.track-link {
+  display: grid;
+  grid-template-columns: 5rem 1fr auto;
+  align-items: center;
+  gap: 0 1.8rem;
+  padding: 1.6rem 0;
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  cursor: pointer;
+}
+
+/* Botanical wash on hover */
+.track-link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+    rgba(196,181,240,0.35) 0%,
+    rgba(221,214,254,0.12) 60%,
+    transparent 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+}
+.track-link:hover::before { transform: scaleX(1); }
+
+/* Left leaf accent bar */
+.track-link::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 20%;
+  bottom: 20%;
+  width: 2px;
+  background: linear-gradient(180deg, var(--leaf-light), var(--stamen-pale));
+  border-radius: 2px;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.35s cubic-bezier(0.22,1,0.36,1) 0.05s;
+}
+.track-link:hover::after { transform: scaleY(1); }
+
+/* Number */
+.track-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+  line-height: 1;
+  color: var(--ink-faint);
+  letter-spacing: -0.02em;
+  transition: color 0.28s;
+  position: relative;
+  z-index: 1;
+}
+.track-link:hover .track-num { color: var(--leaf); }
+
+.track-body {
+  position: relative;
+  z-index: 1;
+}
+
+.track-grammar {
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  font-size: clamp(0.84rem, 1.4vw, 1rem);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-bottom: 0.28rem;
+  transition: color 0.22s;
+}
+.track-link:hover .track-grammar { color: var(--stem); }
+
+.track-song {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(0.8rem, 1.2vw, 0.94rem);
+  color: var(--ink-soft);
+  letter-spacing: 0.03em;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  transition: color 0.22s;
+}
+.track-link:hover .track-song { color: var(--stamen); }
+
+/* Petal marker before song title */
+.track-song::before {
+  content: "";
+  display: inline-block;
+  width: 5px; height: 9px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--stamen-pale);
+  flex-shrink: 0;
+  transition: background 0.22s;
+}
+.track-link:hover .track-song::before { background: var(--stamen); }
+
+/* Arrow */
+.track-arrow {
+  font-size: 1rem;
+  color: var(--ink-faint);
+  opacity: 0;
+  transform: translate(-5px, 3px);
+  transition: opacity 0.22s, color 0.22s, transform 0.3s cubic-bezier(0.22,1,0.36,1);
+  position: relative;
+  z-index: 1;
+  font-style: normal;
+  font-family: 'Cormorant Garamond', serif;
+}
+.track-link:hover .track-arrow {
+  opacity: 1;
+  color: var(--leaf);
+  transform: translate(0, 0);
+}
+
+/* ── Footer ── */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 2.8rem;
+  opacity: 0;
+  animation: riseIn 0.7s cubic-bezier(0.22,1,0.36,1) 0.92s both;
+}
+
+.back-link {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  transition: color 0.2s;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+}
+.back-link:hover {
+  color: var(--stem);
+  border-bottom-color: var(--leaf-pale);
+}
+
+.back-arrow {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+.back-link:hover .back-arrow { transform: translateX(-3px); }
+
+.footer-note {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.84rem;
+  color: var(--ink-faint);
+}
+
+/* Decorative left vine */
+.vine {
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: 3rem;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.18;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .page { padding: 8vw 5vw 10vw; }
+  .header { grid-template-columns: 1fr; }
+  .botanical { display: none; }
+  .track-link { grid-template-columns: 3.5rem 1fr auto; gap: 0 1rem; padding: 1.4rem 0; }
+  .track-num { font-size: 2rem; }
+  .vine { display: none; }
+  .footer { flex-direction: column; gap: 0.8rem; align-items: flex-start; }
+}
+@media (max-width: 400px) {
+  .track-link { grid-template-columns: 2.8rem 1fr 1rem; }
+  .track-num { font-size: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .track-item, .header, .footer { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- Decorative vine SVG left edge -->
+<svg class="vine" viewBox="0 0 48 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <path d="M24 800 C24 780 30 760 22 740 C14 720 28 700 24 680 C20 660 30 640 24 620 C18 600 28 580 24 560 C20 540 30 520 22 500 C14 480 26 460 24 440 C22 420 28 400 24 380 C20 360 30 340 22 320 C14 300 26 280 24 260 C22 240 28 220 24 200 C20 180 30 160 22 140 C14 120 26 100 24 80 C22 60 28 40 24 10"
+    fill="none" stroke="#6d4fa0" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Leaf sprigs -->
+  <ellipse cx="31" cy="160" rx="9" ry="5" fill="#a78bda" transform="rotate(-30 31 160)"/>
+  <ellipse cx="17" cy="280" rx="9" ry="5" fill="#a78bda" transform="rotate(25 17 280)"/>
+  <ellipse cx="32" cy="400" rx="9" ry="5" fill="#a78bda" transform="rotate(-20 32 400)"/>
+  <ellipse cx="16" cy="520" rx="9" ry="5" fill="#a78bda" transform="rotate(30 16 520)"/>
+  <ellipse cx="30" cy="640" rx="9" ry="5" fill="#a78bda" transform="rotate(-25 30 640)"/>
+  <!-- Small buds -->
+  <ellipse cx="24" cy="110" rx="3" ry="5" fill="#8b5cf6" opacity="0.6"/>
+  <ellipse cx="24" cy="340" rx="3" ry="5" fill="#8b5cf6" opacity="0.6"/>
+  <ellipse cx="24" cy="580" rx="3" ry="5" fill="#8b5cf6" opacity="0.6"/>
+</svg>
+
+<div class="page">
+
+  <header class="header">
+    <div class="header-left">
+      <p class="eyebrow">AI Music Studio · Shirley</p>
+      <h1>Grammar<br>with <span class="accent">Songs</span></h1>
+      <p class="subtitle">AI 學習「樂」🎵園 &nbsp;·&nbsp; 點擊任一行即可進入學習</p>
+    </div>
+    <!-- Lily botanical illustration -->
+    <svg class="botanical" viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Stem -->
+      <path d="M60 155 C60 130 56 110 60 90" stroke="#4c1d95" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Leaves -->
+      <path d="M60 130 C48 118 36 122 32 112 C40 108 52 116 60 130Z" fill="#a78bda" opacity="0.7"/>
+      <path d="M60 115 C72 103 84 106 88 96 C80 92 68 100 60 115Z" fill="#6d4fa0" opacity="0.6"/>
+      <!-- Petals — 6 lily petals, alternating long/short, purple tones -->
+      <ellipse cx="60" cy="62" rx="10" ry="28" fill="#e9d5ff" stroke="#c4b5db" stroke-width="0.8" transform="rotate(0 60 62)" opacity="0.95"/>
+      <ellipse cx="60" cy="62" rx="10" ry="28" fill="#e9d5ff" stroke="#c4b5db" stroke-width="0.8" transform="rotate(60 60 62)" opacity="0.9"/>
+      <ellipse cx="60" cy="62" rx="10" ry="28" fill="#e9d5ff" stroke="#c4b5db" stroke-width="0.8" transform="rotate(120 60 62)" opacity="0.9"/>
+      <ellipse cx="60" cy="62" rx="7" ry="22" fill="#ddd6fe" stroke="#a78bda" stroke-width="0.6" transform="rotate(30 60 62)" opacity="0.78"/>
+      <ellipse cx="60" cy="62" rx="7" ry="22" fill="#ddd6fe" stroke="#a78bda" stroke-width="0.6" transform="rotate(90 60 62)" opacity="0.78"/>
+      <ellipse cx="60" cy="62" rx="7" ry="22" fill="#ddd6fe" stroke="#a78bda" stroke-width="0.6" transform="rotate(150 60 62)" opacity="0.78"/>
+      <!-- Stamens -->
+      <line x1="60" y1="62" x2="60" y2="42" stroke="#8b5cf6" stroke-width="0.9" opacity="0.8"/>
+      <line x1="60" y1="62" x2="70" y2="46" stroke="#8b5cf6" stroke-width="0.9" opacity="0.8"/>
+      <line x1="60" y1="62" x2="50" y2="46" stroke="#8b5cf6" stroke-width="0.9" opacity="0.8"/>
+      <line x1="60" y1="62" x2="68" y2="58" stroke="#8b5cf6" stroke-width="0.9" opacity="0.8"/>
+      <line x1="60" y1="62" x2="52" y2="58" stroke="#8b5cf6" stroke-width="0.9" opacity="0.8"/>
+      <circle cx="60" cy="42" r="2.2" fill="#5b21b6"/>
+      <circle cx="70" cy="46" r="2"   fill="#5b21b6"/>
+      <circle cx="50" cy="46" r="2"   fill="#5b21b6"/>
+      <circle cx="68" cy="58" r="1.8" fill="#8b5cf6"/>
+      <circle cx="52" cy="58" r="1.8" fill="#8b5cf6"/>
+    </svg>
+  </header>
+
+  <ul class="track-list">
+    <li class="track-item">
+      <div class="track-link" role="button" tabindex="0" data-src="track%201.html" data-title="5 Sentence Structures">
+        <span class="track-num">01</span>
+        <div class="track-body">
+          <p class="track-grammar">5 Sentence Structures</p>
+          <p class="track-song">My Country Creek</p>
+        </div>
+        <span class="track-arrow">→</span>
+      </div>
+    </li>
+    <li class="track-item">
+      <div class="track-link" role="button" tabindex="0" data-src="track%202.html" data-title="Simple Tenses">
+        <span class="track-num">02</span>
+        <div class="track-body">
+          <p class="track-grammar">Simple Tenses</p>
+          <p class="track-song">Time Tells</p>
+        </div>
+        <span class="track-arrow">→</span>
+      </div>
+    </li>
+    <li class="track-item">
+      <div class="track-link" role="button" tabindex="0" data-src="track%203.html" data-title="Progressive Tenses">
+        <span class="track-num">03</span>
+        <div class="track-body">
+          <p class="track-grammar">Progressive Tenses</p>
+          <p class="track-song">Right Now</p>
+        </div>
+        <span class="track-arrow">→</span>
+      </div>
+    </li>
+    <li class="track-item">
+      <div class="track-link" role="button" tabindex="0" data-src="track%204.html" data-title="Perfect Tenses">
+        <span class="track-num">04</span>
+        <div class="track-body">
+          <p class="track-grammar">Perfect Tenses</p>
+          <p class="track-song">Perfect Chapter</p>
+        </div>
+        <span class="track-arrow">→</span>
+      </div>
+    </li>
+    <li class="track-item">
+      <div class="track-link" role="button" tabindex="0" data-src="track%205.html" data-title="To do vs. Doing">
+        <span class="track-num">05</span>
+        <div class="track-body">
+          <p class="track-grammar">To do vs. Doing</p>
+          <p class="track-song">To Be Then Being</p>
+        </div>
+        <span class="track-arrow">→</span>
+      </div>
+    </li>
+    <li class="track-item">
+      <div class="track-link" role="button" tabindex="0" data-src="track%206.html" data-title="V-ing vs. V-ed">
+        <span class="track-num">06</span>
+        <div class="track-body">
+          <p class="track-grammar">V-ing vs. V-ed</p>
+          <p class="track-song">Falling and Found</p>
+        </div>
+        <span class="track-arrow">→</span>
+      </div>
+    </li>
+    <li class="track-item">
+      <div class="track-link" role="button" tabindex="0" data-src="track%207.html" data-title="Noun Clauses">
+        <span class="track-num">07</span>
+        <div class="track-body">
+          <p class="track-grammar">Noun Clauses</p>
+          <p class="track-song">What I Become</p>
+        </div>
+        <span class="track-arrow">→</span>
+      </div>
+    </li>
+    <li class="track-item">
+      <div class="track-link" role="button" tabindex="0" data-src="track%208.html" data-title="Adjective Clauses">
+        <span class="track-num">08</span>
+        <div class="track-body">
+          <p class="track-grammar">Adjective Clauses</p>
+          <p class="track-song">The Stories We Carry</p>
+        </div>
+        <span class="track-arrow">→</span>
+      </div>
+    </li>
+    <li class="track-item">
+      <div class="track-link" role="button" tabindex="0" data-src="track%209.html" data-title="Adverb Clauses">
+        <span class="track-num">09</span>
+        <div class="track-body">
+          <p class="track-grammar">Adverb Clauses</p>
+          <p class="track-song">When I Was Falling</p>
+        </div>
+        <span class="track-arrow">→</span>
+      </div>
+    </li>
+    <li class="track-item">
+      <div class="track-link" role="button" tabindex="0" data-src="track%2010.html" data-title="Inverted Sentences">
+        <span class="track-num">10</span>
+        <div class="track-body">
+          <p class="track-grammar">Inverted Sentences</p>
+          <p class="track-song">Never Have I Walked Alone</p>
+        </div>
+        <span class="track-arrow">→</span>
+      </div>
+    </li>
+    <li class="track-item">
+      <div class="track-link" role="button" tabindex="0" data-src="track%2011.html" data-title="Subjunctive Mood">
+        <span class="track-num">11</span>
+        <div class="track-body">
+          <p class="track-grammar">Subjunctive Mood</p>
+          <p class="track-song">If I Were You</p>
+        </div>
+        <span class="track-arrow">→</span>
+      </div>
+    </li>
+  </ul>
+
+  <footer class="footer">
+    <span class="footer-note">11 songs, 11 lessons — click any row to open</span>
+  </footer>
+
+</div><!-- end .page -->
+
+<!-- ═══════════════════ LESSON MODAL ═══════════════════ -->
+<style>
+#modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(44, 36, 22, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2vw;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+}
+#modal-overlay.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+#modal-card {
+  background: var(--petal-white);
+  border: 1px solid var(--line-warm);
+  border-radius: 4px;
+  box-shadow: 0 24px 80px rgba(44,36,22,0.22), 0 4px 16px rgba(90,122,52,0.1);
+  width: 100%;
+  max-width: 1060px;
+  height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(18px) scale(0.98);
+  transition: transform 0.36s cubic-bezier(0.22,1,0.36,1);
+}
+#modal-overlay.visible #modal-card {
+  transform: translateY(0) scale(1);
+}
+
+#modal-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--petal-cream);
+  flex-shrink: 0;
+  gap: 1rem;
+}
+#modal-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1rem;
+  color: var(--ink-mid);
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#modal-title strong {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--ink);
+  margin-right: 0.4em;
+}
+#modal-close {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--line-warm);
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 1.1rem;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+#modal-close:hover {
+  background: var(--stamen-pale);
+  border-color: var(--stamen);
+  color: var(--stamen-deep);
+}
+
+/* Frame wrap */
+#modal-frame-wrap {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Loading spinner */
+#modal-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: var(--petal-white);
+  z-index: 2;
+  transition: opacity 0.3s;
+}
+#modal-loading.hidden { opacity: 0; pointer-events: none; }
+
+.loading-petal {
+  width: 48px; height: 48px;
+  animation: petalTurn 3s linear infinite;
+}
+#modal-loading p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.06em;
+}
+
+/* Error state */
+#modal-error {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  background: var(--petal-white);
+  z-index: 2;
+  padding: 2rem;
+  text-align: center;
+}
+#modal-error.visible { display: flex; }
+#modal-error p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  color: var(--ink-mid);
+  line-height: 1.6;
+}
+#modal-error a {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--stem);
+  border: 1px solid var(--leaf-light);
+  padding: 8px 18px;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+#modal-error a:hover { background: var(--leaf-pale); }
+
+/* The srcdoc iframe */
+#modal-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+}
+
+@media (max-width: 600px) {
+  #modal-card { height: 92vh; }
+  #modal-topbar { padding: 0.5rem 0.8rem; }
+}
+</style>
+
+<!-- Modal -->
+<div id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div id="modal-card">
+    <div id="modal-topbar">
+      <p id="modal-title"><strong></strong></p>
+      <button onclick="void 0" id="modal-close" aria-label="Close">✕</button>
+    </div>
+    <div id="modal-frame-wrap">
+      <div id="modal-loading">
+        <svg class="loading-petal" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="20" cy="20" rx="6" ry="14" fill="#e9d5ff" stroke="#c4b5db" stroke-width="1.2" transform="rotate(0 20 20)" opacity="0.9"/>
+          <ellipse cx="20" cy="20" rx="6" ry="14" fill="#e9d5ff" stroke="#c4b5db" stroke-width="1.2" transform="rotate(60 20 20)" opacity="0.85"/>
+          <ellipse cx="20" cy="20" rx="6" ry="14" fill="#e9d5ff" stroke="#c4b5db" stroke-width="1.2" transform="rotate(120 20 20)" opacity="0.85"/>
+          <ellipse cx="20" cy="20" rx="4.5" ry="11" fill="#ddd6fe" stroke="#a78bda" stroke-width="0.9" transform="rotate(30 20 20)" opacity="0.7"/>
+          <ellipse cx="20" cy="20" rx="4.5" ry="11" fill="#ddd6fe" stroke="#a78bda" stroke-width="0.9" transform="rotate(90 20 20)" opacity="0.7"/>
+          <ellipse cx="20" cy="20" rx="4.5" ry="11" fill="#ddd6fe" stroke="#a78bda" stroke-width="0.9" transform="rotate(150 20 20)" opacity="0.7"/>
+          <circle cx="20" cy="20" r="3" fill="#8b5cf6"/>
+          <circle cx="20" cy="20" r="1.2" fill="#faf8fd"/>
+        </svg>
+        <p>Loading lesson…</p>
+      </div>
+      <div id="modal-error">
+        <p>This lesson couldn't load inline due to browser security restrictions.<br>Please open it directly:</p>
+        <a id="modal-error-link" href="index.html" target="_blank" rel="noopener">Open lesson →</a>
+      </div>
+      <iframe id="modal-iframe" title="Lesson content" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const overlay   = document.getElementById('modal-overlay');
+  const iframe    = document.getElementById('modal-iframe');
+  const closeBtn  = document.getElementById('modal-close');
+  const titleEl   = document.getElementById('modal-title');
+  const loading   = document.getElementById('modal-loading');
+  const errorBox  = document.getElementById('modal-error');
+  const errorLink = document.getElementById('modal-error-link');
+
+  // Cache fetched HTML so re-opening is instant
+  const cache = {};
+
+  // Inject <base> tag so relative URLs inside fetched HTML resolve correctly
+  function makeAbsolute(html, baseUrl) {
+    const basePath = baseUrl.substring(0, baseUrl.lastIndexOf('/') + 1);
+    const baseTag  = `<base href="${basePath}">`;
+    if (/<head[^>]*>/i.test(html)) {
+      html = html.replace(/(<head[^>]*>)/i, '$1' + baseTag);
+    } else {
+      html = baseTag + html;
+    }
+    return html;
+  }
+
+  async function openModal(src, title) {
+    // Reset state
+    loading.classList.remove('hidden');
+    errorBox.classList.remove('visible');
+    iframe.removeAttribute('srcdoc');
+
+    titleEl.innerHTML = '<strong>Learn · </strong>' + title;
+    if (errorLink) errorLink.href = src;
+
+    overlay.classList.add('visible');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+
+    // Use cached version if available
+    if (cache[src]) {
+      iframe.srcdoc = cache[src];
+      loading.classList.add('hidden');
+      return;
+    }
+
+    try {
+      const res = await fetch(src, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      let html = await res.text();
+
+      html = makeAbsolute(html, src);
+      cache[src] = html;
+
+      iframe.srcdoc = html;
+      loading.classList.add('hidden');
+
+    } catch (err) {
+      console.error('Failed to load lesson:', err);
+      loading.classList.add('hidden');
+      errorBox.classList.add('visible');
+    }
+  }
+
+  function closeModal() {
+    overlay.classList.remove('visible');
+    document.body.style.overflow = '';
+    setTimeout(() => {
+      iframe.removeAttribute('srcdoc');
+      errorBox.classList.remove('visible');
+    }, 350);
+  }
+
+  // Wire track rows
+  document.querySelectorAll('.track-link[data-src]').forEach(el => {
+    el.addEventListener('click', () => openModal(el.dataset.src, el.dataset.title));
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(el.dataset.src, el.dataset.title); }
+    });
+  });
+
+  closeBtn.addEventListener('click', closeModal);
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && overlay.classList.contains('visible')) closeModal();
+  });
+})();
+</script>
+
+<!-- ═══════════════════════════════════════ -->
+<!--  MUSIC PLAYER — lily garden edition    -->
+<!-- ═══════════════════════════════════════ -->
+<style>
+/* Player bar fixed to bottom */
+#music-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 50;
+  background: rgba(250,248,253,0.93);
+  border-top: 1px solid var(--line-warm);
+  backdrop-filter: blur(14px) saturate(1.1);
+  padding: 0 2rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  box-shadow: 0 -4px 24px rgba(109,79,160,0.1);
+}
+
+/* Tiny lily petal spinner instead of vinyl */
+#petal-spinner {
+  width: 38px; height: 38px;
+  flex-shrink: 0;
+  position: relative;
+}
+#petal-spinner svg {
+  width: 100%; height: 100%;
+}
+#petal-spinner.spinning svg {
+  animation: petalTurn 4s linear infinite;
+}
+@keyframes petalTurn {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Now-playing text */
+#player-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+#player-label {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--leaf);
+  margin-bottom: 1px;
+}
+#player-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.25s;
+}
+
+/* Controls */
+#player-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.pctrl {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line-warm);
+  background: transparent;
+  color: var(--ink-mid);
+  font-size: 0.85rem;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  font-family: inherit;
+}
+.pctrl:hover {
+  background: var(--leaf-pale);
+  border-color: var(--leaf-light);
+  color: var(--stem);
+}
+#play-btn {
+  width: 44px; height: 44px;
+  font-size: 1rem;
+  background: var(--petal-blush);
+  border-color: var(--stamen-pale);
+  color: var(--stamen-deep);
+}
+#play-btn:hover {
+  background: var(--stamen-pale);
+  border-color: var(--stamen);
+  color: var(--stamen-deep);
+}
+#play-btn.is-playing {
+  background: var(--stamen-pale);
+  border-color: var(--stamen);
+}
+
+/* Badges */
+#player-badges {
+  display: flex; gap: 5px; flex-shrink: 0;
+}
+.pbadge {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: transparent;
+  border: 1px solid var(--ink-faint);
+  color: var(--ink-faint);
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.pbadge.active {
+  background: var(--leaf-pale);
+  border-color: var(--leaf-light);
+  color: var(--leaf);
+}
+
+/* Playlist drawer — slides up from behind the bar */
+#playlist-drawer {
+  position: fixed;
+  bottom: 64px; left: 0; right: 0;
+  z-index: 49;
+  background: rgba(250,248,253,0.97);
+  border-top: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.22,1,0.36,1);
+  box-shadow: 0 -8px 32px rgba(109,79,160,0.1);
+}
+#playlist-drawer.open {
+  max-height: 340px;
+  overflow-y: auto;
+}
+#playlist-inner {
+  padding: 1rem 2rem 0.8rem;
+}
+.pl-title {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--leaf);
+  margin-bottom: 0.7rem;
+}
+.pl-list { list-style: none; }
+.pl-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: background 0.18s;
+  border-radius: 4px;
+  padding-left: 4px;
+}
+.pl-item:last-child { border-bottom: none; }
+.pl-item:hover { background: var(--leaf-pale); }
+.pl-item.is-playing {
+  background: linear-gradient(90deg, rgba(214,232,204,0.5), transparent);
+}
+.pl-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--ink-faint);
+  min-width: 1.6rem;
+  text-align: right;
+}
+.pl-item.is-playing .pl-num { color: var(--leaf); }
+.pl-name {
+  font-family: 'Jost', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--ink-mid);
+  flex: 1;
+}
+.pl-item.is-playing .pl-name { color: var(--ink); font-weight: 500; }
+
+/* EQ bars */
+.pl-eq {
+  display: flex; align-items: flex-end; gap: 2px; height: 12px; opacity: 0;
+  transition: opacity 0.2s;
+}
+.pl-item.is-playing .pl-eq { opacity: 1; }
+.eq-b {
+  width: 2.5px; background: var(--leaf); border-radius: 1px;
+  animation: eqB 0.5s ease-in-out infinite alternate;
+}
+.eq-b:nth-child(1) { height: 5px; animation-duration: 0.38s; }
+.eq-b:nth-child(2) { height: 9px; animation-duration: 0.55s; }
+.eq-b:nth-child(3) { height: 7px; animation-duration: 0.32s; }
+@keyframes eqB { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+
+/* Playlist toggle button */
+#playlist-toggle {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line-warm);
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.3s;
+  font-family: inherit;
+  flex-shrink: 0;
+}
+#playlist-toggle:hover { background: var(--leaf-pale); color: var(--stem); }
+#playlist-toggle.open { transform: rotate(180deg); }
+
+/* Body padding so page content isn't hidden behind bar */
+body { padding-bottom: 72px; }
+
+@media (max-width: 600px) {
+  #music-bar { padding: 0 1rem; gap: 0.7rem; }
+  #player-badges { display: none; }
+  #playlist-inner { padding: 0.8rem 1rem; }
+}
+</style>
+
+<!-- Player bar -->
+<div id="music-bar">
+  <!-- Petal spinner -->
+  <div id="petal-spinner" aria-hidden="true">
+    <svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="20" cy="20" rx="6" ry="14" fill="#e9d5ff" stroke="#c4b5db" stroke-width="1" transform="rotate(0 20 20)" opacity="0.9"/>
+      <ellipse cx="20" cy="20" rx="6" ry="14" fill="#e9d5ff" stroke="#c4b5db" stroke-width="1" transform="rotate(60 20 20)" opacity="0.85"/>
+      <ellipse cx="20" cy="20" rx="6" ry="14" fill="#e9d5ff" stroke="#c4b5db" stroke-width="1" transform="rotate(120 20 20)" opacity="0.85"/>
+      <ellipse cx="20" cy="20" rx="4.5" ry="11" fill="#ddd6fe" stroke="#a78bda" stroke-width="0.8" transform="rotate(30 20 20)" opacity="0.7"/>
+      <ellipse cx="20" cy="20" rx="4.5" ry="11" fill="#ddd6fe" stroke="#a78bda" stroke-width="0.8" transform="rotate(90 20 20)" opacity="0.7"/>
+      <ellipse cx="20" cy="20" rx="4.5" ry="11" fill="#ddd6fe" stroke="#a78bda" stroke-width="0.8" transform="rotate(150 20 20)" opacity="0.7"/>
+      <circle cx="20" cy="20" r="3" fill="#8b5cf6"/>
+      <circle cx="20" cy="20" r="1.2" fill="#faf8fd"/>
+    </svg>
+  </div>
+
+  <!-- Now playing -->
+  <div id="player-text">
+    <p id="player-label">Now Playing</p>
+    <p id="player-name">— tap ▶ to begin —</p>
+  </div>
+
+  <!-- Controls -->
+  <div id="player-controls">
+    <button onclick="void 0" class="pctrl" id="prev-btn" aria-label="Previous">⏮</button>
+    <button onclick="void 0" class="pctrl" id="play-btn" aria-label="Play / Pause">▶</button>
+    <button onclick="void 0" class="pctrl" id="next-btn" aria-label="Next">⏭</button>
+  </div>
+
+  <!-- Badges -->
+  <div id="player-badges">
+    <span class="pbadge active" id="badge-loop">↺ Loop</span>
+    <span class="pbadge active" id="badge-shuffle">⇄ Shuffle</span>
+  </div>
+
+  <!-- Playlist toggle -->
+  <button onclick="void 0" id="playlist-toggle" aria-label="Toggle playlist">▲</button>
+</div>
+
+<!-- Playlist drawer -->
+<div id="playlist-drawer" role="region" aria-label="Song playlist">
+  <div id="playlist-inner">
+    <p class="pl-title">🌸 Playlist · 11首學習歌曲</p>
+    <ul class="pl-list" id="pl-list">
+      <li class="pl-item" data-track="0"><span class="pl-num">01</span><span class="pl-name">My Country Creek</span><span class="pl-eq"><span class="eq-b"></span><span class="eq-b"></span><span class="eq-b"></span></span></li>
+      <li class="pl-item" data-track="1"><span class="pl-num">02</span><span class="pl-name">Time Tells</span><span class="pl-eq"><span class="eq-b"></span><span class="eq-b"></span><span class="eq-b"></span></span></li>
+      <li class="pl-item" data-track="2"><span class="pl-num">03</span><span class="pl-name">Right Now</span><span class="pl-eq"><span class="eq-b"></span><span class="eq-b"></span><span class="eq-b"></span></span></li>
+      <li class="pl-item" data-track="3"><span class="pl-num">04</span><span class="pl-name">Perfect Chapter</span><span class="pl-eq"><span class="eq-b"></span><span class="eq-b"></span><span class="eq-b"></span></span></li>
+      <li class="pl-item" data-track="4"><span class="pl-num">05</span><span class="pl-name">To Be Then Being</span><span class="pl-eq"><span class="eq-b"></span><span class="eq-b"></span><span class="eq-b"></span></span></li>
+      <li class="pl-item" data-track="5"><span class="pl-num">06</span><span class="pl-name">Falling and Found</span><span class="pl-eq"><span class="eq-b"></span><span class="eq-b"></span><span class="eq-b"></span></span></li>
+      <li class="pl-item" data-track="6"><span class="pl-num">07</span><span class="pl-name">What I Become</span><span class="pl-eq"><span class="eq-b"></span><span class="eq-b"></span><span class="eq-b"></span></span></li>
+      <li class="pl-item" data-track="7"><span class="pl-num">08</span><span class="pl-name">The Stories We Carry</span><span class="pl-eq"><span class="eq-b"></span><span class="eq-b"></span><span class="eq-b"></span></span></li>
+      <li class="pl-item" data-track="8"><span class="pl-num">09</span><span class="pl-name">When I Was Falling</span><span class="pl-eq"><span class="eq-b"></span><span class="eq-b"></span><span class="eq-b"></span></span></li>
+      <li class="pl-item" data-track="9"><span class="pl-num">10</span><span class="pl-name">Never Have I Walked Alone</span><span class="pl-eq"><span class="eq-b"></span><span class="eq-b"></span><span class="eq-b"></span></span></li>
+      <li class="pl-item" data-track="10"><span class="pl-num">11</span><span class="pl-name">If I Were You</span><span class="pl-eq"><span class="eq-b"></span><span class="eq-b"></span><span class="eq-b"></span></span></li>
+    </ul>
+  </div>
+</div>
+
+<script>
+(function () {
+  const BASE = "../assets/audio/";
+  const tracks = [
+    { name: "My Country Creek",          src: BASE + "my%20country%20creek.mp3" },
+    { name: "Time Tells",                src: BASE + "time%20tells.mp3" },
+    { name: "Right Now",                 src: BASE + "right%20now.mp3" },
+    { name: "Perfect Chapter",           src: BASE + "perfect%20chapter.mp3" },
+    { name: "To Be Then Being",          src: BASE + "to%20be%20then%20being.mp3" },
+    { name: "Falling and Found",         src: BASE + "falling%20and%20found.mp3" },
+    { name: "What I Become",             src: BASE + "what%20i%20become.mp3" },
+    { name: "The Stories We Carry",      src: BASE + "the%20stories%20we%20carry.mp3" },
+    { name: "When I Was Falling",        src: BASE + "when%20I%20was%20falling.mp3" },
+    { name: "Never Have I Walked Alone", src: BASE + "never%20have%20i%20walked%20alone.mp3" },
+    { name: "If I Were You",             src: BASE + "if%20i%20were%20you.mp3" },
+  ];
+
+  const audio       = new Audio();
+  audio.preload     = "none";
+  let currentIdx    = null;
+  let isPlaying     = false;
+  let loopEnabled   = true;
+  let shuffleEnabled= true;
+
+  const playBtn     = document.getElementById("play-btn");
+  const prevBtn     = document.getElementById("prev-btn");
+  const nextBtn     = document.getElementById("next-btn");
+  const playerName  = document.getElementById("player-name");
+  const spinner     = document.getElementById("petal-spinner");
+  const badgeLoop   = document.getElementById("badge-loop");
+  const badgeShuffle= document.getElementById("badge-shuffle");
+  const plItems     = document.querySelectorAll(".pl-item");
+  const drawer      = document.getElementById("playlist-drawer");
+  const toggle      = document.getElementById("playlist-toggle");
+
+  function pickRandom(exclude) {
+    let idx;
+    do { idx = Math.floor(Math.random() * tracks.length); }
+    while (tracks.length > 1 && idx === exclude);
+    return idx;
+  }
+
+  function setActive(idx) {
+    plItems.forEach((li, i) => li.classList.toggle("is-playing", i === idx));
+    if (plItems[idx]) plItems[idx].scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function setPlayingUI(playing) {
+    isPlaying = playing;
+    playBtn.innerHTML  = playing ? "⏸" : "▶";
+    playBtn.classList.toggle("is-playing", playing);
+    if (playing) spinner.classList.add("spinning");
+    else         spinner.classList.remove("spinning");
+  }
+
+  function playTrack(idx) {
+    currentIdx  = idx;
+    audio.src   = tracks[idx].src;
+    audio.load();
+    playerName.style.opacity = "0";
+    setTimeout(() => {
+      playerName.textContent   = tracks[idx].name;
+      playerName.style.opacity = "1";
+    }, 200);
+    setActive(idx);
+    setPlayingUI(true);
+    const p = audio.play();
+    if (p) p.catch(e => console.warn("Playback blocked:", e));
+  }
+
+  audio.addEventListener("ended", () => {
+    if (!loopEnabled) { setPlayingUI(false); return; }
+    const next = shuffleEnabled
+      ? pickRandom(currentIdx)
+      : (currentIdx + 1) % tracks.length;
+    playTrack(next);
+  });
+
+  playBtn.addEventListener("click", () => {
+    if (isPlaying) { audio.pause(); setPlayingUI(false); }
+    else if (currentIdx !== null) {
+      setPlayingUI(true);
+      audio.play().catch(e => console.warn(e));
+    } else {
+      playTrack(shuffleEnabled ? pickRandom(-1) : 0);
+    }
+  });
+
+  prevBtn.addEventListener("click", () => {
+    const prev = shuffleEnabled
+      ? pickRandom(currentIdx)
+      : (currentIdx === null ? tracks.length - 1 : (currentIdx - 1 + tracks.length) % tracks.length);
+    playTrack(prev);
+  });
+
+  nextBtn.addEventListener("click", () => {
+    const next = shuffleEnabled
+      ? pickRandom(currentIdx)
+      : (currentIdx === null ? 0 : (currentIdx + 1) % tracks.length);
+    playTrack(next);
+  });
+
+  plItems.forEach((li, i) => li.addEventListener("click", () => playTrack(i)));
+
+  badgeLoop.addEventListener("click", () => {
+    loopEnabled = !loopEnabled;
+    badgeLoop.classList.toggle("active", loopEnabled);
+  });
+  badgeShuffle.addEventListener("click", () => {
+    shuffleEnabled = !shuffleEnabled;
+    badgeShuffle.classList.toggle("active", shuffleEnabled);
+  });
+
+  toggle.addEventListener("click", () => {
+    const open = drawer.classList.toggle("open");
+    toggle.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open);
+  });
+})();
+</script>
+
+</body>
+</html>

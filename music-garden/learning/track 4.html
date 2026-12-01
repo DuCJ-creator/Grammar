@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning: Perfect Chapter | 學習中：完滿篇章</title>
+  <style>
+:root {
+  --parchment-dark: #0c0a0a;
+  --chapter-brown: #1a1612;
+  --ink-blue: #2c3e50;
+  --page-gold: #8b7355;
+  --gold-leaf: #d4af37;
+  --text-main: #f5f1e8;
+  --text-sub: #d4c4b4;
+  --text-dark: #1a1612;
+  --topbar-h: 72px;
+  --sidebar-w: 160px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+@keyframes page-turn {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  font-family: "Georgia", "Times New Roman", serif, "Microsoft JhengHei", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(900px circle at 10% -20%, rgba(139,115,85,.15) 0%, transparent 55%),
+    radial-gradient(700px circle at 85% 0%,  rgba(212,175,55,.1) 0%, transparent 60%),
+    linear-gradient(160deg, #0c0a0a 0%, #1a1612 40%, #2c3e50 75%, #0c0a0a 100%);
+  background-size: 200% 200%;
+  animation: page-turn 180s linear infinite;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── TOP BAR ──────────────────────────────── */
+#topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--topbar-h);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+  background: linear-gradient(180deg, rgba(26,22,18,.97) 0%, rgba(44,62,80,.88) 100%);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border-bottom: 1px solid rgba(139,115,85,.4);
+  box-shadow: 0 4px 25px rgba(0,0,0,.5);
+}
+
+#topbar-title { flex: 0 0 auto; white-space: nowrap; }
+#topbar-title h1 {
+  font-size: 1.05em; font-weight: 900; color: #f5f1e8;
+  letter-spacing: .3px; font-family: "Georgia", serif;
+  text-shadow: 0 0 10px rgba(139,115,85,.5); line-height: 1.2;
+}
+#topbar-title h2 {
+  font-size: 0.72em; font-weight: 500; color: var(--text-sub);
+  margin-top: 1px; font-style: italic;
+}
+
+#topbar-audio {
+  flex: 1 1 auto; display: flex; align-items: center; gap: 8px; min-width: 0;
+}
+
+#music-player {
+  flex: 1 1 auto; min-width: 120px; max-width: 460px; height: 36px;
+  border-radius: 999px;
+  background: rgba(245,241,232,.95);
+  box-shadow: 0 4px 14px rgba(0,0,0,.4), 0 0 12px rgba(212,175,55,.2);
+}
+
+/* ─── BODY LAYOUT ──────────────────────────── */
+#layout {
+  position: fixed;
+  top: var(--topbar-h); left: 0; right: 0; bottom: 0;
+  display: flex;
+}
+
+/* ─── SIDEBAR ──────────────────────────────── */
+#sidebar {
+  flex: 0 0 var(--sidebar-w); width: var(--sidebar-w);
+  height: 100%; overflow-y: auto;
+  background: linear-gradient(180deg, rgba(12,10,10,.97) 0%, rgba(26,22,18,.93) 100%);
+  border-right: 1px solid rgba(139,115,85,.2);
+  padding: 16px 8px; display: flex; flex-direction: column; gap: 4px;
+}
+
+#sidebar a {
+  display: block; text-decoration: none;
+  color: var(--text-sub); font-size: 0.82em; font-weight: 600;
+  padding: 9px 12px; border-radius: 6px;
+  border: 1px solid transparent; transition: all .2s;
+  line-height: 1.3; text-align: center;
+  font-family: "Georgia", serif;
+}
+#sidebar a:hover { background: rgba(139,115,85,.12); color: #f5f1e8; border-color: rgba(139,115,85,.25); }
+#sidebar a.active {
+  background: rgba(212,175,55,.15); color: var(--gold-leaf);
+  border-color: rgba(212,175,55,.3); box-shadow: 0 0 12px rgba(212,175,55,.1);
+}
+#sidebar a .nav-icon { display: block; font-size: 1.3em; margin-bottom: 2px; }
+
+/* ─── MAIN CONTENT ─────────────────────────── */
+#main {
+  flex: 1 1 auto; height: 100%; overflow-y: auto;
+  padding: 20px 24px 40px 24px; -webkit-overflow-scrolling: touch;
+}
+
+#content-container {
+  max-width: 820px; margin: 0 auto;
+  background: rgba(245,241,232,.97);
+  color: var(--text-dark); padding: 24px; border-radius: 12px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.25), 0 0 0 1px rgba(139,115,85,.2);
+  border: 1px solid rgba(139,115,85,.4);
+  background-image:
+    linear-gradient(rgba(139,115,85,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,115,85,.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.content-section { display: none; }
+
+.section-header {
+  margin-top: 0; padding-bottom: 8px;
+  border-bottom: 3px solid var(--ink-blue);
+  color: #1a1612; font-size: 1.5em; font-weight: 800; margin-bottom: 20px;
+  font-family: "Georgia", serif; position: relative; padding-left: 20px;
+}
+.section-header::before {
+  content: "§"; position: absolute; left: 0;
+  color: var(--gold-leaf); font-size: 1em;
+}
+
+/* ─── LYRICS TABLE ─────────────────────────── */
+.lyric-section {
+  padding: 12px 12px 12px 16px; margin-bottom: 20px;
+  border: 1.5px solid rgba(139,115,85,.3); border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.07), inset 0 0 8px rgba(139,115,85,.04);
+  background: #fffdf9; overflow-x: auto; position: relative;
+}
+.lyric-section::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0;
+  width: 4px; background: linear-gradient(to bottom, var(--gold-leaf), var(--page-gold));
+  border-radius: 2px;
+}
+.lyrics-table {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  table-layout: fixed; font-size: .95em; line-height: 1.6; min-width: 480px;
+}
+.lyrics-table colgroup col { width: 50%; }
+.lyrics-table th {
+  text-align: left; padding: 9px 12px;
+  background: linear-gradient(135deg,#f0ebe0,#e8e2d4);
+  color: #1a1612; border-bottom: 2px solid rgba(139,115,85,.3);
+  font-weight: 900; font-size: .95em; font-family: "Georgia", serif;
+}
+.lyrics-table td {
+  vertical-align: top; padding: 7px 12px;
+  border-bottom: 1px dashed rgba(139,115,85,.2); word-wrap: break-word; font-size: .92em;
+}
+.lyrics-table tr.section-row td {
+  background: rgba(139,115,85,.09); font-weight: 900; color: #1a1612;
+  border-bottom: 1px solid rgba(139,115,85,.25);
+  padding-top: 10px; padding-bottom: 5px; font-style: italic;
+}
+.lyrics-table tr:last-child td { border-bottom: none; }
+
+/* ─── WORD GRID ────────────────────────────── */
+.word-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr));
+  gap: 14px; perspective: 800px;
+}
+.flip-card { height: 130px; position: relative; }
+.flip-card-inner {
+  position: relative; width: 100%; height: 100%;
+  transition: transform .5s; transform-style: preserve-3d;
+  box-shadow: 0 4px 12px rgba(0,0,0,.1), 0 0 0 1px rgba(139,115,85,.15);
+  border-radius: 8px; will-change: transform;
+}
+.flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+.flip-card-front, .flip-card-back {
+  position: absolute; width: 100%; height: 100%;
+  backface-visibility: hidden; border-radius: 8px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  padding: 10px; box-sizing: border-box; border: 1px solid rgba(139,115,85,.18);
+}
+.flip-card-front {
+  background: #fffdf9;
+  background-image: linear-gradient(rgba(139,115,85,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,115,85,.03) 1px, transparent 1px);
+  background-size: 15px 15px;
+}
+.flip-card-back {
+  background: linear-gradient(135deg, var(--ink-blue), var(--chapter-brown));
+  color: #f5f1e8; transform: rotateY(180deg); font-size: .82em; text-align: center;
+}
+.eng-word-front { font-size: 1.7em; font-weight: 900; color: var(--ink-blue); margin-top: 2px; }
+.word-category { font-size: .72em; color: #888; font-weight: 600; }
+.chinese-word-front { font-size: .82em; color: #555; margin-top: 2px; }
+.pos-back { font-weight: 700; margin-bottom: 4px; }
+.chinese-word-back { font-size: .85em; line-height: 1.4; }
+
+/* ─── GRAMMAR ──────────────────────────────── */
+.grammar-card {
+  background: #fffdf9; padding: 14px; border-radius: 8px; margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.08); border: 1px solid rgba(139,115,85,.18); border-left: 5px solid;
+  transition: transform .25s; will-change: transform;
+  background-image: linear-gradient(rgba(139,115,85,.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,115,85,.02) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.grammar-card:hover { transform: translateY(-2px); }
+.grammar-card h3 {
+  margin-top: 0; padding-bottom: 4px;
+  border-bottom: 1px dashed rgba(139,115,85,.3);
+  font-size: 1.2em; font-family: "Georgia", serif;
+}
+.grammar-card.present-perfect-type  { border-left-color: #8b7355; }
+.grammar-card.past-perfect-type     { border-left-color: #5d4037; }
+.grammar-card.future-perfect-type   { border-left-color: #d4af37; }
+.grammar-card.perfect-continuous-type { border-left-color: #2c3e50; }
+.grammar-card.mixed-perfect-type    { border-left-color: #8b4513; }
+
+/* ─── RHETORIC ─────────────────────────────── */
+.rhetoric-device {
+  background: #fffdf9; padding: 14px; margin-bottom: 16px; border-radius: 8px;
+  border: 1px solid rgba(139,115,85,.18); border-left: 5px solid var(--gold-leaf);
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+  transition: box-shadow .3s, transform .3s; will-change: transform;
+  background-image: linear-gradient(rgba(139,115,85,.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,115,85,.02) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.rhetoric-device:hover { box-shadow: 0 6px 16px rgba(0,0,0,.13); transform: translateY(-2px); }
+
+/* ─── CHALLENGE ────────────────────────────── */
+#challenge-section-content textarea {
+  width: 98%; min-height: 44px; padding: 6px; margin-bottom: 10px; font-size: .93em;
+  border: 1px solid rgba(139,115,85,.3); border-radius: 4px;
+  background: rgba(255,253,249,.9); font-family: "Georgia", serif;
+}
+.fill-in-the-blank { line-height: 2.6; }
+.fill-in-the-blank input[type="text"] {
+  width: 110px; padding: 2px 6px;
+  border: 1px solid rgba(139,115,85,.4); border-radius: 4px;
+  background: rgba(255,253,249,.9); font-family: "Georgia", serif; font-size: .93em;
+}
+
+/* ─── MOBILE ───────────────────────────────── */
+#mobile-nav { display: none; }
+
+@media (max-width: 640px) {
+  :root { --sidebar-w: 0px; --topbar-h: 100px; }
+  #topbar { flex-wrap: wrap; height: auto; padding: 8px 12px; gap: 8px; }
+  #topbar-title h1 { font-size: .9em; }
+  #topbar-title h2 { display: none; }
+  #topbar-audio { flex-wrap: wrap; gap: 6px; }
+  #music-player { max-width: 100%; }
+  #sidebar { display: none; }
+  #mobile-nav {
+    display: flex !important; position: fixed;
+    top: var(--topbar-h); left: 0; right: 0; z-index: 190;
+    overflow-x: auto; white-space: nowrap;
+    background: rgba(12,10,10,.97);
+    border-bottom: 1px solid rgba(139,115,85,.2);
+    padding: 6px 8px; gap: 4px; -webkit-overflow-scrolling: touch;
+  }
+  #mobile-nav a {
+    display: inline-block; text-decoration: none;
+    color: var(--text-sub); font-size: .78em; font-weight: 700;
+    padding: 5px 10px; border-radius: 6px;
+    border: 1px solid rgba(139,115,85,.2); white-space: nowrap;
+    font-family: "Georgia", serif;
+  }
+  #mobile-nav a.active { background: rgba(212,175,55,.8); color: var(--parchment-dark); border-color: var(--gold-leaf); }
+  #layout { top: calc(var(--topbar-h) + 38px); }
+  #main { padding: 12px; }
+  #content-container { padding: 14px; }
+  .section-header::before { display: none; }
+  .section-header { padding-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header id="topbar">
+  <div id="topbar-title">
+    <h1>Perfect Chapter | 完滿篇章</h1>
+    <h2>Shirley &amp; AI</h2>
+  </div>
+  <div id="topbar-audio">
+    <audio controls id="music-player" preload="metadata">
+      <source src="../assets/audio/perfect%20chapter.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<nav id="mobile-nav">
+  <a href="index.html">🏡 Home</a>
+  <a href="#lyrics-section" data-target="lyrics-section"    class="active" onclick="showSection('lyrics-section');return false;">📜 Lyrics</a>
+  <a href="#words-section" data-target="words-section"                    onclick="showSection('words-section');return false;">🔠 Vocab</a>
+  <a href="#grammar-section" data-target="grammar-section"                  onclick="showSection('grammar-section');return false;">📐 Grammar</a>
+  <a href="#rhetoric-section" data-target="rhetoric-section"                 onclick="showSection('rhetoric-section');return false;">💡 Rhetoric</a>
+  <a href="#challenge-section" data-target="challenge-section"                onclick="showSection('challenge-section');return false;">🎯 Challenge</a>
+</nav>
+
+<!-- MAIN LAYOUT -->
+<div id="layout">
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar">
+    <a href="index.html">
+      <span class="nav-icon">🏡</span>Home | 主頁
+    </a>
+    <a href="#lyrics-section" data-target="lyrics-section" class="active" onclick="showSection('lyrics-section');return false;">
+      <span class="nav-icon">📜</span>Lyrics<br>雙語歌詞
+    </a>
+    <a href="#words-section" data-target="words-section" onclick="showSection('words-section');return false;">
+      <span class="nav-icon">🔠</span>Vocabulary<br>重點單字
+    </a>
+    <a href="#grammar-section" data-target="grammar-section" onclick="showSection('grammar-section');return false;">
+      <span class="nav-icon">📐</span>Grammar<br>完成時態
+    </a>
+    <a href="#rhetoric-section" data-target="rhetoric-section" onclick="showSection('rhetoric-section');return false;">
+      <span class="nav-icon">💡</span>Rhetoric<br>修辭手法
+    </a>
+    <a href="#challenge-section" data-target="challenge-section" onclick="showSection('challenge-section');return false;">
+      <span class="nav-icon">🎯</span>Challenge<br>練習挑戰
+    </a>
+  </nav>
+
+  <!-- SCROLLABLE CONTENT -->
+  <main id="main">
+    <div id="content-container">
+
+      <!-- LYRICS -->
+      <div id="lyrics-section" class="content-section" style="display:block;">
+        <h2 class="section-header">📜 Dual Language Lyrics | 雙語歌詞對照</h2>
+        <div class="lyric-section">
+          <table class="lyrics-table">
+            <colgroup><col><col></colgroup>
+            <thead><tr><th>English Version</th><th>中文版本</th></tr></thead>
+            <tbody>
+              <tr class="section-row"><td>Intro</td><td>前奏</td></tr>
+              <tr><td>Pages turn...</td><td>書頁輕翻…</td></tr>
+              <tr><td>Moments burn...</td><td>霎那生光…</td></tr>
+              <tr><td>The story writes itself...</td><td>故事自成章…</td></tr>
+              <tr class="section-row"><td>Verse 1 - Present Perfect</td><td>主歌 1 · 現在完成</td></tr>
+              <tr><td>I have walked these winding roads beneath the moon.</td><td>月下行路 已越千岡</td></tr>
+              <tr><td>I have learned to sing a hopeful, different tune.</td><td>心曲轉調 已譜新腔</td></tr>
+              <tr><td>You have shown me how to face what makes me weak.</td><td>你教我直視 怯懦模樣</td></tr>
+              <tr><td>We have found the words our silence failed to speak.</td><td>沉默深處 已生詩行</td></tr>
+              <tr><td>Time has painted wisdom on my weary cheek.</td><td>時光落筆 風霜成妝</td></tr>
+              <tr class="section-row"><td>Pre-Chorus</td><td>預副歌</td></tr>
+              <tr><td>Every choice has built the person I'm today.</td><td>歲月築我 今日模樣</td></tr>
+              <tr><td>Every loss has gently worn the sharp away.</td><td>得失磨我 棱角生光</td></tr>
+              <tr class="section-row"><td>Chorus</td><td>副歌</td></tr>
+              <tr><td>I HAVE LOVED WITH ALL MY HEART!</td><td>此心傾盡 愛如深海！</td></tr>
+              <tr><td>I HAD FALLEN LONG BEFORE I LEARNED TO FLY!</td><td>未學飛翔 早墜塵埃！</td></tr>
+              <tr><td>I WILL HAVE BUILT A HOME BENEATH THE STARS!</td><td>屆時星穹 已築夢台！</td></tr>
+              <tr><td>BY THE TIME I SAY GOODBYE!</td><td>告別之際 萬象盡開！</td></tr>
+              <tr><td>I HAVE BEEN CHANGING!</td><td>一路蛻變！</td></tr>
+              <tr><td>I HAD BEEN BREAKING!</td><td>一路打破！</td></tr>
+              <tr><td>I WILL HAVE BEEN BECOMING!</td><td>終成圓滿！</td></tr>
+              <tr><td>WHEN MY FINAL SUNRISE BREAKS THE SKY!</td><td>當最後晨光 刺破雲靄！</td></tr>
+              <tr class="section-row"><td>Verse 2 - Past Perfect</td><td>主歌 2 · 過去完成</td></tr>
+              <tr><td>By the time you found me, I had closed the door.</td><td>你尋我時 心扉早閉</td></tr>
+              <tr><td>I had sworn I couldn't trust or hope anymore.</td><td>早誓封心 不再期冀</td></tr>
+              <tr><td>You had carried scars you never let me see.</td><td>你藏舊傷 未曾示跡</td></tr>
+              <tr><td>We had built our separate walls so carefully.</td><td>各築心垣 各守孤寂</td></tr>
+              <tr><td>Life had kept its beauty as a mystery.</td><td>人間至美 早藏玄機</td></tr>
+              <tr class="section-row"><td>Pre-Chorus</td><td>預副歌</td></tr>
+              <tr><td>Then a single glance began to change the plot.</td><td>一瞥之間 命運轉軸</td></tr>
+              <tr><td>Pages started turning in the tale we'd almost forgot.</td><td>遺忘篇章 重新翻讀</td></tr>
+              <tr class="section-row"><td>Chorus</td><td>副歌</td></tr>
+              <tr><td>I HAVE LOVED WITH ALL MY HEART!</td><td>此心傾盡 愛如深海！</td></tr>
+              <tr><td>I HAD FALLEN LONG BEFORE I LEARNED TO FLY!</td><td>未學飛翔 早墜塵埃！</td></tr>
+              <tr><td>I WILL HAVE BUILT A HOME BENEATH THE STARS!</td><td>屆時星穹 已築夢台！</td></tr>
+              <tr><td>BY THE TIME I SAY GOODBYE!</td><td>告別之際 萬象盡開！</td></tr>
+              <tr><td>I HAVE BEEN CHANGING!</td><td>一路蛻變！</td></tr>
+              <tr><td>I HAD BEEN BREAKING!</td><td>一路打破！</td></tr>
+              <tr><td>I WILL HAVE BEEN BECOMING!</td><td>終成圓滿！</td></tr>
+              <tr><td>WHEN MY FINAL SUNRISE BREAKS THE SKY!</td><td>當最後晨光 刺破雲靄！</td></tr>
+              <tr class="section-row"><td>Bridge 1 - Present Perfect Continuous</td><td>橋段 1 · 現在完成進行</td></tr>
+              <tr><td>I have been collecting pieces of the light.</td><td>一路拾光 縫補夜長</td></tr>
+              <tr><td>I have been repairing what was broken in the night.</td><td>長伴修繕 碎夢重光</td></tr>
+              <tr><td>You have been reminding me to set my spirit right.</td><td>你常喚我 歸返心鄉</td></tr>
+              <tr><td>We have been unraveling what was tangled, tight.</td><td>共解千結 纏縛漸敞</td></tr>
+              <tr><td>Hope has been returning to my clearer sight.</td><td>希望歸來 映入眼眶</td></tr>
+              <tr class="section-row"><td>Bridge 2 - Future Perfect &amp; Perfect Continuous</td><td>橋段 2 · 未來完成</td></tr>
+              <tr><td>When tomorrow comes, I will have turned the final page.</td><td>明日到時 終章已闔</td></tr>
+              <tr><td>I will have been becoming more with every single age.</td><td>歲歲蛻變 終成模樣</td></tr>
+              <tr><td>And I'll look back and see I had been writing my own stage.</td><td>回望來路 早書舞臺</td></tr>
+              <tr><td>Right from the prologue to the closing of the sage.</td><td>從序至終 自成典章</td></tr>
+              <tr class="section-row"><td>Final Chorus - Elevated</td><td>終章副歌 · 升調</td></tr>
+              <tr><td>I HAVE LOVED WITH ALL MY HEART!</td><td>此心傾盡 愛如深海！</td></tr>
+              <tr><td>I HAD FALLEN LONG BEFORE I LEARNED TO FLY!</td><td>未學飛翔 早墜塵埃！</td></tr>
+              <tr><td>I WILL HAVE BUILT A HOME BENEATH THE STARS!</td><td>屆時星穹 已築夢台！</td></tr>
+              <tr><td>BY THE TIME I SAY GOODBYE!</td><td>告別之際 萬象盡開！</td></tr>
+              <tr><td>I HAVE BEEN CHANGING!</td><td>一路蛻變！</td></tr>
+              <tr><td>I HAD BEEN BREAKING!</td><td>一路打破！</td></tr>
+              <tr><td>I WILL HAVE BEEN BECOMING!</td><td>終成圓滿！</td></tr>
+              <tr><td>WHEN MY FINAL SUNRISE BREAKS THE SKY!</td><td>當最後晨光 刺破雲靄！</td></tr>
+              <tr><td>OH, THE SUNRISE BREAKS THE SKY!</td><td>噢 晨光刺破雲靄！</td></tr>
+              <tr class="section-row"><td>Outro</td><td>尾聲</td></tr>
+              <tr><td>I have lived...</td><td>此生已活…</td></tr>
+              <tr><td>I had dreamed...</td><td>昔日曾夢…</td></tr>
+              <tr><td>I will have learned...</td><td>終將悟得…</td></tr>
+              <tr><td>My perfect chapter...</td><td>完滿篇章…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- VOCABULARY -->
+      <div id="words-section" class="content-section">
+        <h2 class="section-header">🔠 Key Vocabulary | 重點單字記憶卡 (Hover to Flip!)</h2>
+        <div class="word-grid">
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">篇章元素 | Chapter</div><div class="eng-word-front">winding</div><div class="chinese-word-front">蜿蜒的 (adj.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">adj. Having many bends</div><div class="chinese-word-back">I have walked these winding roads.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">抽象概念 | Abstract</div><div class="eng-word-front">wisdom</div><div class="chinese-word-front">智慧 (n.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">n. Knowledge &amp; judgment</div><div class="chinese-word-back">Time has painted wisdom on my weary cheek.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">情感動作 | Emotion</div><div class="eng-word-front">sworn</div><div class="chinese-word-front">發誓 (v.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">v. Past participle of swear</div><div class="chinese-word-back">I had sworn I couldn't trust anymore.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">狀態描述 | State</div><div class="eng-word-front">weary</div><div class="chinese-word-front">疲倦的 (adj.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">adj. Very tired</div><div class="chinese-word-back">Time has painted wisdom on my weary cheek.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">篇章元素 | Chapter</div><div class="eng-word-front">prologue</div><div class="chinese-word-front">序言 (n.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">n. Introductory section</div><div class="chinese-word-back">Right from the prologue to the closing.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">動作描述 | Action</div><div class="eng-word-front">unraveling</div><div class="chinese-word-front">解開 (v.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">v. Present participle</div><div class="chinese-word-back">We have been unraveling what was tangled.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">情感描述 | Emotion</div><div class="eng-word-front">mystery</div><div class="chinese-word-front">神秘 (n.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">n. Something unknown</div><div class="chinese-word-back">Life had kept its beauty as a mystery.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">狀態描述 | State</div><div class="eng-word-front">tangled</div><div class="chinese-word-front">糾纏的 (adj.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">adj. Twisted together</div><div class="chinese-word-back">What was tangled, tight.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">動作描述 | Action</div><div class="eng-word-front">collecting</div><div class="chinese-word-front">收集 (v.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">v. Present participle</div><div class="chinese-word-back">I have been collecting pieces of the light.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">篇章元素 | Chapter</div><div class="eng-word-front">closing</div><div class="chinese-word-front">結束 (n.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">n. The end or conclusion</div><div class="chinese-word-back">Right from the prologue to the closing.</div></div>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- GRAMMAR -->
+      <div id="grammar-section" class="content-section">
+        <h2 class="section-header">📐 Perfect Tenses | 完成時態：現在、過去、未來</h2>
+        <div class="grammar-card present-perfect-type">
+          <h3><span style="color:#8b7355;">🟫</span> 1. 現在完成式 (Present Perfect)</h3>
+          <p><strong>結構：</strong> S + have/has + V(過去分詞) + …</p>
+          <ul>
+            <li>I <strong>have walked</strong> these winding roads.</li>
+            <li>I <strong>have learned</strong> to sing a hopeful tune.</li>
+            <li>Time <strong>has painted</strong> wisdom on my cheek.</li>
+            <li>Every choice <strong>has built</strong> the person I'm today.</li>
+          </ul>
+        </div>
+        <div class="grammar-card past-perfect-type">
+          <h3><span style="color:#5d4037;">🟤</span> 2. 過去完成式 (Past Perfect)</h3>
+          <p><strong>結構：</strong> S + had + V(過去分詞) + …</p>
+          <ul>
+            <li>I <strong>had fallen</strong> long before I learned to fly.</li>
+            <li>I <strong>had sworn</strong> I couldn't trust anymore.</li>
+            <li>You <strong>had carried</strong> scars you never let me see.</li>
+            <li>We <strong>had built</strong> our separate walls.</li>
+          </ul>
+        </div>
+        <div class="grammar-card future-perfect-type">
+          <h3><span style="color:#d4af37;">🟡</span> 3. 未來完成式 (Future Perfect)</h3>
+          <p><strong>結構：</strong> S + will have + V(過去分詞) + …</p>
+          <ul>
+            <li>I <strong>will have built</strong> a home beneath the stars.</li>
+            <li>I <strong>will have turned</strong> the final page.</li>
+            <li>I <strong>will have learned</strong>...</li>
+            <li>BY THE TIME I SAY GOODBYE!</li>
+          </ul>
+        </div>
+        <div class="grammar-card perfect-continuous-type">
+          <h3><span style="color:#2c3e50;">🔵</span> 4. 完成進行式 (Perfect Continuous)</h3>
+          <p><strong>結構：</strong> S + have/has been + V-ing + …</p>
+          <ul>
+            <li>I <strong>have been changing</strong>!</li>
+            <li>I <strong>had been breaking</strong>!</li>
+            <li>I <strong>will have been becoming</strong>!</li>
+            <li>I <strong>have been collecting</strong> pieces of the light.</li>
+          </ul>
+        </div>
+        <div class="grammar-card mixed-perfect-type">
+          <h3><span style="color:#8b4513;">🟤</span> 5. 完成時態對比與應用</h3>
+          <p><strong>概念：</strong>透過歌詞理解時間關係</p>
+          <ul>
+            <li><strong>現在完成</strong>：have walked / have learned / has painted</li>
+            <li><strong>過去完成</strong>：had fallen / had sworn / had carried</li>
+            <li><strong>未來完成</strong>：will have built / will have turned</li>
+            <li><strong>時間標記</strong>：by the time / long before / when</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- RHETORIC -->
+      <div id="rhetoric-section" class="content-section">
+        <h2 class="section-header">💡 Rhetorical Devices | 修辭手法分析</h2>
+        <div class="rhetoric-device">
+          <h3>1. Metaphor | 隱喻</h3>
+          <p>隱含地將一事物比作另一事物，不使用 like 或 as。</p>
+          <ul>
+            <li>Life is <strong>a mystery</strong>. (人間至美 早藏玄機)</li>
+            <li>Every loss has gently <strong>worn the sharp away</strong>. (得失磨我 棱角生光)</li>
+            <li>Time has <strong>painted wisdom</strong> on my weary cheek. (時光落筆)</li>
+            <li>We had built our <strong>separate walls</strong>. (各築心垣 各守孤寂)</li>
+          </ul>
+        </div>
+        <div class="rhetoric-device">
+          <h3>2. Personification | 擬人化</h3>
+          <p>賦予非人事物以人類的動作、情感或特質。</p>
+          <ul>
+            <li>Time <strong>has painted</strong> wisdom on my cheek.</li>
+            <li>Every loss has <strong>gently worn</strong> the sharp away.</li>
+            <li>Pages <strong>started turning</strong> in the tale.</li>
+            <li>Life had <strong>kept its beauty</strong> as a mystery.</li>
+          </ul>
+        </div>
+        <div class="rhetoric-device">
+          <h3>3. Parallelism | 平行結構</h3>
+          <p>使用相同或相似的語法結構，增強節奏與對比。</p>
+          <ul>
+            <li>I <strong>have lived</strong>... I <strong>had dreamed</strong>... I <strong>will have learned</strong>...</li>
+            <li>I <strong>have been changing</strong>! I <strong>had been breaking</strong>! I <strong>will have been becoming</strong>!</li>
+            <li>Every <strong>choice has built</strong>... Every <strong>loss has gently worn</strong>...</li>
+            <li>Right from the <strong>prologue</strong> to the <strong>closing</strong>.</li>
+          </ul>
+        </div>
+        <div class="rhetoric-device">
+          <h3>4. Repetition | 重複</h3>
+          <p>重複關鍵詞或句子，以加強語氣與節奏感。</p>
+          <ul>
+            <li><strong>I HAVE LOVED WITH ALL MY HEART!</strong> — 副歌重複主題</li>
+            <li><strong>Every</strong> choice... <strong>Every</strong> loss... — 強調性重複</li>
+            <li>Pages turn... Moments burn... — 開頭平行重複</li>
+            <li>BY THE TIME I SAY GOODBYE! — 結構性重複</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CHALLENGE -->
+      <div id="challenge-section" class="content-section">
+        <h2 class="section-header">🎯 Writing Challenge | 練習挑戰</h2>
+        <div class="grammar-card present-perfect-type" id="challenge-section-content">
+          <h3>✍️ Perfect Tense Practice | 完成時態練習：用不同完成時態描寫生命篇章</h3>
+          <p>現在完成式 (描述已完成的經驗)：</p><textarea style="resize: none" placeholder="Example: I have visited three countries."></textarea>
+          <p>過去完成式 (描述在過去某時之前已完成的動作)：</p><textarea style="resize: none" placeholder="Example: By the time I graduated, I had already found a job."></textarea>
+          <p>未來完成式 (描述在未來某時之前將完成的動作)：</p><textarea style="resize: none" placeholder="Example: By next year, I will have finished my degree."></textarea>
+          <p>現在完成進行式 (描述從過去持續到現在的動作)：</p><textarea style="resize: none" placeholder="Example: I have been studying English for five years."></textarea>
+          <p>使用隱喻修辭 (將生命比作書本或篇章)：</p><textarea style="resize: none" placeholder="Example: My life is an unfinished book with many blank pages."></textarea>
+          <h3 style="margin-top:16px;">🎵 Lyric Gap Fill | 歌詞填空</h3>
+          <div class="fill-in-the-blank">
+            "I <input type="text" placeholder="have walked"> these winding roads beneath the moon.<br>
+            I <input type="text" placeholder="have learned"> to sing a hopeful, different tune.<br>
+            You <input type="text" placeholder="have shown"> me how to face what makes me weak.<br>
+            We <input type="text" placeholder="have found"> the words our silence failed to speak.<br>
+            Time <input type="text" placeholder="has painted"> wisdom on my weary cheek."
+          </div>
+          <h3 style="margin-top:16px;">📖 Tense Transformation | 時態轉換練習</h3>
+          <p>原句：I study English. (改為現在完成式)</p><textarea style="resize: none" placeholder="I have studied English."></textarea>
+          <p>原句：She wrote a book. (改為過去完成式)</p><textarea style="resize: none" placeholder="She had written a book before she became famous."></textarea>
+          <p>原句：They will build a house. (改為未來完成式)</p><textarea style="resize: none" placeholder="By next year, they will have built a house."></textarea>
+        </div>
+      </div>
+
+    </div><!-- /content-container -->
+  </main>
+</div><!-- /layout -->
+
+<script>
+function showSection(sectionId) {
+  document.querySelectorAll('.content-section').forEach(s => s.style.display = 'none');
+  const target = document.getElementById(sectionId);
+  if (target) target.style.display = 'block';
+  document.querySelectorAll('#sidebar a, #mobile-nav a').forEach(a => a.classList.remove('active'));
+  document.querySelectorAll(`[data-target="${sectionId}"]`).forEach(a => a.classList.add('active'));
+  document.getElementById('main').scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

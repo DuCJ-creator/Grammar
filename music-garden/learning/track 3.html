@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning: Right Now | 學習中：此刻即景</title>
+  <style>
+:root {
+  --midnight-city: #0d0b1a;
+  --urban-purple: #1a1730;
+  --neon-blue: #2a3b8f;
+  --streetlight-glow: #ffd166;
+  --neon-pink: #ff5e9c;
+  --city-light: #8a9bff;
+  --text-main: #f0f4ff;
+  --text-sub: #d8e1ff;
+  --text-dark: #0f0e1a;
+  --topbar-h: 72px;
+  --sidebar-w: 160px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+@keyframes city-pulse {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(900px circle at 10% -20%, rgba(138,155,255,.18) 0%, transparent 55%),
+    radial-gradient(700px circle at 85% 0%,  rgba(255,94,156,.12) 0%, transparent 60%),
+    linear-gradient(160deg, #0d0b1a 0%, #1a1730 40%, #2a3b8f 75%, #0d0b1a 100%);
+  background-size: 200% 200%;
+  animation: city-pulse 60s linear infinite;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── TOP BAR ──────────────────────────────── */
+#topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--topbar-h);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+  background: linear-gradient(180deg, rgba(26,23,48,.97) 0%, rgba(42,59,143,.88) 100%);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border-bottom: 1px solid rgba(138,155,255,.3);
+  box-shadow: 0 4px 25px rgba(42,59,143,.4);
+}
+
+#topbar-title { flex: 0 0 auto; white-space: nowrap; }
+#topbar-title h1 {
+  font-size: 1.05em; font-weight: 900; color: #fff;
+  letter-spacing: .3px;
+  text-shadow: 0 0 10px rgba(138,155,255,.5);
+  line-height: 1.2;
+}
+#topbar-title h2 {
+  font-size: 0.72em; font-weight: 500; color: var(--city-light); margin-top: 1px;
+}
+
+#topbar-audio {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+#music-player {
+  flex: 1 1 auto;
+  min-width: 120px;
+  max-width: 460px;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.95);
+  box-shadow: 0 4px 14px rgba(0,0,0,.4), 0 0 12px rgba(255,209,102,.2);
+}
+
+/* ─── BODY LAYOUT ──────────────────────────── */
+#layout {
+  position: fixed;
+  top: var(--topbar-h);
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+}
+
+/* ─── SIDEBAR ──────────────────────────────── */
+#sidebar {
+  flex: 0 0 var(--sidebar-w);
+  width: var(--sidebar-w);
+  height: 100%;
+  overflow-y: auto;
+  background: linear-gradient(180deg, rgba(13,11,26,.97) 0%, rgba(26,23,48,.93) 100%);
+  border-right: 1px solid rgba(138,155,255,.15);
+  padding: 16px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#sidebar a {
+  display: block;
+  text-decoration: none;
+  color: var(--text-sub);
+  font-size: 0.82em;
+  font-weight: 600;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition: all .2s;
+  line-height: 1.3;
+  text-align: center;
+}
+#sidebar a:hover { background: rgba(138,155,255,.1); color: #fff; border-color: rgba(138,155,255,.2); }
+#sidebar a.active {
+  background: rgba(255,209,102,.15);
+  color: var(--streetlight-glow);
+  border-color: rgba(255,209,102,.3);
+  box-shadow: 0 0 12px rgba(255,209,102,.1);
+}
+#sidebar a .nav-icon { display: block; font-size: 1.3em; margin-bottom: 2px; }
+
+/* ─── MAIN CONTENT ─────────────────────────── */
+#main {
+  flex: 1 1 auto;
+  height: 100%;
+  overflow-y: auto;
+  padding: 20px 24px 40px 24px;
+  -webkit-overflow-scrolling: touch;
+}
+
+#content-container {
+  max-width: 820px;
+  margin: 0 auto;
+  background: rgba(255,255,255,.97);
+  color: var(--text-dark);
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.25);
+  border: 1px solid rgba(138,155,255,.2);
+}
+
+.content-section { display: none; }
+
+.section-header {
+  margin-top: 0;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--neon-blue);
+  color: #1a1730;
+  font-size: 1.5em;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+/* ─── LYRICS TABLE ─────────────────────────── */
+.lyric-section {
+  padding: 12px; margin-bottom: 20px;
+  border: 1.5px solid rgba(138,155,255,.2);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.07);
+  background: #fff; overflow-x: auto;
+}
+.lyrics-table {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  table-layout: fixed; font-size: .95em; line-height: 1.6; min-width: 480px;
+}
+.lyrics-table colgroup col { width: 50%; }
+.lyrics-table th {
+  text-align: left; padding: 9px 12px;
+  background: linear-gradient(135deg,#f0f4ff,#e6ebff);
+  color: #1a1730; border-bottom: 2px solid rgba(138,155,255,.2);
+  font-weight: 900; font-size: .95em;
+}
+.lyrics-table td {
+  vertical-align: top; padding: 7px 12px;
+  border-bottom: 1px dashed rgba(138,155,255,.15); word-wrap: break-word; font-size: .92em;
+}
+.lyrics-table tr.section-row td {
+  background: rgba(138,155,255,.08); font-weight: 900; color: #1a1730;
+  border-bottom: 1px solid rgba(138,155,255,.2); padding-top: 10px; padding-bottom: 5px;
+}
+.lyrics-table tr:last-child td { border-bottom: none; }
+
+/* ─── WORD GRID ────────────────────────────── */
+.word-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px,1fr));
+  gap: 14px; perspective: 800px;
+}
+.flip-card { height: 130px; position: relative; }
+.flip-card-inner {
+  position: relative; width: 100%; height: 100%;
+  transition: transform .5s; transform-style: preserve-3d;
+  box-shadow: 0 4px 12px rgba(0,0,0,.1); border-radius: 10px; will-change: transform;
+}
+.flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+.flip-card-front, .flip-card-back {
+  position: absolute; width: 100%; height: 100%;
+  backface-visibility: hidden; border-radius: 10px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  padding: 10px; box-sizing: border-box; border: 1px solid rgba(0,0,0,.08);
+}
+.flip-card-front { background: #fff; }
+.flip-card-back {
+  background: linear-gradient(135deg, var(--neon-blue), var(--urban-purple));
+  color: white; transform: rotateY(180deg); font-size: .82em; text-align: center;
+}
+.eng-word-front { font-size: 1.7em; font-weight: 900; color: var(--neon-blue); margin-top: 2px; }
+.word-category { font-size: .72em; color: #888; font-weight: 600; }
+.chinese-word-front { font-size: .82em; color: #555; margin-top: 2px; }
+.pos-back { font-weight: 700; margin-bottom: 4px; }
+.chinese-word-back { font-size: .85em; line-height: 1.4; }
+
+/* ─── GRAMMAR ──────────────────────────────── */
+.grammar-card {
+  background: #fff; padding: 14px; border-radius: 10px; margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.09); border: 1px solid rgba(0,0,0,.07); border-left: 5px solid;
+  transition: transform .25s; will-change: transform;
+}
+.grammar-card:hover { transform: translateY(-2px); }
+.grammar-card h3 { margin-top: 0; padding-bottom: 4px; border-bottom: 1px dashed rgba(0,0,0,.15); font-size: 1.2em; }
+.grammar-card.present-type    { border-left-color: #4d8fe6; }
+.grammar-card.past-type       { border-left-color: #56b87a; }
+.grammar-card.future-type     { border-left-color: #e3c25c; }
+.grammar-card.progressive-type{ border-left-color: #9a63d0; }
+.grammar-card.mixed-type      { border-left-color: #ff5e9c; }
+
+/* ─── RHETORIC ─────────────────────────────── */
+.rhetoric-device {
+  background: #fff; padding: 14px; margin-bottom: 16px; border-radius: 10px;
+  border: 1px solid rgba(0,0,0,.07); border-left: 5px solid var(--streetlight-glow);
+  box-shadow: 0 4px 12px rgba(0,0,0,.09);
+  transition: box-shadow .3s, transform .3s; will-change: transform;
+}
+.rhetoric-device:hover { box-shadow: 0 6px 16px rgba(0,0,0,.13); transform: translateY(-2px); }
+
+/* ─── CHALLENGE ────────────────────────────── */
+#challenge-section-content textarea {
+  width: 98%; min-height: 44px; padding: 6px; margin-bottom: 10px; font-size: .93em;
+}
+.fill-in-the-blank { line-height: 2.4; }
+.fill-in-the-blank input[type="text"] {
+  width: 110px; border-bottom: 2px solid var(--neon-blue);
+  border-top: none; border-left: none; border-right: none; outline: none; font-size: .95em;
+}
+
+/* ─── MOBILE ───────────────────────────────── */
+#mobile-nav { display: none; }
+
+@media (max-width: 640px) {
+  :root { --sidebar-w: 0px; --topbar-h: 100px; }
+  #topbar { flex-wrap: wrap; height: auto; padding: 8px 12px; gap: 8px; }
+  #topbar-title h1 { font-size: .9em; }
+  #topbar-title h2 { display: none; }
+  #topbar-audio { flex-wrap: wrap; gap: 6px; }
+  #music-player { max-width: 100%; }
+  #sidebar { display: none; }
+  #mobile-nav {
+    display: flex !important;
+    position: fixed;
+    top: var(--topbar-h); left: 0; right: 0;
+    z-index: 190;
+    overflow-x: auto; white-space: nowrap;
+    background: rgba(13,11,26,.97);
+    border-bottom: 1px solid rgba(138,155,255,.15);
+    padding: 6px 8px; gap: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  #mobile-nav a {
+    display: inline-block; text-decoration: none;
+    color: var(--text-sub); font-size: .78em; font-weight: 700;
+    padding: 5px 10px; border-radius: 999px;
+    border: 1px solid rgba(138,155,255,.2); white-space: nowrap;
+  }
+  #mobile-nav a.active { background: var(--streetlight-glow); color: var(--midnight-city); border-color: var(--streetlight-glow); }
+  #layout { top: calc(var(--topbar-h) + 38px); }
+  #main { padding: 12px; }
+  #content-container { padding: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header id="topbar">
+  <div id="topbar-title">
+    <h1>Right Now | 此刻即景</h1>
+    <h2>Shirley &amp; AI</h2>
+  </div>
+  <div id="topbar-audio">
+    <audio controls id="music-player" preload="metadata">
+      <source src="../assets/audio/right%20now.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<nav id="mobile-nav">
+  <a href="index.html">🏡 Home</a>
+  <a href="#lyrics-section" data-target="lyrics-section"    class="active" onclick="showSection('lyrics-section');return false;">📜 Lyrics</a>
+  <a href="#words-section" data-target="words-section"                    onclick="showSection('words-section');return false;">🔠 Vocab</a>
+  <a href="#grammar-section" data-target="grammar-section"                  onclick="showSection('grammar-section');return false;">📐 Grammar</a>
+  <a href="#rhetoric-section" data-target="rhetoric-section"                 onclick="showSection('rhetoric-section');return false;">💡 Rhetoric</a>
+  <a href="#challenge-section" data-target="challenge-section"                onclick="showSection('challenge-section');return false;">🎯 Challenge</a>
+</nav>
+
+<!-- MAIN LAYOUT -->
+<div id="layout">
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar">
+    <a href="index.html">
+      <span class="nav-icon">🏡</span>Home | 主頁
+    </a>
+    <a href="#lyrics-section" data-target="lyrics-section" class="active" onclick="showSection('lyrics-section');return false;">
+      <span class="nav-icon">📜</span>Lyrics<br>雙語歌詞
+    </a>
+    <a href="#words-section" data-target="words-section" onclick="showSection('words-section');return false;">
+      <span class="nav-icon">🔠</span>Vocabulary<br>重點單字
+    </a>
+    <a href="#grammar-section" data-target="grammar-section" onclick="showSection('grammar-section');return false;">
+      <span class="nav-icon">📐</span>Grammar<br>時態對比
+    </a>
+    <a href="#rhetoric-section" data-target="rhetoric-section" onclick="showSection('rhetoric-section');return false;">
+      <span class="nav-icon">💡</span>Rhetoric<br>修辭手法
+    </a>
+    <a href="#challenge-section" data-target="challenge-section" onclick="showSection('challenge-section');return false;">
+      <span class="nav-icon">🎯</span>Challenge<br>練習挑戰
+    </a>
+  </nav>
+
+  <!-- SCROLLABLE CONTENT -->
+  <main id="main">
+    <div id="content-container">
+
+      <!-- LYRICS -->
+      <div id="lyrics-section" class="content-section" style="display:block;">
+        <h2 class="section-header">📜 Dual Language Lyrics | 雙語歌詞對照</h2>
+        <div class="lyric-section">
+          <table class="lyrics-table">
+            <colgroup><col><col></colgroup>
+            <thead><tr><th>English Version</th><th>中文版本</th></tr></thead>
+            <tbody>
+              <tr class="section-row"><td>Intro</td><td>前奏</td></tr>
+              <tr><td>Listen… to the moment… unfolding…</td><td>且聽…此刻…綻放…</td></tr>
+              <tr class="section-row"><td>Verse 1</td><td>主歌 1</td></tr>
+              <tr><td>The city lights are blinking, painting stories in the dark.</td><td>霓虹流轉 繪夜未央</td></tr>
+              <tr><td>I'm standing at the crossroads, feeling sparks inside my heart.</td><td>歧路佇立 心火躍芒</td></tr>
+              <tr><td>Raindrops are falling softly, tracing lines upon the glass.</td><td>簌簌雨落 畫影映窗</td></tr>
+              <tr><td>Time is whispering secrets, as the present moments pass.</td><td>時光低語 此刻流淌</td></tr>
+              <tr><td>I am becoming someone, in this breath, in this hour.</td><td>一息一瞬 蜕變生光</td></tr>
+              <tr class="section-row"><td>Pre-Chorus</td><td>預副歌</td></tr>
+              <tr><td>Can you feel the world is turning, spinning 'round?</td><td>可感寰宇 旋轉不休</td></tr>
+              <tr><td>Every second, life is learning, new sights and new sounds.</td><td>每秒新生 萬象奔流</td></tr>
+              <tr class="section-row"><td>Chorus</td><td>副歌</td></tr>
+              <tr><td>I'M LIVING THIS STORY!</td><td>此刻正書寫！</td></tr>
+              <tr><td>I WAS DREAMING YESTERDAY!</td><td>昨日曾織夢！</td></tr>
+              <tr><td>I WILL BE SOARING TOMORROW!</td><td>明朝將振翼！</td></tr>
+              <tr><td>RIGHT NOW, I'M FINDING MY WAY!</td><td>此刻 即歸途！</td></tr>
+              <tr><td>The past was shaping me!</td><td>往昔塑我形！</td></tr>
+              <tr><td>The present is making me!</td><td>當下鑄我魂！</td></tr>
+              <tr><td>The future will be calling me!</td><td>未來喚我名！</td></tr>
+              <tr><td>This change you're witnessing!</td><td>且見蛻變生！</td></tr>
+              <tr class="section-row"><td>Verse 2</td><td>主歌 2</td></tr>
+              <tr><td>The winds were howling loudly, when I stepped out in the night.</td><td>風嘯長夜 我曾獨行</td></tr>
+              <tr><td>I was searching for an answer, by the fading streetlight's glow.</td><td>街燈漸黯 尋光而往</td></tr>
+              <tr><td>You were waiting at the station, while the trains were coming, going.</td><td>月台靜佇 車影流長</td></tr>
+              <tr><td>We were holding onto moments, not yet knowing what we'd know.</td><td>捧住剎那 未解滄桑</td></tr>
+              <tr><td>Everything was changing, as we stood there in the rain.</td><td>雨中並立 萬物生響</td></tr>
+              <tr class="section-row"><td>Pre-Chorus</td><td>預副歌</td></tr>
+              <tr><td>Can you feel the world was turning, spinning 'round?</td><td>可感寰宇 旋轉不休</td></tr>
+              <tr><td>Every second, life was learning, new sights and new sounds.</td><td>每秒新生 萬象奔流</td></tr>
+              <tr class="section-row"><td>Chorus</td><td>副歌</td></tr>
+              <tr><td>I'M LIVING THIS STORY!</td><td>此時正書寫！</td></tr>
+              <tr><td>I WAS DREAMING YESTERDAY!</td><td>昨日曾織夢！</td></tr>
+              <tr><td>I WILL BE SOARING TOMORROW!</td><td>明朝將振翼！</td></tr>
+              <tr><td>RIGHT NOW, I'M FINDING MY WAY!</td><td>此刻 即歸途！</td></tr>
+              <tr><td>The past was shaping me!</td><td>往昔塑我形！</td></tr>
+              <tr><td>The present is making me!</td><td>當下鑄我魂！</td></tr>
+              <tr><td>The future will be calling me!</td><td>未來喚我名！</td></tr>
+              <tr><td>This change you're witnessing!</td><td>且見蛻變生！</td></tr>
+              <tr class="section-row"><td>Bridge</td><td>橋段</td></tr>
+              <tr><td>This time next year, I'll be walking different streets.</td><td>明年此際 行過異鄉</td></tr>
+              <tr><td>I'll be speaking a new language, with everyone I meet.</td><td>遇人皆語 心橋自暢</td></tr>
+              <tr><td>The sun will be rising on the chapters yet unwritten.</td><td>曉日初昇 照未竟章</td></tr>
+              <tr><td>I will be becoming more, with every step I'm taking.</td><td>步步生蓮 蜕變無疆</td></tr>
+              <tr><td>The world will be watching, as my story keeps unfolding.</td><td>天地為證 故事綿長</td></tr>
+              <tr class="section-row"><td>Final Chorus</td><td>終章副歌</td></tr>
+              <tr><td>I'M LIVING THIS STORY!</td><td>此時正書寫！</td></tr>
+              <tr><td>I WAS DREAMING YESTERDAY!</td><td>昨日曾織夢！</td></tr>
+              <tr><td>I WILL BE SOARING TOMORROW!</td><td>明朝將振翼！</td></tr>
+              <tr><td>RIGHT NOW, I'M FINDING MY WAY!</td><td>此刻即歸途！</td></tr>
+              <tr><td>The past was shaping me!</td><td>往昔塑我形！</td></tr>
+              <tr><td>The present is making me!</td><td>當下鑄我魂！</td></tr>
+              <tr><td>The future will be calling me!</td><td>未來喚我名！</td></tr>
+              <tr><td>THIS CHANGE YOU'RE WITNESSING, RIGHT NOW!</td><td>且見蛻變生 此刻綻放！</td></tr>
+              <tr class="section-row"><td>Outro</td><td>尾聲</td></tr>
+              <tr><td>Right now…</td><td>此時…</td></tr>
+              <tr><td>The lights are blinking…</td><td>流光綻放…</td></tr>
+              <tr><td>I am becoming…</td><td>蜕變生光…</td></tr>
+              <tr><td>Right now…</td><td>此刻…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- VOCABULARY -->
+      <div id="words-section" class="content-section">
+        <h2 class="section-header">🔠 Key Vocabulary | 重點單字記憶卡 (Hover to Flip!)</h2>
+        <div class="word-grid">
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">城市意象 | City</div><div class="eng-word-front">blinking</div><div class="chinese-word-front">閃爍 (v.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">v. Present participle</div><div class="chinese-word-back">The city lights are blinking.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">自然現象 | Nature</div><div class="eng-word-front">raindrops</div><div class="chinese-word-front">雨滴 (n.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">n. Drops of rain</div><div class="chinese-word-back">Raindrops are falling softly.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">情緒動作 | Emotion</div><div class="eng-word-front">witness</div><div class="chinese-word-front">見證 (v.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">v. Present participle</div><div class="chinese-word-back">You're witnessing this change!</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">抽象概念 | Abstract</div><div class="eng-word-front">unfold</div><div class="chinese-word-front">展開 (v.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">v. Present participle</div><div class="chinese-word-back">Listen… to the moment… unfolding…</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">時間概念 | Time</div><div class="eng-word-front">soar</div><div class="chinese-word-front">翱翔 (v.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">v. Future continuous</div><div class="chinese-word-back">I will be soaring tomorrow!</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">狀態描述 | State</div><div class="eng-word-front">become</div><div class="chinese-word-front">成為 (v.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">v. Present participle</div><div class="chinese-word-back">I am becoming someone.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">動作描述 | Action</div><div class="eng-word-front">howl</div><div class="chinese-word-front">呼嘯 (v.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">v. Past continuous</div><div class="chinese-word-back">The winds were howling loudly.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">抽象概念 | Abstract</div><div class="eng-word-front">shape</div><div class="chinese-word-front">塑造 (v.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">v. Past continuous</div><div class="chinese-word-back">The past was shaping me!</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">狀態描述 | State</div><div class="eng-word-front">fade</div><div class="chinese-word-front">漸暗 (v.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">v. Present participle</div><div class="chinese-word-back">The streetlight's glow is fading.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">動作描述 | Action</div><div class="eng-word-front">trace</div><div class="chinese-word-front">描繪 (v.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">v. Present participle</div><div class="chinese-word-back">Raindrops tracing lines upon the glass.</div></div>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- GRAMMAR -->
+      <div id="grammar-section" class="content-section">
+        <h2 class="section-header">📐 Tense Contrast | 時態對比：現在、過去、未來</h2>
+        <div class="grammar-card present-type">
+          <h3><span style="color:#4d8fe6;">🟦</span> 1. 現在進行式 (Present Progressive)</h3>
+          <p><strong>結構：</strong> S + am/is/are + V-ing + …</p>
+          <ul>
+            <li>The city lights <strong>are blinking</strong>.</li>
+            <li>Raindrops <strong>are falling</strong> softly.</li>
+            <li>I <strong>am becoming</strong> someone.</li>
+            <li>I <strong>am living</strong> this story!</li>
+          </ul>
+        </div>
+        <div class="grammar-card past-type">
+          <h3><span style="color:#56b87a;">🟢</span> 2. 過去進行式 (Past Progressive)</h3>
+          <p><strong>結構：</strong> S + was/were + V-ing + …</p>
+          <ul>
+            <li>The winds <strong>were howling</strong> loudly.</li>
+            <li>I <strong>was searching</strong> for an answer.</li>
+            <li>You <strong>were waiting</strong> at the station.</li>
+            <li>Trains <strong>were coming</strong>, going.</li>
+          </ul>
+        </div>
+        <div class="grammar-card future-type">
+          <h3><span style="color:#ffca28;">🟡</span> 3. 未來進行式 (Future Progressive)</h3>
+          <p><strong>結構：</strong> S + will be + V-ing + …</p>
+          <ul>
+            <li>I <strong>will be walking</strong> different streets.</li>
+            <li>I <strong>will be speaking</strong> a new language.</li>
+            <li>The sun <strong>will be rising</strong> on the chapters.</li>
+            <li>I <strong>will be becoming</strong> more.</li>
+          </ul>
+        </div>
+        <div class="grammar-card progressive-type">
+          <h3><span style="color:#ab47bc;">🟣</span> 4. 混合時態對比</h3>
+          <p><strong>結構：</strong>歌詞中的時態對比</p>
+          <ul>
+            <li><strong>現在進行</strong>：I'm living / I'm finding / You're witnessing</li>
+            <li><strong>過去進行</strong>：I was dreaming / The past was shaping</li>
+            <li><strong>未來進行</strong>：I will be soaring / The future will be calling</li>
+            <li><strong>時間對比</strong>：yesterday / right now / tomorrow</li>
+          </ul>
+        </div>
+        <div class="grammar-card mixed-type">
+          <h3><span style="color:#ff5e9c;">🔴</span> 5. 歌曲核心時態結構</h3>
+          <p><strong>概念：</strong>透過歌詞理解時態轉換</p>
+          <ul>
+            <li><strong>過去</strong>：I was dreaming yesterday / The past was shaping me</li>
+            <li><strong>現在</strong>：I'm living this story / The present is making me</li>
+            <li><strong>未來</strong>：I will be soaring tomorrow / The future will be calling me</li>
+            <li><strong>核心句</strong>：Right now, I'm finding my way!</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- RHETORIC -->
+      <div id="rhetoric-section" class="content-section">
+        <h2 class="section-header">💡 Rhetorical Devices | 修辭手法分析</h2>
+        <div class="rhetoric-device">
+          <h3>1. Personification | 擬人化</h3>
+          <p>賦予非人事物以人類的動作、情感或特質。</p>
+          <ul>
+            <li>Time <strong>is whispering</strong> secrets.</li>
+            <li>The future <strong>will be calling</strong> me.</li>
+            <li>The winds <strong>were howling</strong> loudly.</li>
+            <li>The world <strong>will be watching</strong>.</li>
+          </ul>
+        </div>
+        <div class="rhetoric-device">
+          <h3>2. Metaphor | 隱喻</h3>
+          <p>隱含地將一事物比作另一事物，不使用 like 或 as。</p>
+          <ul>
+            <li>The past <strong>was shaping me</strong>. (往昔塑我形)</li>
+            <li>The present <strong>is making me</strong>. (當下鑄我魂)</li>
+            <li>My dreams <strong>will light the way</strong>.</li>
+            <li>Raindrops <strong>tracing lines</strong> upon the glass.</li>
+          </ul>
+        </div>
+        <div class="rhetoric-device">
+          <h3>3. Repetition | 重複</h3>
+          <p>重複關鍵詞或句子，以加強語氣與節奏感。</p>
+          <ul>
+            <li><strong>Right now…</strong> — 重複出現的主題</li>
+            <li><strong>I'm living</strong> this story! — 副歌開頭重複</li>
+            <li><strong>Can you feel</strong> the world… — 預副歌重複結構</li>
+            <li><strong>Every second, life is learning</strong> — 節奏性重複</li>
+          </ul>
+        </div>
+        <div class="rhetoric-device">
+          <h3>4. Parallelism | 平行結構</h3>
+          <p>使用相同或相似的語法結構，增強節奏與對比。</p>
+          <ul>
+            <li>I was dreaming <strong>yesterday</strong>! I'm living <strong>right now</strong>! I will be soaring <strong>tomorrow</strong>!</li>
+            <li>The past <strong>was shaping me</strong>! The present <strong>is making me</strong>! The future <strong>will be calling me</strong>!</li>
+            <li>In this <strong>breath</strong>, in this <strong>hour</strong>.</li>
+            <li>New <strong>sights</strong> and new <strong>sounds</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CHALLENGE -->
+      <div id="challenge-section" class="content-section">
+        <h2 class="section-header">🎯 Writing Challenge | 練習挑戰</h2>
+        <div class="grammar-card" id="challenge-section-content">
+          <h3>✍️ Tense Practice | 時態練習：用不同時態描寫城市生活</h3>
+          <p>現在進行式 (描述正在發生的事)：</p><textarea style="resize: none" placeholder="Example: The city lights are glowing in the night."></textarea>
+          <p>過去進行式 (描述昨天此時發生的事)：</p><textarea style="resize: none" placeholder="Example: I was walking in the rain yesterday evening."></textarea>
+          <p>未來進行式 (描述明年此時的計劃)：</p><textarea style="resize: none" placeholder="Example: This time next year, I will be studying abroad."></textarea>
+          <p>使用擬人修辭 (賦予城市或自然現象人性)：</p><textarea style="resize: none" placeholder="Example: The city streets are whispering old stories."></textarea>
+          <p>使用隱喻修辭 (將城市生活比喻為其他事物)：</p><textarea style="resize: none" placeholder="Example: The city is a living, breathing organism."></textarea>
+          <h3 style="margin-top:16px;">🎵 Lyric Gap Fill | 歌詞填空</h3>
+          <div class="fill-in-the-blank">
+            "The city lights <input type="text" placeholder="are blinking">, painting stories in the dark.<br>
+            I'm <input type="text" placeholder="standing"> at the crossroads, feeling sparks inside my heart.<br>
+            Raindrops <input type="text" placeholder="are falling"> softly, tracing lines upon the glass.<br>
+            Time <input type="text" placeholder="is whispering"> secrets, as the present moments pass.<br>
+            I <input type="text" placeholder="am becoming"> someone, in this breath, in this hour."
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content-container -->
+  </main>
+</div><!-- /layout -->
+
+<script>
+function showSection(sectionId) {
+  document.querySelectorAll('.content-section').forEach(s => s.style.display = 'none');
+  const target = document.getElementById(sectionId);
+  if (target) target.style.display = 'block';
+  document.querySelectorAll('#sidebar a, #mobile-nav a').forEach(a => a.classList.remove('active'));
+  document.querySelectorAll(`[data-target="${sectionId}"]`).forEach(a => a.classList.add('active'));
+  document.getElementById('main').scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

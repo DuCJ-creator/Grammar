@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track 6: Falling &amp; Found | 墜入凡塵</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --bg-dark: #1a1a2e;
+  --chapter-blue: #16213e;
+  --deep-blue: #0f3460;
+  --ink-blue: #2c3e50;
+  --accent-red: #e94560;
+  --soft-red: #fff5f5;
+  --paper-bg: #fdfaf5;
+  --text-main: #f8fafc;
+  --text-sub: #cbd5e1;
+  --text-dark: #263143;
+  --highlight-ing: #e94560;
+  --highlight-ed: #0f3460;
+  --topbar-h: 72px;
+  --sidebar-w: 168px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+@keyframes ember-drift { 0% { background-position: 0% 0%; } 100% { background-position: 100% 100%; } }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: 'Montserrat', 'Noto Serif TC', 'Microsoft JhengHei', sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(900px circle at 12% -20%, rgba(233,69,96,.20) 0%, transparent 55%),
+    radial-gradient(760px circle at 86% 0%, rgba(15,52,96,.36) 0%, transparent 62%),
+    linear-gradient(160deg, #1a1a2e 0%, #16213e 42%, #0f3460 76%, #111827 100%);
+  background-size: 200% 200%; animation: ember-drift 180s linear infinite;
+  -webkit-font-smoothing: antialiased;
+}
+#topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--topbar-h); z-index: 200;
+  display: flex; align-items: center; gap: 16px; padding: 0 20px;
+  background: linear-gradient(180deg, rgba(22,33,62,.98) 0%, rgba(15,52,96,.90) 100%);
+  backdrop-filter: blur(12px) saturate(140%); -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border-bottom: 1px solid rgba(233,69,96,.50); box-shadow: 0 4px 25px rgba(0,0,0,.48);
+}
+#topbar-title { flex: 0 0 auto; white-space: nowrap; }
+#topbar-title h1 { font-size: 1.05em; font-weight: 900; color: #f8fafc; letter-spacing: .3px; line-height: 1.2; text-shadow: 0 0 12px rgba(233,69,96,.42); }
+#topbar-title h2 { font-size: .72em; font-weight: 500; color: var(--text-sub); margin-top: 2px; }
+#topbar-audio { flex: 1 1 auto; display: flex; align-items: center; min-width: 0; }
+#music-player { flex: 1 1 auto; min-width: 120px; max-width: 460px; height: 36px; border-radius: 999px; background: rgba(255,255,255,.96); box-shadow: 0 4px 14px rgba(0,0,0,.35), 0 0 16px rgba(233,69,96,.25); }
+#layout { position: fixed; top: var(--topbar-h); left: 0; right: 0; bottom: 0; display: flex; }
+#sidebar { flex: 0 0 var(--sidebar-w); width: var(--sidebar-w); height: 100%; overflow-y: auto; background: linear-gradient(180deg, rgba(26,26,46,.98) 0%, rgba(22,33,62,.95) 100%); border-right: 1px solid rgba(233,69,96,.26); padding: 16px 8px; display: flex; flex-direction: column; gap: 4px; }
+#sidebar a { display: block; text-decoration: none; color: var(--text-sub); font-size: .82em; font-weight: 600; padding: 9px 12px; border-radius: 6px; border: 1px solid transparent; transition: all .2s; line-height: 1.3; text-align: center; }
+#sidebar a:hover { background: rgba(233,69,96,.12); color: #fff; border-color: rgba(233,69,96,.32); }
+#sidebar a.active { background: rgba(233,69,96,.20); color: #ffd1d9; border-color: rgba(233,69,96,.48); box-shadow: 0 0 12px rgba(233,69,96,.16); }
+#sidebar a .nav-icon { display: block; font-size: 1.3em; margin-bottom: 2px; }
+#main { flex: 1 1 auto; height: 100%; overflow-y: auto; padding: 20px 24px 44px; -webkit-overflow-scrolling: touch; }
+#content-container { max-width: 980px; margin: 0 auto; background: rgba(253,250,245,.985); color: var(--text-dark); padding: 24px; border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.30), 0 0 0 1px rgba(233,69,96,.14); border: 1px solid rgba(233,69,96,.32); background-image: linear-gradient(rgba(0,0,0,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.025) 1px, transparent 1px); background-size: 20px 20px; }
+.content-section { display: none; }
+.section-header { margin-top: 0; padding-bottom: 8px; margin-bottom: 20px; border-bottom: 3px solid var(--deep-blue); color: #1a1a2e; font-size: 1.5em; font-weight: 800; position: relative; padding-left: 20px; }
+.section-header::before { content: '§'; position: absolute; left: 0; color: var(--accent-red); }
+.intro-panel { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: stretch; margin: 0 0 20px; }
+.track-cover-small { width: 150px; height: 150px; object-fit: cover; border-radius: 12px; box-shadow: 0 8px 22px rgba(0,0,0,.22); border: 1px solid rgba(233,69,96,.32); }
+.foci-container { background: #fffdf9; padding: 16px 18px; border-radius: 8px; border: 1px solid rgba(233,69,96,.22); border-left: 5px solid var(--accent-red); box-shadow: 0 4px 12px rgba(0,0,0,.06); }
+.foci-container h3 { margin: 0 0 10px; color: #b91c3b; font-size: 1.05rem; }
+.foci-container ul { list-style: none; padding: 0; margin: 0; }
+.foci-container li { margin: 8px 0; font-size: .95rem; display: flex; gap: 10px; align-items: flex-start; }
+.foci-container li::before { content: '🔥'; flex: 0 0 auto; }
+.lyrics-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: .94em; line-height: 1.65; background: #fffdf9; border: 1.5px solid rgba(233,69,96,.22); border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,.07); }
+.lyrics-table th { text-align: left; padding: 10px 12px; background: linear-gradient(135deg,#fff0f3,#e8edf6); color: #1a1a2e; border-bottom: 2px solid rgba(233,69,96,.25); font-weight: 900; }
+.lyrics-table td { vertical-align: top; padding: 9px 12px; border-bottom: 1px dashed rgba(233,69,96,.20); word-wrap: break-word; }
+.lyrics-table tr:last-child td { border-bottom: none; }
+.marker { background: rgba(233,69,96,.10) !important; font-weight: 900; text-align: center; color: #334155; letter-spacing: 1.5px; border-bottom: 1px solid rgba(233,69,96,.22) !important; text-transform: uppercase; }
+.h-ing { color: var(--highlight-ing); font-weight: 800; border-bottom: 2px dashed var(--highlight-ing); }
+.h-ed { color: var(--highlight-ed); font-weight: 800; border-bottom: 2px solid var(--highlight-ed); }
+.vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.study-box, .grammar-card { background: #fffdf9; padding: 16px; border-radius: 8px; border: 1px solid rgba(233,69,96,.18); border-left: 5px solid var(--accent-red); box-shadow: 0 4px 12px rgba(0,0,0,.08); margin-bottom: 16px; }
+.vocab-grid .study-box { margin-bottom: 0; }
+.study-box:hover, .grammar-card:hover { transform: translateY(-2px); transition: transform .25s; }
+.study-box h3 { margin: 0 0 10px; color: #b91c3b; border: none; padding-left: 0; font-size: 1.15em; }
+.grammar-detail { margin-top: 12px; padding-left: 16px; border-left: 3px solid rgba(15,52,96,.25); color: #475569; }
+.quiz-container { background: linear-gradient(135deg, #16213e, #0f3460); color: white; padding: 26px; border-radius: 12px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.quiz-item { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.13); }
+.quiz-item:last-child { margin-bottom: 0; border-bottom: none; }
+ul { padding-left: 22px; }
+p { margin: 8px 0; }
+footer { display: none; }
+#mobile-nav { display: none; }
+@media (max-width: 700px) {
+  :root { --sidebar-w: 0px; --topbar-h: 100px; }
+  #topbar { flex-wrap: wrap; height: auto; padding: 8px 12px; gap: 8px; }
+  #topbar-title h1 { font-size: .9em; }
+  #topbar-title h2 { display: none; }
+  #topbar-audio { flex: 1 1 100%; }
+  #music-player { max-width: 100%; }
+  #sidebar { display: none; }
+  #mobile-nav { display: flex !important; position: fixed; top: var(--topbar-h); left: 0; right: 0; z-index: 190; overflow-x: auto; white-space: nowrap; background: rgba(26,26,46,.98); border-bottom: 1px solid rgba(233,69,96,.25); padding: 6px 8px; gap: 4px; -webkit-overflow-scrolling: touch; }
+  #mobile-nav a { display: inline-block; text-decoration: none; color: var(--text-sub); font-size: .78em; font-weight: 700; padding: 5px 10px; border-radius: 6px; border: 1px solid rgba(233,69,96,.22); white-space: nowrap; }
+  #mobile-nav a.active { background: rgba(233,69,96,.88); color: white; border-color: var(--accent-red); }
+  #layout { top: calc(var(--topbar-h) + 38px); }
+  #main { padding: 12px; }
+  #content-container { padding: 14px; }
+  .section-header { padding-left: 0; font-size: 1.25em; }
+  .section-header::before { display: none; }
+  .intro-panel { grid-template-columns: 1fr; }
+  .track-cover-small { width: 100%; height: 190px; }
+  .lyrics-table { min-width: 520px; }
+  #lyrics-section { overflow-x: auto; }
+}
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+<header id="topbar">
+  <div id="topbar-title">
+    <h1>Falling &amp; Found | 墜入凡塵</h1>
+    <h2>Track 6 · Shirley &amp; AI Shirley 老師&amp;她的AI工具人</h2>
+  </div>
+  <div id="topbar-audio">
+    <audio controls id="music-player" preload="metadata">
+      <source src="../assets/audio/falling and found.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+</header>
+<nav id="mobile-nav">
+  <a href="index.html">🏡 Home</a>
+  <a href="#lyrics-section" data-target="lyrics-section" class="active" onclick="showSection('lyrics-section');return false;">📜 Lyrics</a>
+  <a href="#words-section" data-target="words-section" onclick="showSection('words-section');return false;">📚 Vocab</a>
+  <a href="#grammar-section" data-target="grammar-section" onclick="showSection('grammar-section');return false;">📐 Grammar</a>
+  <a href="#rhetoric-section" data-target="rhetoric-section" onclick="showSection('rhetoric-section');return false;">💡 Rhetoric</a>
+  <a href="#challenge-section" data-target="challenge-section" onclick="showSection('challenge-section');return false;">🎯 Challenge</a>
+</nav>
+<div id="layout">
+  <nav id="sidebar">
+    <a href="index.html"><span class="nav-icon">🏡</span>Home | 主頁</a>
+    <a href="#lyrics-section" data-target="lyrics-section" class="active" onclick="showSection('lyrics-section');return false;"><span class="nav-icon">📜</span>Lyrics<br>雙語歌詞</a>
+    <a href="#words-section" data-target="words-section" onclick="showSection('words-section');return false;"><span class="nav-icon">📚</span>Vocabulary<br>重點單字</a>
+    <a href="#grammar-section" data-target="grammar-section" onclick="showSection('grammar-section');return false;"><span class="nav-icon">📐</span>Grammar<br>分詞解析</a>
+    <a href="#rhetoric-section" data-target="rhetoric-section" onclick="showSection('rhetoric-section');return false;"><span class="nav-icon">💡</span>Rhetoric<br>修辭手法</a>
+    <a href="#challenge-section" data-target="challenge-section" onclick="showSection('challenge-section');return false;"><span class="nav-icon">🎯</span>Challenge<br>練習挑戰</a>
+  </nav>
+  <main id="main">
+    <div id="content-container">
+      <div class="content-section" id="lyrics-section" style="display:block;">
+<div class="section-header">§ 📜 Dual Language Lyrics | 完整歌詞對照</div>
+<div class="intro-panel">
+  <img src="../assets/images/falling and found.png" alt="Track 6 Cover Art" class="track-cover-small">
+  <div class="foci-container">
+<h3>Learning Foci | 學習重點：</h3>
+<ul>
+<li>1. Participles: Present (-ing) vs. Past (-ed) (分詞：主動進行 vs. 被動完成)</li>
+<li>2. Sensory Metaphors: Deafening Silence (修辭：震耳欲聾的寂靜)</li>
+<li>3. Verb Dynamics: From Falling to Grounded (動詞演進：從墜落到穩固)</li>
+</ul>
+</div>
+</div>
+<table class="lyrics-table">
+<thead><tr><th>English</th><th>中文對照</th></tr></thead>
+<tbody>
+<tr><td class="marker" colspan="2">Intro / 前奏</td></tr>
+<tr><td><span class="h-ing">Falling</span>… <span class="h-ing">falling</span>…</td><td>墜落…墜落…</td></tr>
+<tr><td>Until <span class="h-ed">found</span>…</td><td>直至被尋獲…</td></tr>
+<tr><td>In a <span class="h-ing">spinning</span> world.</td><td>在這旋轉不休的凡塵。</td></tr>
+<tr><td class="marker" colspan="2">Verse 1 / 主歌 1</td></tr>
+<tr><td>I was <span class="h-ing">falling</span> through the silence of the night.</td><td>我曾墜落，穿越夜的沉默。</td></tr>
+<tr><td>I was <span class="h-ing">drowning</span> in the questions I can't fight.</td><td>我曾淹沒，於無解的漩渦。</td></tr>
+<tr><td>The silence is <span class="h-ing">deafening</span>, the dark is <span class="h-ing">blinding</span>.</td><td>寂靜震耳欲聾，黑暗令人盲惑。</td></tr>
+<tr><td>The weight is <span class="h-ing">crushing</span>, the fear is <span class="h-ing">binding</span>.</td><td>不能承受之重，連同恐懼將我緊鎖。</td></tr>
+<tr><td class="marker" colspan="2">Pre-Chorus / 預副歌</td></tr>
+<tr><td>But somewhere in the chaos, I hear a voice so clear:</td><td>但在混沌之中，有個聲音清晰可聞：</td></tr>
+<tr><td>"This pain is not forever, this hurt will disappear."</td><td>「疼痛不會持久，創傷終將消逝。」</td></tr>
+<tr><td class="marker" colspan="2">Chorus / 副歌</td></tr>
+<tr style="background:#fff5f5"><td>I was <span class="h-ed">broken</span>, but I'm <span class="h-ed">healed</span> now.</td><td>我曾破碎，卻已痊癒。</td></tr>
+<tr style="background:#fff5f5"><td>I was <span class="h-ed">lost</span>, but I'm <span class="h-ed">found</span> somehow.</td><td>我曾迷失，卻被尋覓。</td></tr>
+<tr style="background:#fff5f5"><td>I was <span class="h-ed">tired</span>, I was <span class="h-ed">worn</span>, but I'm <span class="h-ed">renewed</span>.</td><td>我曾疲憊耗盡，卻得新力。</td></tr>
+<tr style="background:#fff5f5"><td>I was <span class="h-ed">scared</span>, I was <span class="h-ed">shaken</span>, but I'm <span class="h-ed">moved</span>.</td><td>我曾害怕動搖，卻被觸及。</td></tr>
+<tr><td>Every scar I'm <span class="h-ing">wearing</span> tells the truth out loud:</td><td>每一道疤痕，都在大聲宣示：</td></tr>
+<tr><td>I was <span class="h-ing">falling</span>, but now I'm <span class="h-ed">found</span>, safe and sound.</td><td>我曾墜落，而今被尋獲尋，安然如斯。</td></tr>
+<tr><td class="marker" colspan="2">Verse 2 / 主歌 2</td></tr>
+<tr><td>I was <span class="h-ing">waiting</span> for a sign, which never came.</td><td>我曾等待，一個沒有到來的消息。</td></tr>
+<tr><td>The days were endless, the nights were <span class="h-ing">frightening</span>.</td><td>日子無盡，暗夜無垠。</td></tr>
+<tr><td>I was <span class="h-ing">running</span> from a plight, without a name.</td><td>我曾逃離，一個無以名狀的困境。</td></tr>
+<tr><td>The misery was <span class="h-ing">suffocating</span>, the ache was <span class="h-ing">numbing</span>.</td><td>痛楚徹骨，心如槁木。</td></tr>
+<tr><td class="marker" colspan="2">Pre-Chorus / 預副歌</td></tr>
+<tr><td>And in that moment, something shifted in my soul:</td><td>那一刻，靈魂深處，心隨念轉：</td></tr>
+<tr><td>"You are not your failures, you are becoming whole."</td><td>「你沒有成功，但你在成長。」</td></tr>
+<tr><td class="marker" colspan="2">Chorus / 副歌 (Reprise)</td></tr>
+<tr style="background:#fff5f5"><td>I was <span class="h-ed">broken</span>, but I'm <span class="h-ed">healed</span> now.</td><td>我曾破碎，卻已痊癒。</td></tr>
+<tr style="background:#fff5f5"><td>I was <span class="h-ed">lost</span>, but I'm <span class="h-ed">found</span> somehow.</td><td>我曾迷失，卻被尋覓。</td></tr>
+<tr style="background:#fff5f5"><td>I was <span class="h-ed">tired</span>, I was <span class="h-ed">worn</span>, but I'm <span class="h-ed">renewed</span>.</td><td>我曾疲憊耗盡，卻得新力。</td></tr>
+<tr style="background:#fff5f5"><td>I was <span class="h-ed">scared</span>, I was <span class="h-ed">shaken</span>, but I'm <span class="h-ed">moved</span>.</td><td>我曾害怕動搖，卻被觸及。</td></tr>
+<tr><td>Every scar I'm <span class="h-ing">wearing</span> tells the truth out loud:</td><td>每一道疤痕，都在大聲宣示：</td></tr>
+<tr><td>I was <span class="h-ing">falling</span>, but now I'm <span class="h-ed">found</span>, safe and sound.</td><td>我曾墜落，而今被尋獲尋，安然如斯。</td></tr>
+<tr><td class="marker" colspan="2">Bridge / 橋段</td></tr>
+<tr><td><span class="h-ing">Falling</span>, <span class="h-ing">bleeding</span>, <span class="h-ing">kneeling</span>, <span class="h-ing">pleading</span>—</td><td>墜落、流血、跪下、祈求——</td></tr>
+<tr><td>I was <span class="h-ing">breaking</span>, I was <span class="h-ing">breathing</span>.</td><td>我曾破碎，卻仍呼吸。</td></tr>
+<tr><td><span class="h-ing">Healing</span>, <span class="h-ing">breathing</span>, <span class="h-ing">standing</span>, <span class="h-ing">leaving</span>—</td><td>療癒、呼吸、站起、離去——</td></tr>
+<tr><td>Now I'm <span class="h-ed">grounded</span>, I'm again <span class="h-ing">sailing</span>.</td><td>如今我穩固，再度揚帆。</td></tr>
+<tr><td class="marker" colspan="2">Final Chorus / 最終副歌</td></tr>
+<tr style="background:#fff5f5"><td>I was <span class="h-ed">broken</span>, but I'm <span class="h-ed">healed</span> now.</td><td>我曾破碎，卻已痊癒。</td></tr>
+<tr style="background:#fff5f5"><td>I was <span class="h-ed">lost</span>, but I'm <span class="h-ed">found</span> somehow.</td><td>我曾迷失，卻被尋覓。</td></tr>
+<tr style="background:#fff5f5"><td>I was <span class="h-ed">tired</span>, I was <span class="h-ed">worn</span>, but I'm <span class="h-ed">renewed</span>.</td><td>我曾疲憊耗盡，卻得新力。</td></tr>
+<tr style="background:#fff5f5"><td>I was <span class="h-ed">scared</span>, I was <span class="h-ed">shaken</span>, but I'm <span class="h-ed">moved</span>.</td><td>我曾害怕動搖，卻被觸及。</td></tr>
+<tr><td>Every scar I'm <span class="h-ing">wearing</span> tells the truth out loud:</td><td>每一道疤痕，都在大聲宣示：</td></tr>
+<tr><td>I was <span class="h-ing">falling</span>, but now I'm <span class="h-ed">found</span>, safe and sound.</td><td>我曾墜落，而今被尋獲尋，安然如斯。</td></tr>
+<tr><td class="marker" colspan="2">Outro / 尾聲</td></tr>
+<tr><td><span class="h-ing">Falling</span>…</td><td>墜落…</td></tr>
+<tr><td><span class="h-ed">Found</span>…</td><td>尋獲…</td></tr>
+<tr><td>Safe and sound…</td><td>安然如斯…</td></tr>
+</tbody>
+</table>
+</div>
+      <div class="content-section" id="words-section">
+<div class="section-header">§ 📚 Vocabulary | 重點單字解析</div>
+<div class="vocab-grid">
+<div class="study-box"><b>1. Deafening [ˈdefənɪŋ] (adj.)</b><br/>極其響亮的；震耳欲聾的。<br/><i>"The silence is deafening."</i></div>
+<div class="study-box"><b>2. Crushing [ˈkrʌʃɪŋ] (adj.)</b><br/>壓倒性的；致命的。<br/><i>"The weight is crushing."</i></div>
+<div class="study-box"><b>3. Plight [plaɪt] (n.)</b><br/>困境；苦境。</div>
+<div class="study-box"><b>4. Suffocating [ˈsʌfəkeɪtɪŋ] (adj.)</b><br/>令人窒息的。</div>
+<div class="study-box"><b>5. Numbing [ˈnʌmɪŋ] (adj.)</b><br/>令人麻木的。</div>
+<div class="study-box"><b>6. Grounded [ˈɡraʊndɪd] (adj.)</b><br/>紮實的；穩固的。</div>
+<div class="study-box"><b>7. Misery [ˈmɪzəri] (n.)</b><br/>悲慘；痛苦。</div>
+<div class="study-box"><b>8. Renewed [rɪˈnjuːd] (adj./p.p.)</b><br/>更新的；恢復元氣的。</div>
+</div>
+</div>
+      <div class="content-section" id="grammar-section">
+<div class="section-header">§ 📐 Grammar | 現在分詞與過去分詞</div>
+<div class="study-box">
+<h3>1. 現在分詞 (V-ing) 的多重宇宙</h3>
+<p>現在分詞在歌詞中呈現了動態的流動感：</p>
+<ul>
+<li><b>現在進行式 (Progressive):</b> <i>Falling, drowning, waiting, running</i>。描述正在發生的苦難。</li>
+<li><b>主動分詞形容詞 (Active Adjective):</b> <i>Spinning, deafening, blinding, crushing</i>。描述事物主動給予人的感官衝擊（事情令人...）。</li>
+<li><b>連續動作 (Sequence):</b> Bridge 區塊中的 <i>Bleeding, kneeling, pleading</i> 透過 V-ing 營造出一連串緊湊的生命轉折。</li>
+</ul>
+</div>
+<div class="study-box">
+<h3>2. 過去分詞 (V-ed/p.p.) 的穩定狀態</h3>
+<p>過去分詞通常描述受詞受到的影響或最終的結果：</p>
+<ul>
+<li><b>狀態形容詞 (Passive Adjective):</b> <i>Broken, lost, tired, worn, scared, shaken</i>。描述主角當時受傷的狀態（人感到...）。</li>
+<li><b>被動語態與完成 (Passive/Perfect):</b> <i>Found, healed, renewed, moved, grounded</i>。這類動詞象徵了痛苦結束後，被力量支撐的平穩。</li>
+</ul>
+</div>
+<div class="study-box">
+<h3>3. 核心辨析：令人 (-ing) 與 感到 (-ed)</h3>
+<div class="grammar-detail">
+            - <b>Frightening night:</b> 令人恐懼的夜晚 (夜晚主動發出恐怖感)。<br/>
+            - <b>Scared person:</b> 感到恐懼的人 (人被夜晚嚇到了)。
+        </div>
+</div>
+</div>
+      <div class="content-section" id="rhetoric-section">
+<div class="section-header">§ 💡 Rhetoric | 修辭意象</div>
+<div class="study-box">
+<h3>1. Oxymoron (矛盾修辭)</h3>
+<p><b>"Silence is deafening":</b> 寂靜原本是無聲的，但當沈默重到讓人無法忍受時，它在耳邊產生的壓迫感反而像巨響一般。這強化了主角內心的孤獨感。</p>
+</div>
+<div class="study-box">
+<h3>2. Sensory Synesthesia (移覺/通感)</h3>
+<p><b>"Dark is blinding":</b> 黑暗原本是看不見，但這裡將黑暗擬人化，形容它強烈到主動「閃瞎」了眼，讓人徹底失去方向。</p>
+</div>
+<div class="study-box">
+<h3>3. Structural Parallelism (結構平行)</h3>
+<p>Bridge 區塊使用了 V-ing 的高度平行對稱（Falling/Bleeding/Kneeling/Pleading vs. Healing/Breathing/Standing/Leaving），展現了靈魂從受難到重生的層次感。</p>
+</div>
+</div>
+      <div class="content-section" id="challenge-section">
+<div class="section-header">§ 🎯 Challenge | 分詞挑戰題</div>
+<div class="quiz-container">
+<div class="quiz-item">
+            1. The noise is ________ (deafen), and I feel ________ (shake) by the blast.
+        </div>
+<div class="quiz-item">
+            2. After ________ (fall) for so long, I am finally ________ (find).
+        </div>
+<div class="quiz-item">
+            3. The ________ (crush) weight of the world made me feel ________ (break).
+        </div>
+<div class="quiz-item">
+            4. Keep ________ (breathe), you are ________ (renew) by hope.
+        </div>
+<div class="quiz-item">
+            5. The dark was ________ (blind), and the night was ________ (frighten).
+        </div>
+</div>
+</div>
+    </div>
+  </main>
+</div>
+<script>
+function showSection(sectionId) {
+  document.querySelectorAll('.content-section').forEach(s => s.style.display = 'none');
+  const target = document.getElementById(sectionId);
+  if (target) target.style.display = 'block';
+  document.querySelectorAll('#sidebar a, #mobile-nav a').forEach(a => a.classList.remove('active'));
+  document.querySelectorAll(`[data-target="${sectionId}"]`).forEach(a => a.classList.add('active'));
+  const main = document.getElementById('main');
+  if (main) main.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>

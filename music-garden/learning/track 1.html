@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning: My Country Creek | 學習中：故鄉溪畔</title>
+  <style>
+:root {
+  --night-ink: #040712;
+  --midnight-navy: #050b23;
+  --forest-deep: #111b3a;
+  --forest-soft: #2f3f7a;
+  --river-mist: #bcc9ff;
+  --moon-gold: #ffe8a8;
+  --firefly: #e3f2ff;
+  --ivory: #fdfbff;
+  --text-main: #e9f0ff;
+  --text-sub: #c8d4ff;
+  --text-dark: #121322;
+  --topbar-h: 72px;
+  --sidebar-w: 160px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+@keyframes night-flow {
+  0%   { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+html, body { height: 100%; overflow: hidden; }
+
+body {
+  font-family: system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(900px circle at 10% -20%, rgba(110,150,255,.22) 0%, transparent 55%),
+    radial-gradient(700px circle at 85% 0%,  rgba(180,120,255,.28) 0%, transparent 60%),
+    linear-gradient(160deg, #020312 0%, #050b23 40%, #091a3f 75%, #040712 100%);
+  background-size: 200% 200%;
+  animation: night-flow 70s ease-in-out infinite alternate;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── TOP BAR ──────────────────────────────── */
+#topbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--topbar-h);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+  background: linear-gradient(180deg, rgba(12,20,48,.97) 0%, rgba(18,28,60,.92) 100%);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid rgba(200,220,255,.18);
+  box-shadow: 0 4px 20px rgba(0,0,0,.5);
+}
+
+#topbar-title {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+#topbar-title h1 {
+  font-size: 1.05em;
+  font-weight: 900;
+  color: #fff;
+  letter-spacing: .3px;
+  text-shadow: 0 0 10px rgba(160,200,255,.4);
+  line-height: 1.2;
+}
+#topbar-title h2 {
+  font-size: 0.72em;
+  font-weight: 500;
+  color: var(--river-mist);
+  margin-top: 1px;
+}
+
+#topbar-audio {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.version-btn {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.78em;
+  cursor: pointer;
+  background: rgba(255,255,255,.12);
+  color: var(--text-main);
+  transition: background .2s, transform .15s;
+  white-space: nowrap;
+}
+.version-btn:hover { background: rgba(255,255,255,.22); }
+.version-btn.active {
+  background: var(--moon-gold);
+  color: var(--midnight-navy);
+  border-color: var(--moon-gold);
+  box-shadow: 0 0 10px rgba(255,232,168,.4);
+}
+
+#music-player {
+  flex: 1 1 auto;
+  min-width: 120px;
+  max-width: 420px;
+  height: 36px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.93);
+  box-shadow: 0 4px 14px rgba(0,0,0,.4);
+}
+
+/* ─── BODY LAYOUT ──────────────────────────── */
+#layout {
+  position: fixed;
+  top: var(--topbar-h);
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+}
+
+/* ─── SIDEBAR ──────────────────────────────── */
+#sidebar {
+  flex: 0 0 var(--sidebar-w);
+  width: var(--sidebar-w);
+  height: 100%;
+  overflow-y: auto;
+  background: linear-gradient(180deg, rgba(8,14,38,.96) 0%, rgba(12,20,50,.92) 100%);
+  border-right: 1px solid rgba(200,220,255,.1);
+  padding: 16px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#sidebar a {
+  display: block;
+  text-decoration: none;
+  color: var(--text-sub);
+  font-size: 0.82em;
+  font-weight: 600;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition: all .2s;
+  line-height: 1.3;
+  text-align: center;
+}
+#sidebar a:hover {
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  border-color: rgba(255,255,255,.15);
+}
+#sidebar a.active {
+  background: rgba(255,232,168,.15);
+  color: var(--moon-gold);
+  border-color: rgba(255,232,168,.3);
+  box-shadow: 0 0 12px rgba(255,232,168,.1);
+}
+#sidebar a .nav-icon { display: block; font-size: 1.3em; margin-bottom: 2px; }
+
+/* ─── MAIN CONTENT ─────────────────────────── */
+#main {
+  flex: 1 1 auto;
+  height: 100%;
+  overflow-y: auto;
+  padding: 20px 24px 40px 24px;
+  -webkit-overflow-scrolling: touch;
+}
+
+#content-container {
+  max-width: 820px;
+  margin: 0 auto;
+  background: rgba(255,255,255,.97);
+  color: var(--text-dark);
+  padding: 24px;
+  border-radius: 14px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.25);
+}
+
+.content-section { display: none; }
+
+.section-header {
+  margin-top: 0;
+  padding-bottom: 8px;
+  border-bottom: 3px solid var(--forest-soft);
+  color: #0f2520;
+  font-size: 1.5em;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+/* ─── LYRICS TABLE ─────────────────────────── */
+.lyric-section {
+  padding: 12px;
+  margin-bottom: 20px;
+  border: 1.5px solid rgba(18,48,40,.16);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.07);
+  background: #fff;
+  overflow-x: auto;
+}
+.lyrics-table {
+  width: 100%; border-collapse: separate; border-spacing: 0;
+  table-layout: fixed; font-size: .95em; line-height: 1.6; min-width: 480px;
+}
+.lyrics-table colgroup col { width: 50%; }
+.lyrics-table th {
+  text-align: left; padding: 9px 12px;
+  background: linear-gradient(135deg,#f5f7f6,#e9f1ee);
+  color: #0f2520; border-bottom: 2px solid rgba(0,0,0,.06);
+  font-weight: 900; font-size: .95em;
+}
+.lyrics-table td {
+  vertical-align: top; padding: 7px 12px;
+  border-bottom: 1px dashed rgba(0,0,0,.08); word-wrap: break-word; font-size: .92em;
+}
+.lyrics-table tr.section-row td {
+  background: rgba(18,72,66,.06); font-weight: 900; color: #0d1a2a;
+  border-bottom: 1px solid rgba(0,0,0,.08); padding-top: 10px; padding-bottom: 5px;
+}
+.lyrics-table tr:last-child td { border-bottom: none; }
+
+/* ─── WORD GRID ────────────────────────────── */
+.word-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px,1fr));
+  gap: 14px;
+  perspective: 800px;
+}
+.flip-card { height: 130px; position: relative; }
+.flip-card-inner {
+  position: relative; width: 100%; height: 100%;
+  transition: transform .5s; transform-style: preserve-3d;
+  box-shadow: 0 4px 12px rgba(0,0,0,.1); border-radius: 10px;
+  will-change: transform;
+}
+.flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+.flip-card-front, .flip-card-back {
+  position: absolute; width: 100%; height: 100%;
+  backface-visibility: hidden; border-radius: 10px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  padding: 10px; box-sizing: border-box; border: 1px solid rgba(0,0,0,.08);
+}
+.flip-card-front { background: #fff; }
+.flip-card-back {
+  background: linear-gradient(135deg, var(--forest-soft), var(--forest-deep));
+  color: white; transform: rotateY(180deg); font-size: .82em; text-align: center;
+}
+.eng-word-front { font-size: 1.7em; font-weight: 900; color: var(--midnight-navy); margin-top: 2px; }
+.word-category { font-size: .72em; color: #888; font-weight: 600; }
+.chinese-word-front { font-size: .82em; color: #555; margin-top: 2px; }
+.pos-back { font-weight: 700; margin-bottom: 4px; }
+.chinese-word-back { font-size: .85em; line-height: 1.4; }
+
+/* ─── GRAMMAR ──────────────────────────────── */
+.grammar-card {
+  background: #fff; padding: 14px; border-radius: 10px; margin-bottom: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.09); border: 1px solid rgba(0,0,0,.07); border-left: 5px solid;
+  transition: transform .25s; will-change: transform;
+}
+.grammar-card:hover { transform: translateY(-2px); }
+.grammar-card h3 { margin-top: 0; padding-bottom: 4px; border-bottom: 1px dashed rgba(0,0,0,.15); font-size: 1.2em; }
+.grammar-card.sv-type    { border-left-color: #4d8fe6; }
+.grammar-card.svo-type   { border-left-color: #56b87a; }
+.grammar-card.svsc-type  { border-left-color: #e3c25c; }
+.grammar-card.sviodo-type{ border-left-color: #9a63d0; }
+.grammar-card.svooc-type { border-left-color: #e06c6c; }
+
+/* ─── RHETORIC ─────────────────────────────── */
+.rhetoric-device {
+  background: #fff; padding: 14px; margin-bottom: 16px; border-radius: 10px;
+  border: 1px solid rgba(0,0,0,.07); border-left: 5px solid var(--moon-gold);
+  box-shadow: 0 4px 12px rgba(0,0,0,.09);
+  transition: box-shadow .3s, transform .3s; will-change: transform;
+}
+.rhetoric-device:hover { box-shadow: 0 6px 16px rgba(0,0,0,.13); transform: translateY(-2px); }
+
+/* ─── CHALLENGE ────────────────────────────── */
+#challenge-section-content textarea {
+  width: 98%; min-height: 44px; padding: 6px; margin-bottom: 10px; font-size: .93em;
+}
+.fill-in-the-blank { line-height: 2.4; }
+.fill-in-the-blank input[type="text"] { width: 90px; border-bottom: 2px solid var(--forest-soft); border-top: none; border-left: none; border-right: none; outline: none; font-size: .95em; }
+
+/* ─── MOBILE ───────────────────────────────── */
+@media (max-width: 640px) {
+  :root { --sidebar-w: 0px; --topbar-h: 100px; }
+
+  #topbar { flex-wrap: wrap; height: auto; padding: 8px 12px; gap: 8px; }
+  #topbar-title h1 { font-size: .9em; }
+  #topbar-title h2 { display: none; }
+  #topbar-audio { flex-wrap: wrap; gap: 6px; }
+  #music-player { max-width: 100%; }
+
+  #sidebar { display: none; }
+
+  /* Mobile nav strip below topbar */
+  #mobile-nav {
+    display: flex !important;
+    position: fixed;
+    top: var(--topbar-h);
+    left: 0; right: 0;
+    z-index: 190;
+    overflow-x: auto;
+    white-space: nowrap;
+    background: rgba(8,14,38,.97);
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    padding: 6px 8px;
+    gap: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+  #mobile-nav a {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--text-sub);
+    font-size: .78em;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.12);
+    white-space: nowrap;
+  }
+  #mobile-nav a.active {
+    background: var(--moon-gold);
+    color: var(--midnight-navy);
+    border-color: var(--moon-gold);
+  }
+
+  #layout { top: calc(var(--topbar-h) + 38px); }
+  #main { padding: 12px; }
+  #content-container { padding: 14px; }
+}
+
+#mobile-nav { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header id="topbar">
+  <div id="topbar-title">
+    <h1>My Country Creek | 故鄉溪畔</h1>
+    <h2>Shirley &amp; AI</h2>
+  </div>
+  <div id="topbar-audio">
+    <button onclick="void 0" class="version-btn active" data-src="../assets/audio/my%20country%20creek.mp3">V1</button>
+    <button onclick="void 0" class="version-btn" data-src="../assets/audio/my%20country%20creek%20%20v2.mp3">V2</button>
+    <audio controls id="music-player" preload="metadata">
+      <source src="../assets/audio/my%20country%20creek.mp3" type="audio/mpeg" id="music-source">
+    </audio>
+  </div>
+</header>
+
+<!-- MOBILE NAV (hidden on desktop) -->
+<nav id="mobile-nav">
+  <a href="index.html">🏡 Home</a>
+  <a href="#lyrics-section" data-target="lyrics-section"    class="active"  onclick="showSection('lyrics-section');return false;">📜 Lyrics</a>
+  <a href="#words-section" data-target="words-section"                     onclick="showSection('words-section');return false;">🔠 Vocab</a>
+  <a href="#grammar-section" data-target="grammar-section"                   onclick="showSection('grammar-section');return false;">📐 Grammar</a>
+  <a href="#rhetoric-section" data-target="rhetoric-section"                  onclick="showSection('rhetoric-section');return false;">💡 Rhetoric</a>
+  <a href="#challenge-section" data-target="challenge-section"                 onclick="showSection('challenge-section');return false;">🎯 Challenge</a>
+</nav>
+
+<!-- MAIN LAYOUT -->
+<div id="layout">
+
+  <!-- SIDEBAR -->
+  <nav id="sidebar">
+    <a href="index.html">
+      <span class="nav-icon">🏡</span>Home | 主頁
+    </a>
+    <a href="#lyrics-section" data-target="lyrics-section" class="active" onclick="showSection('lyrics-section');return false;">
+      <span class="nav-icon">📜</span>Lyrics<br>雙語歌詞
+    </a>
+    <a href="#words-section" data-target="words-section" onclick="showSection('words-section');return false;">
+      <span class="nav-icon">🔠</span>Vocabulary<br>重點單字
+    </a>
+    <a href="#grammar-section" data-target="grammar-section" onclick="showSection('grammar-section');return false;">
+      <span class="nav-icon">📐</span>Grammar<br>五大句型
+    </a>
+    <a href="#rhetoric-section" data-target="rhetoric-section" onclick="showSection('rhetoric-section');return false;">
+      <span class="nav-icon">💡</span>Rhetoric<br>修辭手法
+    </a>
+    <a href="#challenge-section" data-target="challenge-section" onclick="showSection('challenge-section');return false;">
+      <span class="nav-icon">🎯</span>Challenge<br>練習挑戰
+    </a>
+  </nav>
+
+  <!-- SCROLLABLE CONTENT -->
+  <main id="main">
+    <div id="content-container">
+
+      <!-- LYRICS -->
+      <div id="lyrics-section" class="content-section" style="display:block;">
+        <h2 class="section-header">📜 Dual Language Lyrics | 雙語歌詞對照</h2>
+        <div class="lyric-section">
+          <table class="lyrics-table">
+            <colgroup><col><col></colgroup>
+            <thead><tr><th>English Version</th><th>中文版本</th></tr></thead>
+            <tbody>
+              <tr class="section-row"><td>Verse 1</td><td>第一段</td></tr>
+              <tr><td>Dust danced on that road.</td><td>塵土在鄉間小路上飛揚，</td></tr>
+              <tr><td>The sun warmed our backs.</td><td>陽光將我們的背影拉長。</td></tr>
+              <tr><td>We were young and wild.</td><td>那時我們年少又輕狂，</td></tr>
+              <tr><td>With no heavy loads.</td><td>心頭沒有煩憂的重量，</td></tr>
+              <tr><td>Just a creek so mild.</td><td>只有一條溪水潺潺。</td></tr>
+              <tr class="section-row"><td>Pre-Chorus 1</td><td>預副歌 1</td></tr>
+              <tr><td>That water gave me dreams.</td><td>那流水曾贈予我夢想，</td></tr>
+              <tr><td>Those pebbles felt like gold.</td><td>掌心石暖，燦若金芒。</td></tr>
+              <tr><td>The old tree shared its secrets,</td><td>老樹分享了它的秘藏，</td></tr>
+              <tr><td>And never seemed to grow old.</td><td>而它自己，彷彿從未歷經滄桑。</td></tr>
+              <tr class="section-row"><td>Chorus</td><td>副歌</td></tr>
+              <tr><td>Take me back, back to that creek side,</td><td>帶我歸鄉，回到那溪畔，</td></tr>
+              <tr><td>Where the dragonflies shone like jewels.</td><td>那裡蜻蜓飛舞，閃爍寶石的光芒。</td></tr>
+              <tr><td>We built our world from mud and sunlight,</td><td>那裡有我們，用泥巴和陽光搭建的殿堂。</td></tr>
+              <tr><td>And time forgot all the rules.</td><td>而時間，遺忘了所有的規章。</td></tr>
+              <tr><td>The trees sang sweetly, slowly.</td><td>樹木吟唱，甜美而悠揚。</td></tr>
+              <tr><td>Oh, country creek, you flow…</td><td>噢，故鄉的溪流，</td></tr>
+              <tr><td>Straight to my soul.</td><td>徑直流入我的心房。</td></tr>
+              <tr class="section-row"><td>Verse 2</td><td>第二段</td></tr>
+              <tr><td>We skipped the flat stones.</td><td>石片點水飛翔，</td></tr>
+              <tr><td>They hopped across the stream.</td><td>躍過潺潺溪床。</td></tr>
+              <tr><td>You drew maps in the wet sand,</td><td>你於沙上作畫</td></tr>
+              <tr><td>I made a wish, a dream.</td><td>我於夢裡祈願。</td></tr>
+              <tr><td>The world felt a giant,</td><td>世界如巨人沈默，</td></tr>
+              <tr><td>But we, a marching band!</td><td>但我們，如行進的樂隊，聲勢昂揚！</td></tr>
+              <tr class="section-row"><td>Pre-Chorus 2</td><td>預副歌 2</td></tr>
+              <tr><td>That summer made us brothers.</td><td>那年夏天，斜風細雨，</td></tr>
+              <tr><td>The air smelled like rain.</td><td>我們，情如同袍。</td></tr>
+              <tr><td>You handed me a twig, a token arcane,</td><td>你遞來枝杈為盟，</td></tr>
+              <tr><td>A sword against the mundane.</td><td>那是持劍少年，仗劍天涯的倚靠。</td></tr>
+              <tr class="section-row"><td>Chorus</td><td>副歌</td></tr>
+              <tr><td>Take me back, back to that creek side,</td><td>帶我歸鄉，回到那溪畔，</td></tr>
+              <tr><td>Where the dragonflies shone like jewels.</td><td>那裡蜻蜓飛舞，閃爍寶石的光芒。</td></tr>
+              <tr><td>We built our world from mud and sunlight,</td><td>那裡有我們，用泥巴和陽光搭建的殿堂。</td></tr>
+              <tr><td>And time forgot all the rules.</td><td>而時間，遺忘了所有的規章。</td></tr>
+              <tr><td>The trees sang sweetly, slowly.</td><td>樹木吟唱，甜美而悠揚。</td></tr>
+              <tr><td>Oh, country creek, you flow…</td><td>噢，故鄉的溪流，</td></tr>
+              <tr><td>Straight to my soul.</td><td>徑直流入我的心房。</td></tr>
+              <tr class="section-row"><td>Bridge</td><td>橋段</td></tr>
+              <tr><td>Now the roads are paved and straight.</td><td>如今道路筆直，</td></tr>
+              <tr><td>The city lights are bright.</td><td>都市燈火輝煌。</td></tr>
+              <tr><td>But sometimes in the quiet,</td><td>然，於萬籟中，</td></tr>
+              <tr><td>I miss that different light.</td><td>我依然懷念，故鄉的那束光。</td></tr>
+              <tr><td>Then I hear the water…</td><td>我聽見流水，</td></tr>
+              <tr><td>It calls my childhood name.</td><td>聲聲呼喚我舊日的模樣。</td></tr>
+              <tr><td>That country creek still whispers,</td><td>那故鄉的溪流，輕輕吟唱：</td></tr>
+              <tr><td>"You can find your way."</td><td>「歸來吧，別再流浪。」</td></tr>
+              <tr class="section-row"><td>Final Chorus</td><td>最終副歌</td></tr>
+              <tr><td>So take me back, back to that creek side!</td><td>帶我歸鄉，回到那溪畔！</td></tr>
+              <tr><td>Where the dragonflies shone like jewels!</td><td>那裡蜻蜓飛舞，閃爍寶石的光芒！</td></tr>
+              <tr><td>We built our world from mud and sunlight!</td><td>那裡有我們，用泥巴和陽光搭建的殿堂！</td></tr>
+              <tr><td>And time forgot all the rules!</td><td>而時間，遺忘了所有的規章！</td></tr>
+              <tr><td>The trees sang sweetly, slowly!</td><td>樹木吟唱，甜美而悠揚！</td></tr>
+              <tr><td>Oh, country creek, you flow…</td><td>噢，故鄉的溪流，</td></tr>
+              <tr><td>Straight to my soul.</td><td>徑直，</td></tr>
+              <tr><td>You flow straight to my soul.</td><td>流入我的心房。</td></tr>
+              <tr class="section-row"><td>Outro</td><td>尾聲</td></tr>
+              <tr><td>Dust dances…</td><td>小路綿長…</td></tr>
+              <tr><td>Sun beams…</td><td>光陰徜徉…</td></tr>
+              <tr><td>The creek flows…</td><td>溪水流淌…</td></tr>
+              <tr><td>Take me home…</td><td>帶我歸鄉…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- VOCABULARY -->
+      <div id="words-section" class="content-section">
+        <h2 class="section-header">🔠 Key Vocabulary | 重點單字記憶卡 (Hover to Flip!)</h2>
+        <div class="word-grid">
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">自然環境</div><div class="eng-word-front">creek</div><div class="chinese-word-front">小溪 (n.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">n. Stream</div><div class="chinese-word-back">Just a creek so mild.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">自然環境</div><div class="eng-word-front">pebbles</div><div class="chinese-word-front">鵝卵石 (n.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">n. Small stone</div><div class="chinese-word-back">Those pebbles felt like gold.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">自然環境</div><div class="eng-word-front">dragonflies</div><div class="chinese-word-front">蜻蜓 (n.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">n. Insect</div><div class="chinese-word-back">Where the dragonflies shone like jewels.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">動作</div><div class="eng-word-front">skipped</div><div class="chinese-word-front">打水漂 (v.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">v. Throw stones</div><div class="chinese-word-back">We skipped the flat stones.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">情感抽象</div><div class="eng-word-front">arcane</div><div class="chinese-word-front">神秘的 (adj.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">adj. Mysterious</div><div class="chinese-word-back">a token arcane</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">情感抽象</div><div class="eng-word-front">soul</div><div class="chinese-word-front">靈魂 (n.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">n. Spirit</div><div class="chinese-word-back">Straight to my soul.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">日常事物</div><div class="eng-word-front">load</div><div class="chinese-word-front">負擔 (n.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">n. Burden</div><div class="chinese-word-back">With no heavy loads.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">形容詞</div><div class="eng-word-front">mild</div><div class="chinese-word-front">溫和的 (adj.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">adj. Gentle</div><div class="chinese-word-back">Just a creek so mild.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">日常事物</div><div class="eng-word-front">token</div><div class="chinese-word-front">信物 (n.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">n. Symbol</div><div class="chinese-word-back">You handed me a twig, a token arcane.</div></div>
+          </div></div>
+          <div class="flip-card"><div class="flip-card-inner">
+            <div class="flip-card-front"><div class="word-category">形容詞</div><div class="eng-word-front">mundane</div><div class="chinese-word-front">平凡的 (adj.)</div></div>
+            <div class="flip-card-back"><div class="pos-back">adj. Ordinary</div><div class="chinese-word-back">A sword against the mundane.</div></div>
+          </div></div>
+        </div>
+      </div>
+
+      <!-- GRAMMAR -->
+      <div id="grammar-section" class="content-section">
+        <h2 class="section-header">📐 5 Simple Sentence Structures | 五大句型結構分析</h2>
+        <div class="grammar-card sv-type">
+          <h3><span style="color:#42a5f5;">🟦</span> 1. S + V</h3>
+          <p><strong>結構：</strong>主詞 + 不及物動詞</p>
+          <ul><li>Dust <strong>danced</strong>.</li><li>The creek <strong>flows</strong>.</li></ul>
+        </div>
+        <div class="grammar-card svo-type">
+          <h3><span style="color:#66bb6a;">🟢</span> 2. S + V + O</h3>
+          <p><strong>結構：</strong>主詞 + 及物動詞 + 受詞</p>
+          <ul><li>The sun <strong>warmed</strong> our backs.</li><li>We <strong>built</strong> our world.</li></ul>
+        </div>
+        <div class="grammar-card svsc-type">
+          <h3><span style="color:#ffca28;">🟡</span> 3. S + V + SC</h3>
+          <p><strong>結構：</strong>主詞 + 連綴動詞 + 主詞補語</p>
+          <ul><li>We <strong>were</strong> young and wild.</li><li>Those pebbles <strong>felt</strong> like gold.</li></ul>
+        </div>
+        <div class="grammar-card sviodo-type">
+          <h3><span style="color:#ab47bc;">🟣</span> 4. S + V + IO + DO</h3>
+          <p><strong>結構：</strong>主詞 + 授予動詞 + 間接受詞 + 直接受詞</p>
+          <ul><li>That water <strong>gave</strong> me dreams.</li><li>You <strong>handed</strong> me a twig.</li></ul>
+        </div>
+        <div class="grammar-card svooc-type">
+          <h3><span style="color:#ef5350;">🔴</span> 5. S + V + O + OC</h3>
+          <p><strong>結構：</strong>主詞 + 動詞 + 受詞 + 受詞補語</p>
+          <ul><li>That summer <strong>made</strong> us brothers.</li></ul>
+        </div>
+      </div>
+
+      <!-- RHETORIC -->
+      <div id="rhetoric-section" class="content-section">
+        <h2 class="section-header">💡 Rhetorical Devices | 修辭手法分析</h2>
+        <div class="rhetoric-device">
+          <h3>1. Simile | 明喻</h3>
+          <p>使用 <strong>like</strong> 或 <strong>as</strong> 直接比較兩個事物。</p>
+          <ul>
+            <li>Where the dragonflies shone <strong>like</strong> jewels.</li>
+            <li>Those pebbles felt <strong>like</strong> gold.</li>
+            <li>The air smelled <strong>like</strong> rain.</li>
+          </ul>
+        </div>
+        <div class="rhetoric-device">
+          <h3>2. Metaphor | 隱喻</h3>
+          <p>隱含地將一事物說成是另一事物，進行間接比較。</p>
+          <ul>
+            <li>A sword against the mundane. — 將「回憶/勇氣」隱喻為一把劍。</li>
+            <li>But we, a marching band! — 將「夥伴」隱喻為樂隊。</li>
+          </ul>
+        </div>
+        <div class="rhetoric-device">
+          <h3>3. Personification | 擬人化</h3>
+          <p>賦予非人類事物人類的特質或行為。</p>
+          <ul>
+            <li>Dust <strong>danced</strong> on that road.</li>
+            <li>The old tree <strong>shared</strong> its secrets.</li>
+            <li>Time <strong>forgot</strong> all the rules.</li>
+            <li>That country creek still <strong>whispers</strong>...</li>
+          </ul>
+        </div>
+        <div class="rhetoric-device">
+          <h3>4. Apposition | 同位語</h3>
+          <p>將一個名詞性短語置於另一名詞旁邊，對其解釋說明。</p>
+          <ul>
+            <li>You handed me a twig, <strong>a token arcane</strong>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- CHALLENGE -->
+      <div id="challenge-section" class="content-section">
+        <h2 class="section-header">🎯 Writing Challenge | 練習挑戰</h2>
+        <div class="grammar-card" id="challenge-section-content">
+          <h3>✍️ 用今天學的句型寫一段關於你童年記憶的歌詞</h3>
+          <p>S+V：</p><textarea style="resize: none" placeholder="Example: The wind sang."></textarea>
+          <p>S+V+O：</p><textarea style="resize: none" placeholder="Example: I hugged my teddy bear."></textarea>
+          <p>S+V+SC：</p><textarea style="resize: none" placeholder="Example: The whole world felt bright."></textarea>
+          <p>S+V+IO+DO：</p><textarea style="resize: none" placeholder="Example: My mom gave me sweet candy."></textarea>
+          <p>S+V+O+OC：</p><textarea style="resize: none" placeholder="Example: That memory made me laugh."></textarea>
+          <h3 style="margin-top:16px;">🎵 Melody Gap Fill | 旋律填空</h3>
+          <div class="fill-in-the-blank">
+            "Dust <input type="text" placeholder="___"> on that road.<br>
+            The sun <input type="text" placeholder="___"> our backs.<br>
+            We <input type="text" placeholder="___"> young and <input type="text" placeholder="___">.<br>
+            With no heavy <input type="text" placeholder="___">.<br>
+            Just a creek so <input type="text" placeholder="___">."
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /content-container -->
+  </main>
+</div><!-- /layout -->
+
+<script>
+function showSection(sectionId) {
+  document.querySelectorAll('.content-section').forEach(s => s.style.display = 'none');
+  const target = document.getElementById(sectionId);
+  if (target) { target.style.display = 'block'; }
+
+  // Update sidebar
+  document.querySelectorAll('#sidebar a, #mobile-nav a').forEach(a => a.classList.remove('active'));
+  document.querySelectorAll(`[data-target="${sectionId}"]`).forEach(a => a.classList.add('active'));
+
+  // Scroll content panel to top
+  document.getElementById('main').scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  const player = document.getElementById('music-player');
+  const source  = document.getElementById('music-source');
+
+  document.querySelectorAll('.version-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+      source.src = this.dataset.src;
+      player.load();
+      document.querySelectorAll('.version-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      player.play().catch(() => {});
+    });
+  });
+});
+</script>
+</body>
+</html>
