@@ -75,8 +75,6 @@ footer a{color:var(--violet);font-weight:700}
 .nav-btn:disabled{opacity:.35;cursor:default}
 .speak-btn{border:none;border-radius:50%;width:60px;height:60px;font-size:1.4rem;color:#fff;background:linear-gradient(135deg,#ff6b81,#ff4757);box-shadow:0 8px 20px rgba(255,71,87,.4);margin:0 auto}
 .counter{font-weight:900;color:var(--muted);min-width:64px;text-align:center}
-.kp-remind{margin-top:16px;text-align:center}
-.kp-remind button{background:none;border:2px dashed #ffb340;color:#9a6a00;border-radius:999px;padding:9px 18px;font-weight:900;font-size:.95rem}
 @media(max-width:560px){.grid{grid-template-columns:repeat(2,1fr);gap:12px}.card{padding:20px 10px 16px}.card-zh{font-size:1.08rem}.card-en{font-size:.9rem}.card-icon{font-size:2rem}.frame-box iframe{height:360px}.controls{gap:8px}.nav-btn{padding:11px 14px}.speak-btn{width:54px;height:54px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
 </style>
@@ -110,7 +108,6 @@ footer a{color:var(--violet);font-weight:700}
 <span class="counter" id="counter"></span>
 <button class="nav-btn" id="nextBtn">下一句<i class="fas fa-chevron-right"></i></button>
 </div>
-<div class="kp-remind" id="kpRemind" hidden><button id="kpRemindBtn"><i class="fas fa-key"></i> 回看 Key Points 再鞏固</button></div>
 </section>
 </div>
 </div>
@@ -159,7 +156,6 @@ function loadFrame(fr){if(fr&&!fr.src)fr.src=fr.getAttribute("data-src")}
 function setKP(open,scroll){
   kpOpen=open;
   document.getElementById("kpPanel").hidden=!open;
-  document.getElementById("kpRemind").hidden=open;
   var t=document.getElementById("kpToggle");
   t.setAttribute("aria-expanded",String(open));
   document.getElementById("kpChevron").className="fas "+(open?"fa-chevron-up":"fa-chevron-down");
@@ -198,7 +194,6 @@ function closeCard(){
 document.getElementById("closeBtn").addEventListener("click",closeCard);
 document.getElementById("overlay").addEventListener("click",function(e){if(e.target===this)closeCard()});
 document.getElementById("kpToggle").addEventListener("click",function(){setKP(!kpOpen,kpOpen===false)});
-document.getElementById("kpRemindBtn").addEventListener("click",function(){setKP(true,true)});
 document.getElementById("prevBtn").addEventListener("click",function(){if(idx>0){idx--;speechSynthesis.cancel();renderSentence()}});
 document.getElementById("nextBtn").addEventListener("click",function(){if(idx<DATA[cur].list.length-1){idx++;speechSynthesis.cancel();renderSentence()}});
 document.getElementById("speakBtn").addEventListener("click",function(){
